@@ -1,47 +1,71 @@
 <x-guest-layout>
+    <div class="mb-6 h-16 flex items-center justify-center">
+        <a href="{{ route('home') }}" class="inline-flex items-center justify-center focus:outline-none">
+            <img src="{{ asset('BGR_finexpressLogo.png') }}"
+                 alt="FIN Express Logo"
+                 class="h-48 sm:h-64 w-auto object-contain">
+        </a>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login') }}" class="space-y-5">
         @csrf
 
         <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">
+                {{ __('Email') }}
+            </label>
+            <input id="email"
+                   type="email"
+                   name="email"
+                   value="{{ old('email') }}"
+                   required
+                   autofocus
+                   autocomplete="username"
+                   placeholder="admin@finexpress.co.id"
+                   class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm text-fin-charcoal placeholder-slate-400 focus:border-fin-navy focus:ring-fin-navy">
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
+        <div>
+            <label for="password" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">
+                {{ __('Password') }}
+            </label>
+            <input id="password"
+                   type="password"
+                   name="password"
+                   required
+                   autocomplete="current-password"
+                   placeholder="••••••••"
+                   class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm text-fin-charcoal placeholder-slate-400 focus:border-fin-navy focus:ring-fin-navy">
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between pt-1">
+            <label for="remember_me" class="inline-flex items-center cursor-pointer">
+                <input id="remember_me"
+                       type="checkbox"
+                       name="remember"
+                       class="rounded border-slate-300 text-fin-red shadow-sm focus:ring-fin-red">
+                <span class="ms-2 text-sm text-slate-600">{{ __('Remember me') }}</span>
             </label>
-        </div>
 
-        <div class="flex items-center justify-end mt-4">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
+                <a class="text-sm font-semibold text-fin-navy hover:text-fin-red transition-colors"
+                   href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
         </div>
+
+        <button type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-fin-red px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-fin-red-dark transition-all duration-200 shadow-md shadow-fin-red/20">
+            <span>{{ __('Log in') }}</span>
+        </button>
     </form>
 </x-guest-layout>

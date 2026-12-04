@@ -11,8 +11,16 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                'fin-red': '#D81118',
+                'fin-red-dark': '#B50D13',
+                'fin-navy': '#0B4F7A',
+                'fin-navy-dark': '#073857',
+                'fin-charcoal': '#0F172A',
+                'fin-surface': '#F8FAFC',
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Plus Jakarta Sans"', 'Figtree', ...defaultTheme.fontFamily.sans],
             },
         },
     },
