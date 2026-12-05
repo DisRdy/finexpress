@@ -132,10 +132,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
                     <!-- Brand Summary -->
                     <div class="space-y-4">
-                        <a href="{{ route('home') }}" class="h-12 flex items-center focus:outline-none">
+                        <a href="{{ route('home') }}" class="relative h-12 inline-flex items-center focus:outline-none">
+                            <span class="absolute left-[7%] w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white pointer-events-none"></span>
                             <img src="{{ asset('BGR_finexpressLogo.png') }}"
                                  alt="FIN Express"
-                                 class="h-40 sm:h-44 w-auto object-contain">
+                                 class="relative z-10 h-40 sm:h-44 w-auto object-contain">
                         </a>
                         <p class="text-sm leading-relaxed text-slate-400">
                             Mitra logistik, kurir, dan kargo terpercaya dari Bali ke seluruh Indonesia dan mancanegara dengan komitmen <span class="text-white font-semibold">Passion for Perfection</span>.

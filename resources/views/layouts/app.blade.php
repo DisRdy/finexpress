@@ -5,34 +5,128 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'FIN Express') }} — Dashboard</title>
 
         <link rel="icon" type="image/svg+xml" href="{{ asset('LogoFIN.svg') }}">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
-            @include('layouts.navigation')
+    <body class="font-sans antialiased bg-fin-surface text-fin-charcoal overflow-x-hidden">
+        <div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+            <!-- Mobile Sidebar Backdrop -->
+            <div x-show="sidebarOpen"
+                 x-cloak
+                 @click="sidebarOpen = false"
+                 class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden"></div>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+            <!-- Left Sidebar -->
+            <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+                   class="fixed inset-y-0 left-0 z-50 w-64 bg-fin-navy text-white flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:inset-auto shrink-0">
+                <div>
+                    <!-- Brand Logo -->
+                    <div class="h-20 px-6 flex items-center justify-between border-b border-white/10">
+                        <a href="{{ route('dashboard') }}" class="bg-white rounded-xl px-3 py-1.5 inline-flex items-center">
+                            <img src="{{ asset('BGR_finexpressLogo.png') }}" alt="FIN Express" class="h-9 w-auto object-contain">
+                        </a>
+                        <button type="button" @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
                     </div>
-                </header>
-            @endisset
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                    <!-- Navigation Links -->
+                    <nav class="p-4 space-y-1.5" aria-label="Sidebar Navigation">
+                        <a href="{{ route('dashboard') }}"
+                           class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('dashboard') ? 'bg-fin-red text-white shadow-sm' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <div x-data="{ open: {{ request()->routeIs('admin.shipments.*') ? 'true' : 'false' }} }">
+                            <button type="button"
+                                    @click="open = !open"
+                                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shipments.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                                <span class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                    </svg>
+                                    <span>Tracking / Resi</span>
+                                </span>
+                                <svg :class="open ? 'rotate-180' : ''" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+
+                            <div x-show="open" x-cloak class="mt-1 pl-9 pr-2 space-y-1">
+                                <a href="{{ route('admin.shipments.create') }}"
+                                   class="block px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipments.create') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                                    Tambah Tracking
+                                </a>
+                                <a href="{{ route('admin.shipments.index') }}"
+                                   class="block px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipments.index') || request()->routeIs('admin.shipments.edit') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                                    Riwayat Tracking
+                                </a>
+                            </div>
+                        </div>
+
+                    </nav>
+                </div>
+
+                <!-- User & Logout -->
+                <div class="p-4 border-t border-white/10 space-y-3">
+                    <a href="{{ route('profile.edit') }}"
+                       class="block px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('profile.*') ? 'bg-white/15' : 'hover:bg-white/10' }}">
+                        <p class="text-sm font-bold text-white truncate">{{ Auth::user()->name }}</p>
+                        <p class="text-xs text-slate-300 truncate">{{ Auth::user()->email }}</p>
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit"
+                                class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 text-sm font-semibold text-white hover:bg-fin-red transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                            </svg>
+                            <span>Log Out</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="flex-1 flex flex-col min-w-0">
+                <!-- Mobile Top Bar -->
+                <div class="lg:hidden bg-white border-b border-slate-200 px-4 h-16 flex items-center justify-between sticky top-0 z-30">
+                    <button type="button" @click="sidebarOpen = true" aria-label="Open sidebar"
+                            class="p-2 rounded-lg text-fin-charcoal hover:bg-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <img src="{{ asset('BGR_finexpressLogo.png') }}" alt="FIN Express" class="h-10 w-auto object-contain">
+                    <div class="w-10"></div>
+                </div>
+
+                <!-- Page Heading -->
+                @isset($header)
+                    <header class="bg-white border-b border-slate-200/80">
+                        <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endisset
+
+                <!-- Page Content -->
+                <main class="flex-1">
+                    {{ $slot }}
+                </main>
+            </div>
         </div>
     </body>
 </html>
