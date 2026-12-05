@@ -127,13 +127,13 @@
                         <div class="mt-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 h-56">
                             <iframe
                                 title="FIN Express Office Location"
-                                src="https://www.google.com/maps?q=Simpang+Dewa+Ruci+Kuta+Bali&output=embed"
+                                src="https://www.google.com/maps?q=FIN+Express+Bali&output=embed"
                                 class="w-full h-full border-0"
                                 loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
 
-                        <a href="https://maps.google.com/?q=Simpang+Dewa+Ruci+No.+11+Kuta+Bali"
+                        <a href="https://maps.app.goo.gl/gxhhyXn1mXobDUjz8"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 border-fin-navy px-5 py-3 text-sm font-semibold text-fin-navy hover:bg-fin-navy hover:text-white transition-all duration-200 group">
