@@ -133,7 +133,7 @@
                     <!-- Brand Summary -->
                     <div class="space-y-4">
                         <a href="{{ route('home') }}" class="relative h-12 inline-flex items-center focus:outline-none">
-                            <span class="absolute left-[7%] w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white pointer-events-none"></span>
+                            <span class="absolute left-[8%] w-9 h-9 sm:left-[8%] sm:w-10 sm:h-10 rounded-full bg-white pointer-events-none"></span>
                             <img src="{{ asset('BGR_finexpressLogo.png') }}"
                                  alt="FIN Express"
                                  class="relative z-10 h-40 sm:h-44 w-auto object-contain">
