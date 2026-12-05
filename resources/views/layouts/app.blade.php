@@ -64,14 +64,20 @@
                                 </svg>
                             </button>
 
-                            <div x-show="open" x-cloak class="mt-1 pl-9 pr-2 space-y-1">
+                            <div x-show="open" x-cloak class="mt-1.5 ml-6 pl-3 border-l border-white/20 space-y-1">
                                 <a href="{{ route('admin.shipments.create') }}"
-                                   class="block px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipments.create') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
-                                    Tambah Tracking
+                                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipments.create') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    <span>Tambah Tracking</span>
                                 </a>
                                 <a href="{{ route('admin.shipments.index') }}"
-                                   class="block px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipments.index') || request()->routeIs('admin.shipments.edit') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
-                                    Riwayat Tracking
+                                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipments.index') || request()->routeIs('admin.shipments.edit') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                                    </svg>
+                                    <span>Riwayat Tracking</span>
                                 </a>
                             </div>
                         </div>
