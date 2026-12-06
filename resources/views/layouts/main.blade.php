@@ -28,7 +28,7 @@
                 <div class="flex items-center justify-between h-20">
                     <!-- Logo -->
                     <a href="{{ route('home') }}" class="flex items-center shrink-0 focus:outline-none">
-                        <img src="{{ asset('BGR_finexpressLogo.png') }}"
+                        <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}"
                              alt="FIN Express Logo"
                              class="h-24 sm:h-36 w-auto object-contain">
                     </a>
@@ -133,8 +133,8 @@
                     <!-- Brand Summary -->
                     <div class="space-y-4">
                         <a href="{{ route('home') }}" class="relative h-12 inline-flex items-center focus:outline-none">
-                            <span class="absolute left-[8%] w-9 h-9 sm:left-[8%] sm:w-10 sm:h-10 rounded-full bg-white pointer-events-none"></span>
-                            <img src="{{ asset('BGR_finexpressLogo.png') }}"
+                            <span class="absolute left-[5%] w-11 h-5 sm:w-12 sm:h-5 rounded-full bg-white pointer-events-none"></span>
+                            <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}"
                                  alt="FIN Express"
                                  class="relative z-10 h-40 sm:h-44 w-auto object-contain">
                         </a>

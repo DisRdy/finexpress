@@ -53,7 +53,7 @@
                                        name="resi"
                                        type="text"
                                        required
-                                       placeholder="Masukkan nomor resi (contoh: FIN-882910)"
+                                       placeholder="Masukkan nomor resi (contoh: FN-2000 123456)"
                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3.5 text-sm text-fin-charcoal placeholder-slate-400 focus:border-fin-navy focus:ring-fin-navy">
                             </div>
                             <button type="submit"

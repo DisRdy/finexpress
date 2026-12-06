@@ -30,7 +30,7 @@
                     <!-- Brand Logo -->
                     <div class="h-20 px-6 flex items-center justify-between border-b border-white/10">
                         <a href="{{ route('dashboard') }}" class="bg-white rounded-xl px-3 py-1.5 inline-flex items-center">
-                            <img src="{{ asset('BGR_finexpressLogo.png') }}" alt="FIN Express" class="h-9 w-auto object-contain">
+                            <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="h-9 w-auto object-contain">
                         </a>
                         <button type="button" @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,7 +115,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
-                    <img src="{{ asset('BGR_finexpressLogo.png') }}" alt="FIN Express" class="h-10 w-auto object-contain">
+                    <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="h-10 w-auto object-contain">
                     <div class="w-10"></div>
                 </div>
 

@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6 h-16 flex items-center justify-center">
         <a href="{{ route('home') }}" class="inline-flex items-center justify-center focus:outline-none">
-            <img src="{{ asset('BGR_finexpressLogo.png') }}"
+            <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}"
                  alt="FIN Express Logo"
                  class="h-48 sm:h-64 w-auto object-contain">
         </a>
