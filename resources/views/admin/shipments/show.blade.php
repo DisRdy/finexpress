@@ -64,16 +64,23 @@
                 <h4 class="text-sm font-extrabold uppercase tracking-wider text-fin-navy border-b border-slate-100 pb-3 mb-5">Shipment Information</h4>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 text-sm">
                     <div>
-                        <p class="text-xs font-bold uppercase text-slate-400">Weight</p>
-                        <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->weight ? $shipment->weight.' kg' : '-' }}</p>
+                        <p class="text-xs font-bold uppercase text-slate-400">Service</p>
+                        <p class="font-bold text-fin-navy mt-1 uppercase">{{ $shipment->service_type ?: '-' }}</p>
                     </div>
                     <div>
                         <p class="text-xs font-bold uppercase text-slate-400">Courier</p>
                         <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->courier_name ?: '-' }}</p>
                     </div>
                     <div>
-                        <p class="text-xs font-bold uppercase text-slate-400">Packages / Qty</p>
-                        <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->pieces ?: '-' }} pcs ({{ $shipment->quantity ?: '-' }})</p>
+                        <p class="text-xs font-bold uppercase text-slate-400">Type of Shipment</p>
+                        <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->type_of_shipment ?: '-' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold uppercase text-slate-400">Pickup Date / Time</p>
+                        <p class="font-semibold text-fin-charcoal mt-1">
+                            {{ $shipment->pickup_date?->format('d M Y') ?: '-' }}
+                            @if ($shipment->pickup_time) &bull; {{ $shipment->pickup_time }} @endif
+                        </p>
                     </div>
                     <div>
                         <p class="text-xs font-bold uppercase text-slate-400">Mode</p>
@@ -84,16 +91,16 @@
                         <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->package_description ?: '-' }}</p>
                     </div>
                     <div>
-                        <p class="text-xs font-bold uppercase text-slate-400">Payment Mode</p>
-                        <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->payment_mode ?: '-' }}</p>
+                        <p class="text-xs font-bold uppercase text-slate-400">QTY</p>
+                        <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->quantity ?: '-' }}</p>
                     </div>
                     <div>
-                        <p class="text-xs font-bold uppercase text-slate-400">Carrier</p>
+                        <p class="text-xs font-bold uppercase text-slate-400">Weight</p>
+                        <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->weight ? $shipment->weight.' kg' : '-' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold uppercase text-slate-400">Vendor</p>
                         <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->carrier_name ?: '-' }}</p>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold uppercase text-slate-400">Expected Delivery</p>
-                        <p class="font-semibold text-fin-charcoal mt-1">{{ $shipment->estimated_delivery_at?->format('d M Y') ?: '-' }}</p>
                     </div>
                 </div>
             </div>

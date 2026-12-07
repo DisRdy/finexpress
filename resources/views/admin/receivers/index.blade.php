@@ -64,7 +64,7 @@
                                         <a href="{{ route('admin.receivers.edit', $receiver) }}"
                                            class="text-xs font-semibold text-fin-navy hover:text-fin-red">Edit</a>
                                         <form action="{{ route('admin.receivers.destroy', $receiver) }}" method="POST" class="inline"
-                                              onsubmit="return confirm('Yakin ingin menghapus receiver {{ $receiver->name }}?');">
+                                              onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: this, message: 'Yakin ingin menghapus receiver {{ $receiver->name }}?' } }));">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Delete</button>

@@ -64,7 +64,7 @@
                                         <a href="{{ route('admin.shippers.edit', $shipper) }}"
                                            class="text-xs font-semibold text-fin-navy hover:text-fin-red">Edit</a>
                                         <form action="{{ route('admin.shippers.destroy', $shipper) }}" method="POST" class="inline"
-                                              onsubmit="return confirm('Yakin ingin menghapus shipper {{ $shipper->name }}?');">
+                                              onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: this, message: 'Yakin ingin menghapus shipper {{ $shipper->name }}?' } }));">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Delete</button>

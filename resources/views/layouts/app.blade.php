@@ -50,10 +50,10 @@
                             <span>Dashboard</span>
                         </a>
 
-                        <div x-data="{ open: {{ request()->routeIs('admin.shipments.*') ? 'true' : 'false' }} }">
+                        <div x-data="{ open: {{ request()->routeIs('admin.shipments.*') || request()->routeIs('admin.shipment-categories.*') ? 'true' : 'false' }} }">
                             <button type="button"
                                     @click="open = !open"
-                                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shipments.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shipments.*') || request()->routeIs('admin.shipment-categories.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
                                 <span class="flex items-center gap-3">
                                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
@@ -65,7 +65,15 @@
                                 </svg>
                             </button>
 
-                            <div x-show="open" x-cloak class="mt-1.5 ml-6 pl-3 border-l border-white/20 space-y-1">
+                            <div x-show="open"
+                                 x-transition:enter="transition ease-out duration-200"
+                                 x-transition:enter-start="opacity-0 -translate-y-1"
+                                 x-transition:enter-end="opacity-100 translate-y-0"
+                                 x-transition:leave="transition ease-in duration-150"
+                                 x-transition:leave-start="opacity-100 translate-y-0"
+                                 x-transition:leave-end="opacity-0 -translate-y-1"
+                                 x-cloak
+                                 class="mt-1.5 ml-6 pl-3 border-l border-white/20 space-y-1">
                                 <a href="{{ route('admin.shipments.create') }}"
                                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipments.create') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
                                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,13 +88,20 @@
                                     </svg>
                                     <span>Riwayat Tracking</span>
                                 </a>
+                                <a href="{{ route('admin.shipment-categories.index') }}"
+                                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.shipment-categories.*') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                    </svg>
+                                    <span>Shipment Kategori</span>
+                                </a>
                             </div>
                         </div>
 
-                        <div x-data="{ open: {{ request()->routeIs('admin.shippers.*') || request()->routeIs('admin.receivers.*') ? 'true' : 'false' }} }">
+                        <div x-data="{ open: {{ request()->routeIs('admin.shippers.*') || request()->routeIs('admin.receivers.*') || request()->routeIs('admin.vendors.*') || request()->routeIs('admin.couriers.*') ? 'true' : 'false' }} }">
                             <button type="button"
                                     @click="open = !open"
-                                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shippers.*') || request()->routeIs('admin.receivers.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shippers.*') || request()->routeIs('admin.receivers.*') || request()->routeIs('admin.vendors.*') || request()->routeIs('admin.couriers.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
                                 <span class="flex items-center gap-2.5 whitespace-nowrap text-[13px]">
                                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -120,6 +135,20 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                                     </svg>
                                     <span>Data Receiver</span>
+                                </a>
+                                <a href="{{ route('admin.vendors.index') }}"
+                                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.vendors.*') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                    </svg>
+                                    <span>Data Vendor</span>
+                                </a>
+                                <a href="{{ route('admin.couriers.index') }}"
+                                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('admin.couriers.*') ? 'bg-fin-red text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/>
+                                    </svg>
+                                    <span>Data Courier</span>
                                 </a>
                             </div>
                         </div>
@@ -192,5 +221,53 @@
                 <p class="text-sm font-semibold">{{ session('success') }}</p>
             </div>
         @endif
+
+        <!-- Reusable Delete Confirmation Modal -->
+        <div x-data="{ open: false, message: '', targetForm: null }"
+             x-on:open-confirm-modal.window="open = true; message = $event.detail.message; targetForm = $event.detail.form"
+             x-on:keydown.escape.window="open = false"
+             x-show="open"
+             x-cloak
+             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-fin-charcoal/50 backdrop-blur-xs"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0">
+            <div @click.outside="open = false"
+                 x-show="open"
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 scale-95"
+                 x-transition:enter-end="opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 scale-100"
+                 x-transition:leave-end="opacity-0 scale-95"
+                 class="w-full max-w-md rounded-2xl bg-white border border-slate-200/80 shadow-2xl p-6 space-y-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center shrink-0 text-fin-red">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-fin-navy">Konfirmasi Hapus</h3>
+                        <p class="mt-1 text-sm text-slate-600" x-text="message"></p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button"
+                            @click="open = false"
+                            class="px-4 py-2 rounded-xl border border-slate-200 bg-fin-surface text-sm font-semibold text-fin-charcoal hover:bg-slate-100 transition">
+                        Batal
+                    </button>
+                    <button type="button"
+                            @click="open = false; if (targetForm) { targetForm.submit(); }"
+                            class="px-4 py-2 rounded-xl bg-fin-red text-sm font-bold text-white hover:bg-red-700 shadow-sm transition">
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
     </body>
 </html>

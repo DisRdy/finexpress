@@ -106,18 +106,41 @@
                             @endif
                             @if ($shipment->show_shipment_info)
                                 <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Weight &amp; Packages</p>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Courier</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->courier_name ?: '-' }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Type of Shipment</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->type_of_shipment ?: '-' }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pickup Date &amp; Time</p>
                                     <p class="mt-1 text-sm font-semibold text-fin-charcoal">
-                                        {{ $shipment->weight ? $shipment->weight.' kg' : '-' }}
-                                        @if ($shipment->pieces)
-                                            &bull; {{ $shipment->pieces }} pcs
+                                        {{ $shipment->pickup_date?->format('d/m/Y') ?: '-' }}
+                                        @if ($shipment->pickup_time)
+                                            &bull; {{ $shipment->pickup_time }}
                                         @endif
                                     </p>
                                 </div>
-                                @if ($shipment->package_description)
-                                    <div>
-                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Product</p>
-                                        <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->package_description }}</p>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Mode</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->freight_mode ?: '-' }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Product</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->package_description ?: '-' }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">QTY &amp; Weight</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">
+                                        {{ $shipment->quantity ?? '-' }} qty
+                                        &bull; {{ $shipment->weight ? $shipment->weight.' kg' : '-' }}
+                                    </p>
+                                </div>
+                                @if ($shipment->comments)
+                                    <div class="sm:col-span-2 lg:col-span-3">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Comments</p>
+                                        <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->comments }}</p>
                                     </div>
                                 @endif
                             @endif

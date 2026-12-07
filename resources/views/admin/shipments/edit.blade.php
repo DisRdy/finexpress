@@ -30,7 +30,7 @@
                         <label for="service_type" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Layanan</label>
                         <select id="service_type" name="service_type" class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
                             <option value="">-- Pilih --</option>
-                            @foreach (['ANTRE', 'BEST', 'LAGAS', 'Domestic', 'International', 'Freight'] as $svc)
+                            @foreach (\App\Models\ShipmentCategory::query()->orderBy('name')->pluck('name') as $svc)
                                 <option value="{{ $svc }}" @selected(old('service_type', $shipment->service_type) === $svc)>{{ $svc }}</option>
                             @endforeach
                         </select>
@@ -169,7 +169,7 @@
 
                             <form action="{{ route('admin.shipments.histories.destroy', [$shipment, $history]) }}" method="POST"
                                   class="flex justify-end"
-                                  onsubmit="return confirm('Hapus riwayat ini?');">
+                                  onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: this, message: 'Hapus riwayat ini?' } }));">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Hapus Riwayat</button>
