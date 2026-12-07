@@ -28,9 +28,9 @@
                    class="fixed inset-y-0 left-0 z-50 w-64 bg-fin-navy text-white flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:inset-auto shrink-0">
                 <div>
                     <!-- Brand Logo -->
-                    <div class="h-20 px-6 flex items-center justify-between border-b border-white/10">
-                        <a href="{{ route('dashboard') }}" class="bg-white rounded-xl px-3 py-1.5 inline-flex items-center">
-                            <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="h-9 w-auto object-contain">
+                    <div class="h-20 px-4 flex items-center justify-between gap-2 border-b border-white/10">
+                        <a href="{{ route('dashboard') }}" class="flex-1 h-12 bg-white rounded-xl px-3 flex items-center justify-center overflow-hidden">
+                            <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="h-28 w-auto object-contain">
                         </a>
                         <button type="button" @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -156,7 +156,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
-                    <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="h-10 w-auto object-contain">
+                    <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="h-20 w-auto object-contain">
                     <div class="w-10"></div>
                 </div>
 
