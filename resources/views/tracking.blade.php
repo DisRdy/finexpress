@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Tracking — FIN Express | Lacak Pengiriman Anda')
+@section('title', 'Tracking — FIN Express | Track Your Shipment')
 
 @section('content')
     <!-- Page Header / Hero Banner -->
@@ -18,7 +18,7 @@
 
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Track Your Shipment</h1>
             <p class="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-                Pantau posisi dan status terkini paket Anda secara real-time menggunakan nomor resi FIN Express.
+                Monitor the real-time location and latest status of your package using your FIN Express tracking number.
             </p>
         </div>
     </section>
@@ -26,72 +26,106 @@
     <!-- Tracking Form & Result Section -->
     <section class="py-14 sm:py-20 bg-fin-surface">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-lg shadow-slate-200/70 border border-slate-200/80">
-                <h2 class="text-2xl font-extrabold text-fin-navy">Masukkan Nomor Resi</h2>
-                <p class="mt-2 text-sm text-slate-600">Masukkan nomor resi pengiriman Anda (contoh: <span class="font-semibold text-fin-charcoal">FN-2000 123456</span>) untuk melihat posisi paket.</p>
+            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-lg shadow-slate-200/70 border border-slate-200/80"
+                 x-data="{ loading: false }">
+                <h2 class="text-2xl font-extrabold text-fin-navy">Enter Tracking Number</h2>
+                <p class="mt-2 text-sm text-slate-600">
+                    Enter your shipment tracking number (e.g. <span class="font-semibold text-fin-charcoal">FN-2000 12345</span>) to view your package status and journey.
+                </p>
 
-                <form action="{{ route('tracking') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-3">
-                    <label for="tracking-number" class="sr-only">Nomor Resi</label>
+                <form action="{{ route('tracking') }}"
+                      method="GET"
+                      @submit="if ($el.checkValidity()) { loading = true }"
+                      class="mt-6 flex flex-col sm:flex-row gap-3">
+                    <label for="tracking-number" class="sr-only">Tracking Number</label>
                     <input id="tracking-number"
                            name="resi"
                            type="text"
                            required
+                           pattern="[A-Za-z0-9\-\s]+"
+                           title="Use only letters, numbers, spaces, or hyphens (e.g. FN-2000 12345)"
                            value="{{ $resi }}"
-                           placeholder="Masukkan nomor resi Anda..."
+                           placeholder="FN-2000 12345"
                            class="flex-1 rounded-xl border-slate-200 bg-fin-surface px-5 py-4 text-sm sm:text-base text-fin-charcoal placeholder-slate-400 focus:border-fin-navy focus:ring-fin-navy">
                     <button type="submit"
-                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-fin-red px-8 py-4 text-sm sm:text-base font-semibold text-white hover:bg-fin-red-dark transition-all duration-200 group">
-                        <span>Cek Resi</span>
-                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            :disabled="loading"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-fin-red px-8 py-4 text-sm sm:text-base font-semibold text-white hover:bg-fin-red-dark disabled:opacity-75 transition-all duration-200 group shrink-0">
+                        <span x-show="!loading">Track</span>
+                        <span x-show="loading" x-cloak>Tracking...</span>
+                        <svg x-show="!loading" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <svg x-show="loading" x-cloak class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                         </svg>
                     </button>
                 </form>
 
                 @if ($resi !== '' && $shipment)
-                    <!-- Shipment Summary -->
+                    <!-- Shipment Summary & Latest Status -->
                     <div class="mt-10 pt-8 border-t border-slate-200 space-y-8">
-                        <div>
-                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Nomor Resi</p>
-                            <h3 class="text-2xl font-extrabold text-fin-navy mt-0.5">{{ $shipment->tracking_number }}</h3>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Tracking Number</p>
+                                <h3 class="text-2xl font-extrabold text-fin-navy mt-0.5">{{ $shipment->tracking_number }}</h3>
+                            </div>
+                            <div class="flex flex-col sm:items-end gap-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Current Status</span>
+                                <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg border text-xs font-bold uppercase {{ $shipment->statusBadgeClass() }}">
+                                    {{ $shipment->statusLabel() }}
+                                </span>
+                            </div>
                         </div>
 
-                        <!-- Route & Details Grid -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl bg-fin-surface p-5 border border-slate-200/70">
+                        <!-- Route & Details Grid (No phone, email, or full address exposed) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 rounded-2xl bg-fin-surface p-5 sm:p-6 border border-slate-200/70">
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Asal &rarr; Tujuan</p>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Origin &rarr; Destination</p>
                                 <p class="mt-1 text-sm font-bold text-fin-charcoal">
                                     {{ $shipment->sender_city ?: 'Denpasar' }} &rarr; {{ $shipment->receiver_city ?: '-' }}
                                 </p>
                             </div>
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Layanan</p>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Service</p>
                                 <p class="mt-1 text-sm font-bold text-fin-navy uppercase">
                                     {{ $shipment->service_type ?: '-' }}
                                 </p>
                             </div>
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pengirim / Penerima</p>
-                                <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->sender_name ?: '-' }}</p>
-                                <p class="text-xs text-slate-500 truncate">Kepada: {{ $shipment->receiver_name ?: '-' }}</p>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Detail Paket</p>
-                                <p class="mt-1 text-sm font-semibold text-fin-charcoal">
-                                    {{ $shipment->weight ? $shipment->weight.' kg' : '-' }}
-                                    @if ($shipment->pieces)
-                                        &bull; {{ $shipment->pieces }} koli
-                                    @endif
-                                </p>
+                            @if ($shipment->show_shipper_info)
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Sender</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->sender_name ?: '-' }}</p>
+                                </div>
+                            @endif
+                            @if ($shipment->show_receiver_info)
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Receiver</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->receiver_name ?: '-' }}</p>
+                                </div>
+                            @endif
+                            @if ($shipment->show_shipment_info)
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Weight &amp; Packages</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">
+                                        {{ $shipment->weight ? $shipment->weight.' kg' : '-' }}
+                                        @if ($shipment->pieces)
+                                            &bull; {{ $shipment->pieces }} pcs
+                                        @endif
+                                    </p>
+                                </div>
                                 @if ($shipment->package_description)
-                                    <p class="text-xs text-slate-500 truncate">{{ $shipment->package_description }}</p>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Product</p>
+                                        <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->package_description }}</p>
+                                    </div>
                                 @endif
-                            </div>
+                            @endif
                         </div>
 
-                        <!-- Tracking History Timeline -->
+                        <!-- Shipment History Timeline -->
                         <div>
-                            <h4 class="text-sm font-bold uppercase tracking-wider text-fin-navy mb-5">Riwayat Perjalanan Paket</h4>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-fin-navy mb-5">Shipment History</h4>
 
                             @if ($shipment->histories->isNotEmpty())
                                 <div class="relative pl-6 border-l-2 border-slate-200 space-y-6">
@@ -115,7 +149,7 @@
                                             @if ($history->proof_url)
                                                 <a href="{{ $history->proof_url }}" target="_blank" rel="noopener noreferrer"
                                                    class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-fin-navy hover:text-fin-red">
-                                                    <span>Lihat Bukti Pengiriman</span>
+                                                    <span>View Map / Proof</span>
                                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                                 </a>
                                             @endif
@@ -123,20 +157,17 @@
                                     @endforeach
                                 </div>
                             @else
-                                <div class="rounded-xl bg-fin-surface border border-slate-200/70 p-5 text-sm text-slate-600">
-                                    Status saat ini: <strong class="text-fin-navy">{{ $shipment->statusLabel() }}</strong>.
-                                    @if ($shipment->shipped_at)
-                                        Dikirim pada {{ $shipment->shipped_at->format('d M Y, H:i') }}.
-                                    @endif
+                                <div class="rounded-xl bg-fin-surface border border-slate-200/70 p-6 text-center text-sm text-slate-600">
+                                    No tracking history entries have been recorded for this shipment yet.
                                 </div>
                             @endif
                         </div>
                     </div>
                 @elseif ($resi !== '')
                     <div class="mt-8 rounded-xl border border-fin-red/20 bg-red-50/60 p-6">
-                        <p class="text-sm font-bold text-fin-red">Nomor Resi "{{ $resi }}" Tidak Ditemukan</p>
+                        <p class="text-sm font-bold text-fin-red">Tracking Number "{{ $resi }}" Not Found</p>
                         <p class="mt-1 text-sm text-slate-600">
-                            Pastikan nomor resi yang Anda masukkan sudah benar. Untuk bantuan langsung, silakan hubungi Customer Care kami di
+                            Please double-check your tracking number. For direct assistance, contact our Customer Care at
                             <a href="https://wa.me/6281337537671" target="_blank" rel="noopener noreferrer" class="font-semibold text-fin-navy hover:text-fin-red underline">+6281337537671</a>.
                         </p>
                     </div>

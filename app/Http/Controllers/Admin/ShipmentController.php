@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreShipmentRequest;
+use App\Http\Requests\UpdateShipmentRequest;
 use App\Models\Shipment;
 use App\Models\ShipmentHistory;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ShipmentController extends Controller
@@ -16,6 +19,7 @@ class ShipmentController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $status = trim((string) $request->query('status', ''));
+        $category = trim((string) $request->query('category', ''));
 
         $shipments = Shipment::query()
             ->when($search !== '', function ($query) use ($search): void {
@@ -28,6 +32,9 @@ class ShipmentController extends Controller
                         ->orWhere('receiver_city', 'like', "%{$search}%");
                 });
             })
+            ->when($category !== '', function ($query) use ($category): void {
+                $query->where('service_type', $category);
+            })
             ->when($status !== '', function ($query) use ($status): void {
                 $query->where('current_status', $status);
             })
@@ -39,6 +46,7 @@ class ShipmentController extends Controller
             'shipments' => $shipments,
             'search' => $search,
             'status' => $status,
+            'category' => $category,
         ]);
     }
 
@@ -47,16 +55,53 @@ class ShipmentController extends Controller
         return view('admin.shipments.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreShipmentRequest $request): RedirectResponse
     {
-        $validated = $this->validateShipment($request);
-        $validated['tracking_key'] = Shipment::normalizeTrackingKey($validated['tracking_number']);
+        $validated = $request->validated();
+        $histories = $validated['histories'] ?? [];
+        unset($validated['histories']);
 
-        $shipment = Shipment::create($validated);
+        $validated['tracking_key'] = Shipment::normalizeTrackingKey($validated['tracking_number']);
+        $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
+        $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
+        $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
+
+        $shipment = DB::transaction(function () use ($validated, $histories): Shipment {
+            $shipment = Shipment::create($validated);
+
+            foreach ($histories as $item) {
+                $hasContent = ! empty($item['date']) || ! empty($item['remarks']) || ! empty($item['address']) || ! empty($item['link_map']);
+                if (! $hasContent) {
+                    continue;
+                }
+
+                $datePart = $item['date'] ?? now()->format('Y-m-d');
+                $timePart = $item['time'] ?? now()->format('H:i');
+
+                $shipment->histories()->create([
+                    'status' => $item['status'] ?? $shipment->current_status,
+                    'location' => $item['address'] ?? null,
+                    'description' => $item['remarks'] ?? null,
+                    'proof_url' => $item['link_map'] ?? null,
+                    'tracked_at' => Carbon::parse("{$datePart} {$timePart}"),
+                ]);
+            }
+
+            return $shipment;
+        });
 
         return redirect()
             ->route('admin.shipments.edit', $shipment)
-            ->with('success', 'Data pengiriman berhasil ditambahkan.');
+            ->with('success', 'Shipment and tracking history saved successfully.');
+    }
+
+    public function show(Shipment $shipment): View
+    {
+        $shipment->load('histories');
+
+        return view('admin.shipments.show', [
+            'shipment' => $shipment,
+        ]);
     }
 
     public function edit(Shipment $shipment): View
@@ -68,14 +113,19 @@ class ShipmentController extends Controller
         ]);
     }
 
-    public function update(Request $request, Shipment $shipment): RedirectResponse
+    public function update(UpdateShipmentRequest $request, Shipment $shipment): RedirectResponse
     {
-        $validated = $this->validateShipment($request, $shipment->id);
+        $validated = $request->validated();
         $validated['tracking_key'] = Shipment::normalizeTrackingKey($validated['tracking_number']);
+        $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
+        $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
+        $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
 
-        $shipment->update($validated);
+        DB::transaction(function () use ($shipment, $validated): void {
+            $shipment->update($validated);
+        });
 
-        return back()->with('success', 'Data pengiriman berhasil diperbarui.');
+        return back()->with('success', 'Shipment updated successfully.');
     }
 
     public function destroy(Shipment $shipment): RedirectResponse
@@ -84,7 +134,7 @@ class ShipmentController extends Controller
 
         return redirect()
             ->route('admin.shipments.index')
-            ->with('success', 'Data pengiriman berhasil dihapus.');
+            ->with('success', 'Shipment deleted successfully.');
     }
 
     public function storeHistory(Request $request, Shipment $shipment): RedirectResponse
@@ -97,10 +147,40 @@ class ShipmentController extends Controller
             'tracked_at' => ['required', 'date'],
         ]);
 
-        $shipment->histories()->create($validated);
-        $shipment->update(['current_status' => $validated['status']]);
+        DB::transaction(function () use ($shipment, $validated): void {
+            $exists = $shipment->histories()
+                ->where('status', $validated['status'])
+                ->where('tracked_at', Carbon::parse($validated['tracked_at']))
+                ->where('location', $validated['location'] ?? null)
+                ->exists();
 
-        return back()->with('success', 'Riwayat tracking berhasil ditambahkan.');
+            if (! $exists) {
+                $shipment->histories()->create($validated);
+            }
+
+            $shipment->update(['current_status' => $validated['status']]);
+        });
+
+        return back()->with('success', 'Tracking history added successfully.');
+    }
+
+    public function updateHistory(Request $request, Shipment $shipment, ShipmentHistory $history): RedirectResponse
+    {
+        if ($history->shipment_id !== $shipment->id) {
+            abort(404);
+        }
+
+        $validated = $request->validate([
+            'status' => ['required', 'string', 'max:30'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'proof_url' => ['nullable', 'url', 'max:500'],
+            'tracked_at' => ['required', 'date'],
+        ]);
+
+        $history->update($validated);
+
+        return back()->with('success', 'Tracking history updated successfully.');
     }
 
     public function destroyHistory(Shipment $shipment, ShipmentHistory $history): RedirectResponse
@@ -111,42 +191,6 @@ class ShipmentController extends Controller
 
         $history->delete();
 
-        return back()->with('success', 'Riwayat tracking berhasil dihapus.');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function validateShipment(Request $request, ?int $ignoreId = null): array
-    {
-        return $request->validate([
-            'tracking_number' => [
-                'required',
-                'string',
-                'max:60',
-                Rule::unique('shipments', 'tracking_number')->ignore($ignoreId),
-            ],
-            'service_type' => ['nullable', 'string', 'max:20'],
-            'current_status' => ['required', 'string', 'max:30'],
-            'sender_name' => ['nullable', 'string', 'max:255'],
-            'sender_phone' => ['nullable', 'string', 'max:40'],
-            'sender_city' => ['nullable', 'string', 'max:100'],
-            'sender_address' => ['nullable', 'string'],
-            'receiver_name' => ['nullable', 'string', 'max:255'],
-            'receiver_phone' => ['nullable', 'string', 'max:40'],
-            'receiver_city' => ['nullable', 'string', 'max:100'],
-            'receiver_address' => ['nullable', 'string'],
-            'weight' => ['nullable', 'numeric', 'min:0'],
-            'pieces' => ['nullable', 'integer', 'min:1'],
-            'package_description' => ['nullable', 'string', 'max:255'],
-            'freight_mode' => ['nullable', 'string', 'max:40'],
-            'courier_name' => ['nullable', 'string', 'max:80'],
-            'agent_name' => ['nullable', 'string', 'max:80'],
-            'carrier_reference_number' => ['nullable', 'string', 'max:120'],
-            'shipped_at' => ['nullable', 'date'],
-            'estimated_delivery_at' => ['nullable', 'date'],
-            'delivered_at' => ['nullable', 'date'],
-            'notes' => ['nullable', 'string'],
-        ]);
+        return back()->with('success', 'Tracking history deleted successfully.');
     }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="FIN Express — Layanan kurir, ekspedisi, dan kargo terpercaya dari Bali ke seluruh Indonesia dan mancanegara. Passion for Perfection.">
+    <meta name="description" content="FIN Express — Trusted courier, expedition, and cargo services from Bali to all of Indonesia and worldwide. Passion for Perfection.">
 
     <title>@yield('title', 'FIN Express — Passion for Perfection')</title>
 
@@ -39,7 +39,7 @@
                         <a href="{{ route('services') }}" class="text-sm font-semibold transition-colors {{ request()->routeIs('services') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Services</a>
                         <a href="{{ route('coverage') }}" class="text-sm font-semibold transition-colors {{ request()->routeIs('coverage') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Coverage</a>
                         <a href="{{ route('tracking') }}" class="text-sm font-semibold transition-colors {{ request()->routeIs('tracking') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Tracking</a>
-                        <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow group {{ request()->routeIs('contact') ? 'bg-fin-navy text-white ring-2 ring-fin-red/40' : 'bg-fin-red text-white hover:bg-fin-red-dark' }}">
+                        <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow group {{ request()->routeIs('contact') ? 'bg-fin-navy text-white' : 'bg-fin-red text-white hover:bg-fin-red-dark' }}">
                             <span>Contact</span>
                             <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -139,7 +139,7 @@
                                  class="relative z-10 h-40 sm:h-44 w-auto object-contain">
                         </a>
                         <p class="text-sm leading-relaxed text-slate-400">
-                            Mitra logistik, kurir, dan kargo terpercaya dari Bali ke seluruh Indonesia dan mancanegara dengan komitmen <span class="text-white font-semibold">Passion for Perfection</span>.
+                            Your trusted logistics, courier, and cargo partner from Bali to all of Indonesia and worldwide with a commitment to <span class="text-white font-semibold">Passion for Perfection</span>.
                         </p>
                     </div>
 
@@ -218,10 +218,10 @@
             <span class="pointer-events-none absolute right-full mr-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-fin-charcoal px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:opacity-100">
                 Chat via WhatsApp
             </span>
-            <a href="https://wa.me/6281337537671?text=Halo%20FIN%20Express%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20pengiriman."
+            <a href="https://wa.me/6281337537671?text=Hello%20FIN%20Express%2C%20I%20would%20like%20to%20inquire%20about%20your%20shipping%20services."
                target="_blank"
                rel="noopener noreferrer"
-               aria-label="Chat dengan FIN Express di WhatsApp"
+               aria-label="Chat with FIN Express on WhatsApp"
                class="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:bg-[#20BD5A]">
                 <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>

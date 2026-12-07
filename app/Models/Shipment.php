@@ -8,6 +8,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Shipment extends Model
 {
     /**
+     * @var array<string, string>
+     */
+    public const STATUSES = [
+        'accepted' => 'Accepted',
+        'picked_up' => 'Picked Up',
+        'in_transit' => 'In Transit',
+        'arrived_at_destination' => 'Arrived at Destination',
+        'out_for_delivery' => 'Out for Delivery',
+        'delivered' => 'Delivered',
+        'on_hold' => 'On Hold',
+        'returned' => 'Returned',
+        'cancelled' => 'Cancelled',
+    ];
+
+    /**
      * @var list<string>
      */
     protected $fillable = [
@@ -17,26 +32,37 @@ class Shipment extends Model
         'service_type',
         'sender_name',
         'sender_phone',
+        'sender_email',
         'sender_address',
         'sender_city',
         'receiver_name',
         'receiver_phone',
+        'receiver_email',
         'receiver_address',
         'receiver_city',
         'weight',
         'pieces',
+        'quantity',
         'package_description',
         'freight_mode',
         'payment_mode',
+        'total_freight',
         'carrier_name',
         'agent_name',
+        'type_of_shipment',
         'carrier_reference_number',
+        'departure_time',
+        'pickup_date',
+        'pickup_time',
         'courier_name',
         'current_status',
         'shipped_at',
         'estimated_delivery_at',
         'delivered_at',
         'notes',
+        'show_shipper_info',
+        'show_receiver_info',
+        'show_shipment_info',
     ];
 
     /**
@@ -47,9 +73,14 @@ class Shipment extends Model
         return [
             'weight' => 'decimal:2',
             'pieces' => 'integer',
+            'quantity' => 'integer',
+            'pickup_date' => 'date',
             'shipped_at' => 'datetime',
             'estimated_delivery_at' => 'datetime',
             'delivered_at' => 'datetime',
+            'show_shipper_info' => 'boolean',
+            'show_receiver_info' => 'boolean',
+            'show_shipment_info' => 'boolean',
         ];
     }
 
@@ -65,15 +96,16 @@ class Shipment extends Model
 
     public function statusLabel(): string
     {
+        if (isset(self::STATUSES[$this->current_status])) {
+            return self::STATUSES[$this->current_status];
+        }
+
         return match ($this->current_status) {
-            'delivered' => 'Delivered',
-            'out_for_delivery' => 'Out for Delivery',
-            'in_transit' => 'In Transit',
             'air_freight' => 'Air Freight',
             'sea_freight' => 'Sea Freight',
             'info_received' => 'Info Received',
             'failed_attempt' => 'Failed Attempt',
-            default => ucwords(str_replace('_', ' ', $this->current_status ?? 'pending')),
+            default => ucwords(str_replace('_', ' ', $this->current_status ?? 'accepted')),
         };
     }
 
@@ -81,8 +113,9 @@ class Shipment extends Model
     {
         return match ($this->current_status) {
             'delivered' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            'out_for_delivery', 'in_transit', 'air_freight', 'sea_freight' => 'bg-sky-50 text-fin-navy border-sky-200',
-            'failed_attempt' => 'bg-red-50 text-fin-red border-red-200',
+            'on_hold' => 'bg-amber-50 text-amber-700 border-amber-200',
+            'returned', 'cancelled', 'failed_attempt' => 'bg-red-50 text-fin-red border-red-200',
+            'accepted', 'picked_up', 'in_transit', 'arrived_at_destination', 'out_for_delivery', 'air_freight', 'sea_freight' => 'bg-sky-50 text-fin-navy border-sky-200',
             default => 'bg-slate-100 text-slate-700 border-slate-200',
         };
     }

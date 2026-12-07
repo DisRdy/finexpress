@@ -82,6 +82,22 @@
                             </div>
                         </div>
 
+                        <a href="{{ route('admin.shippers.index') }}"
+                           class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shippers.*') ? 'bg-fin-red text-white shadow-sm' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Data Shipper</span>
+                        </a>
+
+                        <a href="{{ route('admin.receivers.index') }}"
+                           class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.receivers.*') ? 'bg-fin-red text-white shadow-sm' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            <span>Receiver Auto Fill</span>
+                        </a>
+
                     </nav>
                 </div>
 
@@ -134,5 +150,21 @@
                 </main>
             </div>
         </div>
+
+        @if (session('success'))
+            <div x-data="{ show: true }"
+                 x-init="setTimeout(() => show = false, 3000)"
+                 x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 translate-y-2"
+                 class="fixed bottom-6 right-6 z-50 max-w-sm rounded-xl bg-fin-navy text-white px-5 py-3.5 shadow-xl border border-white/10 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <p class="text-sm font-semibold">{{ session('success') }}</p>
+            </div>
+        @endif
     </body>
 </html>

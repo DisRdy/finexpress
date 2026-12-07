@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ReceiverController;
 use App\Http\Controllers\Admin\ShipmentController;
+use App\Http\Controllers\Admin\ShipperController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TrackingController;
@@ -38,8 +40,13 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->prefix('dashboard')->name('admin.')->group(function (): void {
-    Route::resource('shipments', ShipmentController::class)->except(['show']);
+    Route::resource('shipments', ShipmentController::class);
+    Route::get('shippers/search', [ShipperController::class, 'search'])->name('shippers.search');
+    Route::resource('shippers', ShipperController::class)->except(['show']);
+    Route::get('receivers/search', [ReceiverController::class, 'search'])->name('receivers.search');
+    Route::resource('receivers', ReceiverController::class)->except(['show']);
     Route::post('shipments/{shipment}/histories', [ShipmentController::class, 'storeHistory'])->name('shipments.histories.store');
+    Route::put('shipments/{shipment}/histories/{history}', [ShipmentController::class, 'updateHistory'])->name('shipments.histories.update');
     Route::delete('shipments/{shipment}/histories/{history}', [ShipmentController::class, 'destroyHistory'])->name('shipments.histories.destroy');
 });
 

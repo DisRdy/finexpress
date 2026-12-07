@@ -1,17 +1,15 @@
 @extends('layouts.main')
 
-@section('title', 'Services — FIN Express | Solusi Pengiriman Lokal, Domestik & Internasional')
+@section('title', 'Services — FIN Express | Local, Domestic & International Shipping')
 
 @section('content')
     <!-- Page Header / Hero Banner -->
     <section class="relative overflow-hidden bg-fin-navy text-white py-20 lg:py-24">
-        <!-- Logistics Fleet Background Visual + Gradient Overlay -->
         <div class="absolute inset-0 bg-cover bg-center opacity-25"
              style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80');"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-fin-navy-dark via-fin-navy/90 to-fin-red/40"></div>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <!-- Breadcrumb -->
             <nav class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-300 mb-4" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
                 <span>/</span>
@@ -20,7 +18,7 @@
 
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Services</h1>
             <p class="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-                Solusi pengiriman terpadu dari Bali ke seluruh Indonesia hingga mancanegara — dirancang untuk kecepatan, keamanan, dan efisiensi biaya bisnis maupun personal Anda.
+                Integrated shipping solutions from Bali to all of Indonesia and worldwide — designed for speed, safety, and cost efficiency for your business and personal needs.
             </p>
         </div>
     </section>
@@ -30,8 +28,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl mb-12 reveal">
                 <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Our Local Delivery Services</span>
-                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-fin-navy">Layanan Pengiriman Lokal</h2>
-                <p class="mt-3 text-slate-600">Pilihan layanan kurir lokal yang fleksibel sesuai urgensi dan anggaran pengiriman Anda.</p>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-fin-navy">Local Delivery Solutions</h2>
+                <p class="mt-3 text-slate-600">Flexible local courier options tailored to your delivery urgency and budget.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -43,9 +41,9 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold text-fin-navy">ANTRE</h3>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-fin-red mt-1">Antaran Reguler</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-fin-red mt-1">Regular Delivery</p>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                        Layanan pengiriman reguler dengan tarif hemat dan efisien untuk dokumen maupun paket harian dengan estimasi waktu terukur.
+                        Economical and efficient regular delivery service for daily documents and parcels with reliable estimated transit times.
                     </p>
                 </div>
 
@@ -60,9 +58,9 @@
                         <span class="px-2.5 py-1 rounded-full bg-fin-red/10 text-fin-red text-xs font-bold">Next-Day</span>
                     </div>
                     <h3 class="text-xl font-bold text-fin-navy">BEST</h3>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-fin-red mt-1">Besok Sampai Tujuan</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-fin-red mt-1">Next-Day Delivery</p>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                        Layanan pengiriman cepat dengan estimasi sampai keesokan harinya (next-day delivery) untuk paket prioritas Anda.
+                        Express delivery service with guaranteed next-day arrival for your urgent and high-priority packages.
                     </p>
                 </div>
 
@@ -74,9 +72,9 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold text-fin-navy">LAGAS</h3>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-fin-red mt-1">Langsung Sampai</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-fin-red mt-1">Same-Day / Instant</p>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                        Layanan kurir dalam kota (city courier) dengan pengiriman instan/same-day yang cepat, aman, dan langsung sampai.
+                        City courier service offering instant and same-day delivery that is fast, secure, and direct to destination.
                     </p>
                 </div>
             </div>
@@ -85,7 +83,6 @@
 
     <!-- Section 2: Domestic & International Delivery Services -->
     <section id="freight-global" class="relative py-20 bg-fin-surface overflow-hidden">
-        <!-- Subtle Dot-Map Pattern Accent -->
         <div class="pointer-events-none absolute inset-0 opacity-[0.06]"
              style="background-image: radial-gradient(#0B4F7A 1.5px, transparent 1.5px); background-size: 20px 20px;"></div>
 
@@ -93,7 +90,7 @@
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Global &amp; Nationwide</span>
                 <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-fin-navy">Domestic &amp; International Delivery Services</h2>
-                <p class="mt-3 text-slate-600">Jaringan pengiriman terintegrasi untuk menjangkau seluruh kota di Indonesia dan destinasi internasional.</p>
+                <p class="mt-3 text-slate-600">An integrated delivery network reaching every city across Indonesia and international destinations.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -107,7 +104,7 @@
                     <div class="p-7">
                         <h3 class="text-xl font-bold text-fin-navy">Domestic</h3>
                         <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                            Pengiriman door-to-door ke seluruh kota di Indonesia melalui jalur udara, laut, dan darat dengan pelacakan akurat.
+                            Door-to-door shipping to all cities across Indonesia via air, sea, and land with accurate tracking.
                         </p>
                     </div>
                 </div>
@@ -122,7 +119,7 @@
                     <div class="p-7">
                         <h3 class="text-xl font-bold text-fin-navy">International</h3>
                         <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                            Pengiriman kargo dan dokumen ke mancanegara dengan dukungan pengurusan kepabeanan (customs clearance) yang andal.
+                            Cargo and document shipping worldwide supported by reliable and professional customs clearance.
                         </p>
                     </div>
                 </div>
@@ -137,7 +134,7 @@
                     <div class="p-7">
                         <h3 class="text-xl font-bold text-fin-navy">Contact Support</h3>
                         <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                            Layanan bantuan dan konsultasi pengiriman langsung bersama tim spesialis logistik kami untuk solusi terbaik.
+                            Direct shipping assistance and consultation with our logistics specialists for tailored solutions.
                         </p>
                     </div>
                 </div>
@@ -153,7 +150,7 @@
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl mb-12 reveal">
                 <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Features</span>
-                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Keunggulan Layanan Kami</h2>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Our Service Advantages</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -164,7 +161,7 @@
                         </svg>
                     </div>
                     <h3 class="text-lg font-bold text-white leading-snug">International Service Coverage &amp; Reliable Custom</h3>
-                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Jangkauan global dengan proses kepabeanan yang tertib dan terpercaya.</p>
+                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Global reach with orderly and trustworthy customs handling.</p>
                 </div>
 
                 <div class="reveal rounded-2xl bg-fin-navy-dark/80 border border-white/10 p-6 hover:border-fin-red/60 transition-colors">
@@ -174,7 +171,7 @@
                         </svg>
                     </div>
                     <h3 class="text-lg font-bold text-white leading-snug">Real-Time Tracking System</h3>
-                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Pantau status pengiriman Anda secara transparan kapan saja.</p>
+                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Monitor your shipment status transparently anytime.</p>
                 </div>
 
                 <div class="reveal rounded-2xl bg-fin-navy-dark/80 border border-white/10 p-6 hover:border-fin-red/60 transition-colors">
@@ -184,7 +181,7 @@
                         </svg>
                     </div>
                     <h3 class="text-lg font-bold text-white leading-snug">Customer Service &amp; Complaint Management</h3>
-                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Penanganan pertanyaan dan keluhan yang cepat serta solutif.</p>
+                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Fast, helpful, and solution-oriented customer support.</p>
                 </div>
 
                 <div class="reveal rounded-2xl bg-fin-navy-dark/80 border border-white/10 p-6 hover:border-fin-red/60 transition-colors">
@@ -194,7 +191,7 @@
                         </svg>
                     </div>
                     <h3 class="text-lg font-bold text-white leading-snug">For Regular Prices, Premium Services</h3>
-                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Tarif kompetitif dengan standar kualitas layanan terbaik.</p>
+                    <p class="mt-2 text-xs text-slate-300 leading-relaxed">Competitive rates paired with top-tier service quality.</p>
                 </div>
             </div>
         </div>
@@ -205,31 +202,30 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal rounded-3xl bg-fin-surface border border-slate-200/80 p-8 sm:p-12 shadow-sm"
                  x-data="{
-                    topic: 'Layanan Pengiriman Lokal (ANTRE / BEST / LAGAS)',
+                    topic: 'Local Delivery Services (ANTRE / BEST / LAGAS)',
                     get whatsappUrl() {
-                        const text = `Halo FIN Express, saya ingin bertanya mengenai: ${this.topic}`;
+                        const text = `Hello FIN Express, I would like to inquire about: ${this.topic}`;
                         return `https://wa.me/6281337537671?text=${encodeURIComponent(text)}`;
                     }
                  }">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <!-- Left: Interactive Dropdown + ASK NOW -->
                     <div class="lg:col-span-7 space-y-5">
                         <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Need Assistance?</span>
                         <h2 class="text-3xl sm:text-4xl font-extrabold text-fin-navy">Customer Services</h2>
                         <p class="text-slate-600 text-sm sm:text-base">
-                            Pilih topik layanan yang ingin Anda tanyakan, lalu klik <strong>ASK NOW</strong> untuk terhubung langsung dengan tim kami.
+                            Select a service topic below, then click <strong>ASK NOW</strong> to connect directly with our team.
                         </p>
 
                         <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                            <label for="cs-topic" class="sr-only">Pilih Topik Layanan</label>
+                            <label for="cs-topic" class="sr-only">Select Service Topic</label>
                             <select id="cs-topic"
                                     x-model="topic"
                                     class="flex-1 rounded-xl border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                <option value="Layanan Pengiriman Lokal (ANTRE / BEST / LAGAS)">Layanan Pengiriman Lokal (ANTRE / BEST / LAGAS)</option>
-                                <option value="Pengiriman Domestik (Seluruh Indonesia)">Pengiriman Domestik (Seluruh Indonesia)</option>
-                                <option value="Pengiriman Internasional & Customs">Pengiriman Internasional &amp; Customs</option>
-                                <option value="Permintaan Pick Up / Penjemputan Paket">Permintaan Pick Up / Penjemputan Paket</option>
-                                <option value="Cek Resi & Keluhan Pengiriman">Cek Resi &amp; Keluhan Pengiriman</option>
+                                <option value="Local Delivery Services (ANTRE / BEST / LAGAS)">Local Delivery Services (ANTRE / BEST / LAGAS)</option>
+                                <option value="Domestic Shipping (All of Indonesia)">Domestic Shipping (All of Indonesia)</option>
+                                <option value="International Shipping & Customs">International Shipping &amp; Customs</option>
+                                <option value="Pick Up Service Request">Pick Up Service Request</option>
+                                <option value="Shipment Tracking & Support">Shipment Tracking &amp; Support</option>
                             </select>
                             <a :href="whatsappUrl"
                                target="_blank"
@@ -243,7 +239,6 @@
                         </div>
                     </div>
 
-                    <!-- Right: Quick Contact Info -->
                     <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-5">
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-lg bg-fin-navy/10 text-fin-navy flex items-center justify-center shrink-0">

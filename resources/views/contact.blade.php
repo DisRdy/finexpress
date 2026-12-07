@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Contact — FIN Express | Hubungi Kami')
+@section('title', 'Contact — FIN Express | Contact Us')
 
 @section('content')
     <!-- Page Header / Hero Banner -->
@@ -18,7 +18,7 @@
 
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Contact</h1>
             <p class="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-                Tim kami siap membantu kebutuhan pengiriman lokal, domestik, maupun internasional Anda. Hubungi kami melalui saluran di bawah ini.
+                Our team is ready to assist with your local, domestic, and international shipping needs. Reach out to us through the channels below.
             </p>
         </div>
     </section>
@@ -74,7 +74,7 @@
                     <h2 class="text-lg font-bold text-white mb-4">FAQ Categories</h2>
                     <ul class="space-y-2.5 text-sm">
                         <li>
-                            <a href="https://wa.me/6281337537671?text=Halo%20FIN%20Express%2C%20saya%20ingin%20bertanya%20tentang%20Shipping%20Online."
+                            <a href="https://wa.me/6281337537671?text=Hello%20FIN%20Express%2C%20I%20would%20like%20to%20ask%20about%20Shipping%20Online."
                                target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-between text-white/90 hover:text-white transition-colors group">
                                 <span>Shipping Online</span>
@@ -82,7 +82,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://wa.me/6281337537671?text=Halo%20FIN%20Express%2C%20saya%20ingin%20bertanya%20tentang%20Duties%20and%20Taxes."
+                            <a href="https://wa.me/6281337537671?text=Hello%20FIN%20Express%2C%20I%20would%20like%20to%20ask%20about%20Duties%20and%20Taxes."
                                target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-between text-white/90 hover:text-white transition-colors group">
                                 <span>Duties and Taxes</span>
@@ -90,7 +90,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://wa.me/6281337537671?text=Halo%20FIN%20Express%2C%20saya%20ingin%20bertanya%20tentang%20Return%20Shipments."
+                            <a href="https://wa.me/6281337537671?text=Hello%20FIN%20Express%2C%20I%20would%20like%20to%20ask%20about%20Return%20Shipments."
                                target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-between text-white/90 hover:text-white transition-colors group">
                                 <span>Return Shipments</span>
@@ -98,7 +98,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://wa.me/6281337537671?text=Halo%20FIN%20Express%2C%20saya%20ingin%20bertanya%20tentang%20Payment%20and%20Billing."
+                            <a href="https://wa.me/6281337537671?text=Hello%20FIN%20Express%2C%20I%20would%20like%20to%20ask%20about%20Payment%20and%20Billing."
                                target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-between text-white/90 hover:text-white transition-colors group">
                                 <span>Payment and Billing</span>
@@ -133,7 +133,7 @@
                                 referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
 
-                        <a href="https://maps.app.goo.gl/ADUodwaZZvwVs8eb7?g_st=ac"
+                        <a href="https://maps.app.goo.gl/gxhhyXn1mXobDUjz8"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 border-fin-navy px-5 py-3 text-sm font-semibold text-fin-navy hover:bg-fin-navy hover:text-white transition-all duration-200 group">
@@ -151,7 +151,7 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Send a Message</span>
                         <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-fin-navy">Get In Touch</h2>
                         <p class="mt-2 text-sm text-slate-600">
-                            Isi formulir di bawah ini dan tim kami akan segera merespons pertanyaan Anda.
+                            Fill out the form below and our team will get back to you shortly.
                         </p>
 
                         @if (session('success'))
@@ -167,7 +167,7 @@
                                 <div>
                                     <label for="name" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">Name *</label>
                                     <input id="name" name="name" type="text" required value="{{ old('name') }}"
-                                           placeholder="Nama lengkap Anda"
+                                           placeholder="Your full name"
                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     @error('name')
                                         <p class="mt-1 text-xs text-fin-red">{{ $message }}</p>
@@ -177,7 +177,7 @@
                                 <div>
                                     <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">Phone *</label>
                                     <input id="phone" name="phone" type="text" required value="{{ old('phone') }}"
-                                           placeholder="Contoh: +62813..."
+                                           placeholder="e.g. +62813..."
                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     @error('phone')
                                         <p class="mt-1 text-xs text-fin-red">{{ $message }}</p>
@@ -189,7 +189,7 @@
                                 <div>
                                     <label for="email" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">Email *</label>
                                     <input id="email" name="email" type="email" required value="{{ old('email') }}"
-                                           placeholder="nama@email.com"
+                                           placeholder="name@email.com"
                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     @error('email')
                                         <p class="mt-1 text-xs text-fin-red">{{ $message }}</p>
@@ -199,7 +199,7 @@
                                 <div>
                                     <label for="subject" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">Subject *</label>
                                     <input id="subject" name="subject" type="text" required value="{{ old('subject') }}"
-                                           placeholder="Topik pesan Anda"
+                                           placeholder="Your message subject"
                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     @error('subject')
                                         <p class="mt-1 text-xs text-fin-red">{{ $message }}</p>
@@ -210,7 +210,7 @@
                             <div>
                                 <label for="message" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">Message *</label>
                                 <textarea id="message" name="message" rows="4" required
-                                          placeholder="Tuliskan detail kebutuhan pengiriman atau pertanyaan Anda..."
+                                          placeholder="Write your shipping inquiry or question..."
                                           class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">{{ old('message') }}</textarea>
                                 @error('message')
                                     <p class="mt-1 text-xs text-fin-red">{{ $message }}</p>
@@ -233,9 +233,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal rounded-3xl bg-fin-surface border border-slate-200/80 p-8 sm:p-12 shadow-sm"
                  x-data="{
-                    topic: 'Layanan Pengiriman Lokal (ANTRE / BEST / LAGAS)',
+                    topic: 'Local Delivery Services (ANTRE / BEST / LAGAS)',
                     get whatsappUrl() {
-                        const text = `Halo FIN Express, saya ingin bertanya mengenai: ${this.topic}`;
+                        const text = `Hello FIN Express, I would like to inquire about: ${this.topic}`;
                         return `https://wa.me/6281337537671?text=${encodeURIComponent(text)}`;
                     }
                  }">
@@ -244,19 +244,19 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Need Assistance?</span>
                         <h2 class="text-3xl sm:text-4xl font-extrabold text-fin-navy">Customer Services</h2>
                         <p class="text-slate-600 text-sm sm:text-base">
-                            Pilih topik layanan yang ingin Anda tanyakan, lalu klik <strong>ASK NOW</strong> untuk terhubung langsung dengan tim kami.
+                            Select a service topic below, then click <strong>ASK NOW</strong> to connect directly with our team.
                         </p>
 
                         <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                            <label for="cs-topic-contact" class="sr-only">Pilih Topik Layanan</label>
+                            <label for="cs-topic-contact" class="sr-only">Select Service Topic</label>
                             <select id="cs-topic-contact"
                                     x-model="topic"
                                     class="flex-1 rounded-xl border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                <option value="Layanan Pengiriman Lokal (ANTRE / BEST / LAGAS)">Layanan Pengiriman Lokal (ANTRE / BEST / LAGAS)</option>
-                                <option value="Pengiriman Domestik (Seluruh Indonesia)">Pengiriman Domestik (Seluruh Indonesia)</option>
-                                <option value="Pengiriman Internasional & Customs">Pengiriman Internasional &amp; Customs</option>
-                                <option value="Permintaan Pick Up / Penjemputan Paket">Permintaan Pick Up / Penjemputan Paket</option>
-                                <option value="Cek Resi & Keluhan Pengiriman">Cek Resi &amp; Keluhan Pengiriman</option>
+                                <option value="Local Delivery Services (ANTRE / BEST / LAGAS)">Local Delivery Services (ANTRE / BEST / LAGAS)</option>
+                                <option value="Domestic Shipping (All of Indonesia)">Domestic Shipping (All of Indonesia)</option>
+                                <option value="International Shipping & Customs">International Shipping &amp; Customs</option>
+                                <option value="Pick Up Service Request">Pick Up Service Request</option>
+                                <option value="Shipment Tracking & Support">Shipment Tracking &amp; Support</option>
                             </select>
                             <a :href="whatsappUrl"
                                target="_blank"

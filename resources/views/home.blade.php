@@ -1,9 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'FIN Express — Passion for Perfection | Kurir & Kargo Terpercaya')
+@section('title', 'FIN Express — Passion for Perfection | Trusted Courier & Cargo')
 
 @section('content')
-    <!-- 1. Hero Section (Solid, Modern, Tanpa Carousel) -->
+    <!-- 1. Hero Section (Solid, Modern, No Carousel) -->
     <section id="home" class="relative overflow-hidden bg-gradient-to-br from-fin-surface via-white to-slate-50 border-t border-slate-200/70 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -15,18 +15,18 @@
                     </h1>
 
                     <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                        Layanan kurir, ekspedisi, dan kargo terpercaya dari Bali ke seluruh Indonesia dan mancanegara. Cepat, aman, dan terpantau untuk kebutuhan personal maupun bisnis Anda.
+                        Trusted courier, expedition, and cargo services from Bali to all of Indonesia and worldwide. Fast, safe, and fully tracked for your personal and business needs.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#tracking" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-fin-red text-white font-semibold text-sm sm:text-base shadow-md shadow-fin-red/20 hover:bg-fin-red-dark hover:-translate-y-0.5 transition-all duration-200 group">
-                            <span>Lacak Paket</span>
+                        <a href="{{ route('tracking') }}" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-fin-red text-white font-semibold text-sm sm:text-base shadow-md shadow-fin-red/20 hover:bg-fin-red-dark hover:-translate-y-0.5 transition-all duration-200 group">
+                            <span>Track Package</span>
                             <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                             </svg>
                         </a>
-                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border-2 border-fin-navy text-fin-navy font-semibold text-sm sm:text-base hover:bg-fin-navy hover:text-white transition-all duration-200">
-                            <span>Hubungi Kami</span>
+                        <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border-2 border-fin-navy text-fin-navy font-semibold text-sm sm:text-base hover:bg-fin-navy hover:text-white transition-all duration-200">
+                            <span>Contact Us</span>
                         </a>
                     </div>
                 </div>
@@ -42,23 +42,23 @@
                             </div>
                             <div>
                                 <h2 class="text-lg font-bold text-fin-navy">Quick Tracking</h2>
-                                <p class="text-xs text-slate-500">Cek status pengiriman Anda secara instan</p>
+                                <p class="text-xs text-slate-500">Check your shipment status instantly</p>
                             </div>
                         </div>
 
                         <form action="{{ route('tracking') }}" method="GET" class="space-y-3">
                             <div>
-                                <label for="quick-tracking-input" class="sr-only">Nomor Resi</label>
+                                <label for="quick-tracking-input" class="sr-only">Tracking Number</label>
                                 <input id="quick-tracking-input"
                                        name="resi"
                                        type="text"
                                        required
-                                       placeholder="Masukkan nomor resi (contoh: FN-2000 123456)"
+                                       placeholder="Enter tracking number (e.g. FN-2000 080878)"
                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3.5 text-sm text-fin-charcoal placeholder-slate-400 focus:border-fin-navy focus:ring-fin-navy">
                             </div>
                             <button type="submit"
                                     class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-fin-navy px-5 py-3.5 text-sm font-semibold text-white hover:bg-fin-navy-dark transition-all duration-200 group">
-                                <span>Lacak Sekarang</span>
+                                <span>Track Now</span>
                                 <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                                 </svg>
@@ -66,8 +66,8 @@
                         </form>
 
                         <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 text-xs text-slate-500">
-                            <span>Layanan Pick Up Tersedia</span>
-                            <span class="font-semibold text-fin-red">Bali &amp; Seluruh Indonesia</span>
+                            <span>Pick Up Service Available</span>
+                            <span class="font-semibold text-fin-red">Bali &amp; All of Indonesia</span>
                         </div>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
             <div class="max-w-2xl mb-12 reveal">
                 <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Freight Solutions</span>
                 <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Domestic &amp; International Freight Services</h2>
-                <p class="mt-3 text-slate-300">Solusi kargo terpadu melalui jalur udara, laut, dan darat untuk skala bisnis maupun pengiriman besar.</p>
+                <p class="mt-3 text-slate-300">Integrated cargo solutions via air, sea, and land for business scale and large shipments.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -94,10 +94,10 @@
                     </div>
                     <h3 class="text-xl font-bold text-white">Air Freight</h3>
                     <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                        Pengiriman kargo udara berkecepatan tinggi untuk kebutuhan mendesak antar pulau maupun ekspor-impor internasional.
+                        High-speed air cargo delivery for urgent inter-island needs and international export-import shipments.
                     </p>
-                    <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-slate-200 transition-colors group">
-                        <span>Minta Penawaran</span>
+                    <a href="{{ route('contact') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-slate-200 transition-colors group">
+                        <span>Request a Quote</span>
                         <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -111,10 +111,10 @@
                     </div>
                     <h3 class="text-xl font-bold text-white">Sea Freight</h3>
                     <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                        Layanan kargo laut FCL &amp; LCL yang efisien secara biaya untuk pengiriman volume besar ke seluruh pelabuhan tujuan.
+                        Cost-efficient FCL &amp; LCL sea cargo services for high-volume shipments to all destination ports.
                     </p>
-                    <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-slate-200 transition-colors group">
-                        <span>Minta Penawaran</span>
+                    <a href="{{ route('contact') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-slate-200 transition-colors group">
+                        <span>Request a Quote</span>
                         <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -128,10 +128,10 @@
                     </div>
                     <h3 class="text-xl font-bold text-white">Land Freight / Trucking</h3>
                     <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                        Armada darat fleksibel untuk distribusi barang antar kota dan antar provinsi dengan jadwal teratur dan aman.
+                        Flexible land fleet for inter-city and inter-province cargo distribution with scheduled and safe departures.
                     </p>
-                    <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-slate-200 transition-colors group">
-                        <span>Minta Penawaran</span>
+                    <a href="{{ route('contact') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-slate-200 transition-colors group">
+                        <span>Request a Quote</span>
                         <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -139,33 +139,33 @@
         </div>
     </section>
 
-    <!-- 6. Why Choose Us / Features + Animated Counter -->
+    <!-- 3. Why Choose Us / Features + Animated Counter -->
     <section id="why-us" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-6 space-y-6 reveal">
                     <span class="text-xs font-bold uppercase tracking-widest text-fin-red">Why Choose Us</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-fin-navy">Keunggulan Layanan FIN Express</h2>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-fin-navy">The FIN Express Advantage</h2>
                     <p class="text-slate-600 leading-relaxed">
-                        Kami menggabungkan ketepatan operasional, keamanan penanganan, dan layanan pelanggan yang responsif di setiap pengiriman.
+                        We combine operational precision, safe handling, and responsive customer service in every single shipment.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
                         <div class="p-5 rounded-xl bg-fin-surface border border-slate-100">
-                            <h3 class="font-bold text-fin-navy">Kecepatan Tepat Waktu</h3>
-                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Rute terjadwal untuk menjaga ketepatan estimasi tiba.</p>
+                            <h3 class="font-bold text-fin-navy">On-Time Speed</h3>
+                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Scheduled routes to keep delivery estimates accurate.</p>
                         </div>
                         <div class="p-5 rounded-xl bg-fin-surface border border-slate-100">
-                            <h3 class="font-bold text-fin-navy">Keamanan Terjamin</h3>
-                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Penanganan profesional dari pick up hingga serah terima.</p>
+                            <h3 class="font-bold text-fin-navy">Guaranteed Safety</h3>
+                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Professional handling from pick up to final delivery.</p>
                         </div>
                         <div class="p-5 rounded-xl bg-fin-surface border border-slate-100">
-                            <h3 class="font-bold text-fin-navy">Jangkauan Luas</h3>
-                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Melayani Bali, seluruh Indonesia, hingga mancanegara.</p>
+                            <h3 class="font-bold text-fin-navy">Wide Coverage</h3>
+                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Serving Bali, all of Indonesia, and worldwide destinations.</p>
                         </div>
                         <div class="p-5 rounded-xl bg-fin-surface border border-slate-100">
-                            <h3 class="font-bold text-fin-navy">Dukungan Pelanggan</h3>
-                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Tim support responsif siap membantu setiap kebutuhan Anda.</p>
+                            <h3 class="font-bold text-fin-navy">Customer Support</h3>
+                            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Responsive support team ready to assist your needs.</p>
                         </div>
                     </div>
                 </div>
@@ -174,23 +174,22 @@
                 <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 reveal">
                     <div class="rounded-2xl bg-fin-surface border border-slate-200/70 p-5 sm:p-8 text-center">
                         <div class="text-2xl sm:text-4xl font-extrabold text-fin-red counter" data-target="15000" data-suffix="+">0</div>
-                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Paket Terkirim</p>
+                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Packages Delivered</p>
                     </div>
                     <div class="rounded-2xl bg-fin-surface border border-slate-200/70 p-5 sm:p-8 text-center">
                         <div class="text-2xl sm:text-4xl font-extrabold text-fin-navy counter" data-target="34" data-suffix="+">0</div>
-                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Provinsi Terjangkau</p>
+                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Provinces Covered</p>
                     </div>
                     <div class="rounded-2xl bg-fin-surface border border-slate-200/70 p-5 sm:p-8 text-center">
                         <div class="text-2xl sm:text-4xl font-extrabold text-fin-navy counter" data-target="99" data-suffix="%">0</div>
-                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Tingkat Keamanan</p>
+                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Safety Rate</p>
                     </div>
                     <div class="rounded-2xl bg-fin-surface border border-slate-200/70 p-5 sm:p-8 text-center">
                         <div class="text-2xl sm:text-4xl font-extrabold text-fin-red counter" data-target="24" data-suffix="/7">0</div>
-                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Monitoring Pengiriman</p>
+                        <p class="mt-2 text-xs sm:text-sm font-semibold text-fin-navy">Shipment Monitoring</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
 @endsection

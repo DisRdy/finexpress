@@ -12,12 +12,6 @@
 
     <div class="py-8">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            @if (session('success'))
-                <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm font-medium text-emerald-800">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             <!-- Update Shipment Form -->
             <form action="{{ route('admin.shipments.update', $shipment) }}" method="POST"
                   class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-6">
@@ -45,7 +39,7 @@
                     <div>
                         <label for="current_status" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Status Saat Ini *</label>
                         <select id="current_status" name="current_status" required class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
-                            @foreach (['pending' => 'Pending', 'info_received' => 'Info Received', 'in_transit' => 'In Transit', 'out_for_delivery' => 'Out for Delivery', 'air_freight' => 'Air Freight', 'sea_freight' => 'Sea Freight', 'delivered' => 'Delivered', 'failed_attempt' => 'Failed Attempt'] as $val => $label)
+                            @foreach (\App\Models\Shipment::STATUSES as $val => $label)
                                 <option value="{{ $val }}" @selected(old('current_status', $shipment->current_status) === $val)>{{ $label }}</option>
                             @endforeach
                         </select>
@@ -102,7 +96,7 @@
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Status *</label>
                         <select name="status" required class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
-                            @foreach (['info_received' => 'Info Received', 'in_transit' => 'In Transit', 'out_for_delivery' => 'Out for Delivery', 'air_freight' => 'Air Freight', 'sea_freight' => 'Sea Freight', 'delivered' => 'Delivered', 'failed_attempt' => 'Failed Attempt'] as $val => $label)
+                            @foreach (\App\Models\Shipment::STATUSES as $val => $label)
                                 <option value="{{ $val }}">{{ $label }}</option>
                             @endforeach
                         </select>
@@ -124,34 +118,61 @@
                     </div>
                     <div class="sm:col-span-2 flex justify-end">
                         <button type="submit"
-                                class="px-6 py-2.5 rounded-xl bg-fin-red text-white text-sm font-bold hover:bg-fin-red-dark transition-colors">
-                            + Tambah Riwayat
+                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-fin-red text-white text-sm font-bold hover:bg-fin-red-dark transition-colors">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            <span>Tambah Riwayat</span>
                         </button>
                     </div>
                 </form>
 
-                <!-- Existing History List -->
-                <div class="pt-4 border-t border-slate-100 space-y-3">
+                <!-- Existing History List (Editable) -->
+                <div class="pt-4 border-t border-slate-100 space-y-4">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Riwayat Saat Ini</h4>
                     @forelse ($shipment->histories as $history)
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-fin-surface p-4 border border-slate-200/70">
-                            <div>
-                                <p class="text-sm font-bold text-fin-navy">
-                                    {{ ucwords(str_replace('_', ' ', $history->status)) }}
-                                    @if ($history->location)
-                                        <span class="text-fin-charcoal font-semibold">&mdash; {{ $history->location }}</span>
-                                    @endif
-                                </p>
-                                <p class="text-xs text-slate-500 mt-0.5">
-                                    {{ $history->tracked_at?->format('d M Y, H:i') }}
-                                    @if ($history->description) &bull; {{ $history->description }} @endif
-                                </p>
-                            </div>
+                        <div class="rounded-xl bg-fin-surface p-4 border border-slate-200/70 space-y-3">
+                            <form action="{{ route('admin.shipments.histories.update', [$shipment, $history]) }}" method="POST"
+                                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                                @csrf
+                                @method('PUT')
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Status</label>
+                                    <select name="status" required class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
+                                        @foreach (\App\Models\Shipment::STATUSES as $val => $label)
+                                            <option value="{{ $val }}" @selected($history->status === $val)>{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Waktu</label>
+                                    <input name="tracked_at" type="datetime-local" required
+                                           value="{{ $history->tracked_at?->format('Y-m-d\TH:i') }}"
+                                           class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Lokasi</label>
+                                    <input name="location" type="text" value="{{ $history->location }}"
+                                           class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Keterangan</label>
+                                    <input name="description" type="text" value="{{ $history->description }}"
+                                           class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
+                                </div>
+                                <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-end gap-3">
+                                    <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-fin-navy text-white text-xs font-semibold hover:bg-fin-navy-dark">
+                                        Simpan Riwayat
+                                    </button>
+                                </div>
+                            </form>
+
                             <form action="{{ route('admin.shipments.histories.destroy', [$shipment, $history]) }}" method="POST"
+                                  class="flex justify-end"
                                   onsubmit="return confirm('Hapus riwayat ini?');">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Hapus</button>
+                                <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Hapus Riwayat</button>
                             </form>
                         </div>
                     @empty

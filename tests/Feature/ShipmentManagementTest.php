@@ -1,0 +1,331 @@
+<?php
+
+use App\Models\Shipment;
+use App\Models\User;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+beforeEach(function (): void {
+    if (! Schema::hasTable('shipments')) {
+        Schema::create('shipments', function (Blueprint $table): void {
+            $table->id();
+            $table->unsignedBigInteger('legacy_wp_post_id')->nullable();
+            $table->string('tracking_number', 60)->unique();
+            $table->string('tracking_key', 60)->unique();
+            $table->string('service_type', 20)->nullable();
+            $table->string('sender_name')->nullable();
+            $table->string('sender_phone', 40)->nullable();
+            $table->string('sender_email', 150)->nullable();
+            $table->text('sender_address')->nullable();
+            $table->string('sender_city', 100)->nullable();
+            $table->string('receiver_name')->nullable();
+            $table->string('receiver_phone', 40)->nullable();
+            $table->string('receiver_email', 150)->nullable();
+            $table->text('receiver_address')->nullable();
+            $table->string('receiver_city', 100)->nullable();
+            $table->decimal('weight', 8, 2)->nullable();
+            $table->unsignedSmallInteger('pieces')->nullable();
+            $table->unsignedInteger('quantity')->nullable();
+            $table->string('package_description')->nullable();
+            $table->string('freight_mode', 40)->nullable();
+            $table->string('payment_mode', 30)->nullable();
+            $table->string('total_freight', 60)->nullable();
+            $table->string('carrier_name', 80)->nullable();
+            $table->string('agent_name', 80)->nullable();
+            $table->string('type_of_shipment', 80)->nullable();
+            $table->string('carrier_reference_number', 120)->nullable();
+            $table->string('departure_time', 20)->nullable();
+            $table->date('pickup_date')->nullable();
+            $table->string('pickup_time', 20)->nullable();
+            $table->string('courier_name', 80)->nullable();
+            $table->string('current_status', 30)->default('accepted');
+            $table->dateTime('shipped_at')->nullable();
+            $table->dateTime('estimated_delivery_at')->nullable();
+            $table->dateTime('delivered_at')->nullable();
+            $table->text('notes')->nullable();
+            $table->boolean('show_shipper_info')->default(true);
+            $table->boolean('show_receiver_info')->default(true);
+            $table->boolean('show_shipment_info')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    if (! Schema::hasTable('shipment_histories')) {
+        Schema::create('shipment_histories', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('shipment_id')->constrained('shipments')->cascadeOnDelete();
+            $table->string('status', 30);
+            $table->string('location')->nullable();
+            $table->text('description')->nullable();
+            $table->string('proof_url', 500)->nullable();
+            $table->dateTime('tracked_at');
+            $table->timestamps();
+        });
+    }
+});
+
+test('authenticated user can create a shipment with history', function (): void {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 12345',
+        'service_type' => 'BEST',
+        'current_status' => 'accepted',
+        'sender_name' => 'PT Bali Express',
+        'receiver_name' => 'John Doe',
+        'sender_city' => 'Denpasar',
+        'receiver_city' => 'Jakarta',
+        'show_shipper_info' => '1',
+        'show_receiver_info' => '1',
+        'show_shipment_info' => '1',
+        'histories' => [
+            [
+                'date' => '2026-12-07',
+                'time' => '10:30',
+                'status' => 'accepted',
+                'remarks' => 'Package accepted at Denpasar Hub',
+                'address' => 'Denpasar',
+            ],
+        ],
+    ]);
+
+    $shipment = Shipment::where('tracking_key', 'FN200012345')->first();
+    expect($shipment)->not->toBeNull();
+    expect($shipment->histories)->toHaveCount(1);
+    $response->assertRedirect(route('admin.shipments.edit', $shipment));
+});
+
+test('duplicate tracking number is rejected', function (): void {
+    $user = User::factory()->create();
+
+    Shipment::create([
+        'tracking_number' => 'FN-2000 12345',
+        'tracking_key' => 'FN200012345',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($user)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 12345',
+        'current_status' => 'accepted',
+    ]);
+
+    $response->assertSessionHasErrors('tracking_number');
+});
+
+test('required fields are validated when creating shipment', function (): void {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->post(route('admin.shipments.store'), []);
+
+    $response->assertSessionHasErrors(['tracking_number', 'current_status']);
+});
+
+test('authenticated user can add shipment history', function (): void {
+    $user = User::factory()->create();
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 55555',
+        'tracking_key' => 'FN200055555',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($user)->post(route('admin.shipments.histories.store', $shipment), [
+        'status' => 'in_transit',
+        'location' => 'Surabaya Hub',
+        'description' => 'In transit to Jakarta',
+        'tracked_at' => '2026-12-07 14:00:00',
+    ]);
+
+    $response->assertRedirect();
+    expect($shipment->fresh()->current_status)->toBe('in_transit');
+    expect($shipment->histories()->count())->toBe(1);
+});
+
+test('authenticated user can edit and update a shipment', function (): void {
+    $user = User::factory()->create();
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 77777',
+        'tracking_key' => 'FN200077777',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($user)->put(route('admin.shipments.update', $shipment), [
+        'tracking_number' => 'FN-2000 77777',
+        'service_type' => 'ANTRE',
+        'current_status' => 'delivered',
+        'receiver_city' => 'Bandung',
+    ]);
+
+    $response->assertRedirect();
+    expect($shipment->fresh()->current_status)->toBe('delivered');
+    expect($shipment->fresh()->receiver_city)->toBe('Bandung');
+});
+
+test('authenticated user can delete a shipment', function (): void {
+    $user = User::factory()->create();
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 88888',
+        'tracking_key' => 'FN200088888',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($user)->delete(route('admin.shipments.destroy', $shipment));
+
+    $response->assertRedirect(route('admin.shipments.index'));
+    expect(Shipment::find($shipment->id))->toBeNull();
+});
+
+test('authenticated user can search shipments by tracking number', function (): void {
+    $user = User::factory()->create();
+    Shipment::create([
+        'tracking_number' => 'FN-2000 11111',
+        'tracking_key' => 'FN200011111',
+        'current_status' => 'accepted',
+    ]);
+    Shipment::create([
+        'tracking_number' => 'FN-2000 99999',
+        'tracking_key' => 'FN200099999',
+        'current_status' => 'delivered',
+    ]);
+
+    $response = $this->actingAs($user)->get(route('admin.shipments.index', ['search' => '11111']));
+
+    $response->assertOk();
+    $response->assertSee('FN-2000 11111');
+    $response->assertDontSee('FN-2000 99999');
+});
+
+test('authenticated user can view shipment detail page', function (): void {
+    $user = User::factory()->create();
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 22222',
+        'tracking_key' => 'FN200022222',
+        'sender_name' => 'Bali Sender',
+        'receiver_name' => 'Jakarta Receiver',
+        'current_status' => 'in_transit',
+    ]);
+
+    $response = $this->actingAs($user)->get(route('admin.shipments.show', $shipment));
+
+    $response->assertOk();
+    $response->assertSee('FN-2000 22222');
+    $response->assertSee('Bali Sender');
+    $response->assertSee('Jakarta Receiver');
+});
+
+test('public tracking displays shipment and respects show information flags', function (): void {
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 33333',
+        'tracking_key' => 'FN200033333',
+        'sender_name' => 'Hidden Shipper',
+        'receiver_name' => 'Visible Receiver',
+        'current_status' => 'in_transit',
+        'show_shipper_info' => false,
+        'show_receiver_info' => true,
+        'show_shipment_info' => true,
+    ]);
+
+    $response = $this->get(route('tracking', ['resi' => 'FN-2000 33333']));
+
+    $response->assertOk();
+    $response->assertSee('FN-2000 33333');
+    $response->assertDontSee('Hidden Shipper');
+    $response->assertSee('Visible Receiver');
+});
+
+test('public tracking shows not found message for invalid tracking number', function (): void {
+    $response = $this->get(route('tracking', ['resi' => 'FN-NOT-FOUND']));
+
+    $response->assertOk();
+    $response->assertSee('Not Found');
+});
+
+test('normalized tracking_key prevents duplicate resi with different spacing or casing', function (): void {
+    $user = User::factory()->create();
+
+    Shipment::create([
+        'tracking_number' => 'FN-2000 12345',
+        'tracking_key' => 'FN200012345',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($user)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'fn200012345',
+        'current_status' => 'accepted',
+    ]);
+
+    $response->assertSessionHasErrors('tracking_key');
+});
+
+test('public tracking search is case-insensitive and space-insensitive', function (): void {
+    Shipment::create([
+        'tracking_number' => 'FN-2000 44444',
+        'tracking_key' => 'FN200044444',
+        'current_status' => 'returned',
+    ]);
+
+    $response = $this->get(route('tracking', ['resi' => 'fn200044444']));
+
+    $response->assertOk();
+    $response->assertSee('FN-2000 44444');
+});
+
+test('public tracking handles empty search gracefully', function (): void {
+    $response = $this->get(route('tracking'));
+
+    $response->assertOk();
+    $response->assertSee('Enter Tracking Number');
+    $response->assertDontSee('Not Found');
+});
+
+test('public tracking never leaks sensitive phone email or full address', function (): void {
+    Shipment::create([
+        'tracking_number' => 'FN-2000 66666',
+        'tracking_key' => 'FN200066666',
+        'sender_name' => 'PT Rahasia',
+        'sender_phone' => '081999888777',
+        'sender_email' => 'secret-sender@example.com',
+        'sender_address' => 'Jl. Rahasia No. 99',
+        'receiver_name' => 'Budi Santoso',
+        'receiver_phone' => '081222333444',
+        'receiver_email' => 'secret-receiver@example.com',
+        'receiver_address' => 'Jl. Pribadi No. 10',
+        'current_status' => 'in_transit',
+        'show_shipper_info' => true,
+        'show_receiver_info' => true,
+    ]);
+
+    $response = $this->get(route('tracking', ['resi' => 'FN-2000 66666']));
+
+    $response->assertOk();
+    $response->assertDontSee('081999888777');
+    $response->assertDontSee('secret-sender@example.com');
+    $response->assertDontSee('Jl. Rahasia No. 99');
+    $response->assertDontSee('081222333444');
+    $response->assertDontSee('secret-receiver@example.com');
+    $response->assertDontSee('Jl. Pribadi No. 10');
+});
+
+test('public tracking displays histories in descending chronological order', function (): void {
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 10101',
+        'tracking_key' => 'FN200010101',
+        'service_type' => 'WORLDWIDE',
+        'current_status' => 'in_transit',
+    ]);
+
+    $shipment->histories()->create([
+        'status' => 'accepted',
+        'location' => 'Denpasar',
+        'tracked_at' => '2026-12-06 09:00:00',
+    ]);
+    $shipment->histories()->create([
+        'status' => 'in_transit',
+        'location' => 'Jakarta',
+        'tracked_at' => '2026-12-07 11:00:00',
+    ]);
+
+    $response = $this->get(route('tracking', ['resi' => 'FN-2000 10101']));
+
+    $response->assertOk();
+    $response->assertSeeInOrder(['Jakarta', 'Denpasar']);
+});

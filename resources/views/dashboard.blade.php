@@ -1,16 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <h2 class="font-extrabold text-xl text-fin-navy leading-tight">
-                    Dashboard FIN Express
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Ringkasan operasional pengiriman &amp; tracking resi</p>
-            </div>
-            <a href="{{ route('admin.shipments.create') }}"
-               class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fin-red text-white text-sm font-semibold hover:bg-fin-red-dark transition-colors shadow-sm">
-                <span>+ Tambah Resi Baru</span>
-            </a>
+        <div>
+            <h2 class="font-extrabold text-xl text-fin-navy leading-tight">
+                Dashboard FIN Express
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Ringkasan operasional pengiriman &amp; tracking resi</p>
         </div>
     </x-slot>
 
