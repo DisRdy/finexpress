@@ -523,12 +523,22 @@
                                         value="{{ old('package_description') }}" placeholder="Document / Parcel"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
-                                <div>
+                                <div x-data="{ origin: @js(old('sender_city', '')) }">
                                     <label for="sender_city"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Origin</label>
                                     <input id="sender_city" name="sender_city" type="text"
-                                        value="{{ old('sender_city', 'Denpasar') }}" placeholder="Origin city"
+                                        x-model="origin" list="origin_suggestions" placeholder="Origin city"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    <datalist id="origin_suggestions">
+                                        <option value="Denpasar">
+                                    </datalist>
+                                    <div class="mt-1.5 flex items-center gap-2">
+                                        <span class="text-[11px] text-slate-400">Rekomendasi:</span>
+                                        <button type="button" @click="origin = 'Denpasar'"
+                                            class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-fin-surface border border-slate-200 text-fin-navy hover:bg-fin-navy hover:text-white transition">
+                                            Denpasar
+                                        </button>
+                                    </div>
                                 </div>
                                 <div>
                                     <label for="receiver_city"
