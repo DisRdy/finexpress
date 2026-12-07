@@ -472,29 +472,27 @@
                                     selectedType: '{{ in_array(old('type_of_shipment'), ['Paket', 'Document', '']) ? old('type_of_shipment') : 'Other' }}',
                                     customType: '{{ in_array(old('type_of_shipment'), ['Paket', 'Document', '']) ? '' : old('type_of_shipment') }}'
                                 }">
-                                    <label for="type_of_shipment_select" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Type of Shipment</label>
-                                    <select id="type_of_shipment_select"
-                                            x-model="selectedType"
-                                            :name="selectedType === 'Other' ? '' : 'type_of_shipment'"
-                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    <label for="type_of_shipment_select"
+                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Type
+                                        of Shipment</label>
+                                    <select id="type_of_shipment_select" x-model="selectedType"
+                                        :name="selectedType === 'Other' ? '' : 'type_of_shipment'"
+                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                         <option value="">-- Select Type --</option>
                                         <option value="Paket">Paket</option>
                                         <option value="Document">Document</option>
                                         <option value="Other">Other</option>
                                     </select>
-                                    <input x-show="selectedType === 'Other'"
-                                           x-cloak
-                                           type="text"
-                                           x-model="customType"
-                                           :name="selectedType === 'Other' ? 'type_of_shipment' : ''"
-                                           placeholder="Enter type of shipment"
-                                           class="mt-2 w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    <input x-show="selectedType === 'Other'" x-cloak type="text" x-model="customType"
+                                        :name="selectedType === 'Other' ? 'type_of_shipment' : ''"
+                                        placeholder="Enter type of shipment"
+                                        class="mt-2 w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
                                 <div>
                                     <label for="pickup_date"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Pickup
                                         Date</label>
-                                    <input id="pickup_date" name="pickup_date" type="date" lang="id-ID"
+                                    <input id="pickup_date" name="pickup_date" type="text" placeholder="dd/mm/yyyy"
                                         value="{{ old('pickup_date') }}"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
@@ -690,4 +688,16 @@
             </form>
         </div>
     </div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            flatpickr('#pickup_date', {
+                dateFormat: 'Y-m-d',
+                altInput: true,
+                altFormat: 'd/m/Y',
+                allowInput: true,
+            });
+        });
+    </script>
 </x-app-layout>
