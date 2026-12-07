@@ -637,14 +637,6 @@
                                                placeholder="Location / Hub address"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Link Map</label>
-                                        <input type="url"
-                                               :name="`histories[${index}][link_map]`"
-                                               x-model="item.link_map"
-                                               placeholder="https://maps.google.com/..."
-                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                    </div>
                                 </div>
                             </div>
                         </template>
