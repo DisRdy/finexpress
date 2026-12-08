@@ -33,10 +33,10 @@
                     @endforeach
                 </select>
 
-                <input type="date" name="date_from" value="{{ $dateFrom }}" title="Dari Tanggal"
-                       class="rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                <input type="date" name="date_to" value="{{ $dateTo }}" title="Sampai Tanggal"
-                       class="rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                <input type="text" name="date_from" value="{{ $dateFrom }}" placeholder="dd/mm/yyyy" title="Dari Tanggal"
+                       class="js-date-filter rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                <input type="text" name="date_to" value="{{ $dateTo }}" placeholder="dd/mm/yyyy" title="Sampai Tanggal"
+                       class="js-date-filter rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
 
                 <div class="flex gap-2">
                     <button type="submit"
@@ -118,4 +118,16 @@
             </div>
         </div>
     </div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            flatpickr('.js-date-filter', {
+                dateFormat: 'Y-m-d',
+                altInput: true,
+                altFormat: 'd/m/Y',
+                allowInput: true,
+            });
+        });
+    </script>
 </x-app-layout>
