@@ -33,12 +33,17 @@
                     @endforeach
                 </select>
 
+                <input type="date" name="date_from" value="{{ $dateFrom }}" title="Dari Tanggal"
+                       class="rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                <input type="date" name="date_to" value="{{ $dateTo }}" title="Sampai Tanggal"
+                       class="rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+
                 <div class="flex gap-2">
                     <button type="submit"
                             class="px-5 py-2.5 rounded-xl bg-fin-navy text-white text-sm font-semibold hover:bg-fin-navy-dark transition-colors">
                         Filter
                     </button>
-                    @if ($search !== '' || $status !== '' || $category !== '')
+                    @if ($search !== '' || $status !== '' || $category !== '' || $dateFrom !== '' || $dateTo !== '')
                         <a href="{{ route('admin.shipments.index') }}"
                            class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 text-center">
                             Reset
@@ -54,6 +59,7 @@
                         <thead class="bg-fin-surface text-left text-[11px] font-bold uppercase tracking-wider text-slate-500">
                             <tr>
                                 <th class="px-3 py-3">Nomor Resi</th>
+                                <th class="px-3 py-3">Tanggal</th>
                                 <th class="px-3 py-3">Shipper</th>
                                 <th class="px-3 py-3">Receiver</th>
                                 <th class="px-3 py-3">Origin</th>
@@ -71,6 +77,7 @@
                                             {{ $shipment->tracking_number }}
                                         </a>
                                     </td>
+                                    <td class="px-3 py-3 text-slate-600 whitespace-nowrap">{{ $shipment->created_at?->format('d/m/Y') ?: '-' }}</td>
                                     <td class="px-3 py-3 text-slate-600 max-w-[110px] truncate">{{ $shipment->sender_name ?: '-' }}</td>
                                     <td class="px-3 py-3 text-slate-600 max-w-[110px] truncate">{{ $shipment->receiver_name ?: '-' }}</td>
                                     <td class="px-3 py-3 text-slate-600 max-w-[90px] truncate">{{ $shipment->sender_city ?: '-' }}</td>

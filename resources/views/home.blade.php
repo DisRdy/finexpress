@@ -88,8 +88,8 @@
                 <!-- Air Freight -->
                 <div class="reveal group rounded-2xl bg-fin-navy-dark/80 border border-white/10 p-8 hover:border-white/30 hover:-translate-y-1 transition-all duration-300">
                     <div class="w-12 h-12 rounded-xl bg-fin-red text-white flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold text-white">Air Freight</h3>
@@ -105,8 +105,12 @@
                 <!-- Sea Freight -->
                 <div class="reveal group rounded-2xl bg-fin-navy-dark/80 border border-white/10 p-8 hover:border-white/30 hover:-translate-y-1 transition-all duration-300">
                     <div class="w-12 h-12 rounded-xl bg-fin-red text-white flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 17l2-2m0 0l7-7 7 7M5 15v4a2 2 0 002 2h10a2 2 0 002-2v-4"/>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                            <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/>
+                            <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/>
+                            <path d="M12 10v4"/>
+                            <path d="M12 2v3"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold text-white">Sea Freight</h3>
@@ -122,8 +126,12 @@
                 <!-- Land Freight / Trucking -->
                 <div class="reveal group rounded-2xl bg-fin-navy-dark/80 border border-white/10 p-8 hover:border-white/30 hover:-translate-y-1 transition-all duration-300">
                     <div class="w-12 h-12 rounded-xl bg-fin-red text-white flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                            <path d="M15 18H9"/>
+                            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                            <circle cx="17" cy="18" r="2"/>
+                            <circle cx="7" cy="18" r="2"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold text-white">Land Freight / Trucking</h3>

@@ -13,6 +13,8 @@ class Shipment extends Model
     public const STATUSES = [
         'accepted' => 'Accepted',
         'picked_up' => 'Picked Up',
+        'processed' => 'Processed',
+        'departure' => 'Departure',
         'in_transit' => 'In Transit',
         'arrived_at_destination' => 'Arrived at Destination',
         'out_for_delivery' => 'Out for Delivery',

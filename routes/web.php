@@ -37,6 +37,8 @@ Route::get('/dashboard', function (Request $request) {
     $search = trim((string) $request->query('search', ''));
     $status = trim((string) $request->query('status', ''));
     $category = trim((string) $request->query('category', ''));
+    $dateFrom = trim((string) $request->query('date_from', ''));
+    $dateTo = trim((string) $request->query('date_to', ''));
 
     $recentShipments = Shipment::query()
         ->when($search !== '', function ($query) use ($search): void {
@@ -55,6 +57,15 @@ Route::get('/dashboard', function (Request $request) {
         ->when($status !== '', function ($query) use ($status): void {
             $query->where('current_status', $status);
         })
+        ->when($dateFrom !== '' && $dateTo !== '', function ($query) use ($dateFrom, $dateTo): void {
+            $query->whereDate('created_at', '>=', $dateFrom)->whereDate('created_at', '<=', $dateTo);
+        })
+        ->when($dateFrom !== '' && $dateTo === '', function ($query) use ($dateFrom): void {
+            $query->whereDate('created_at', $dateFrom);
+        })
+        ->when($dateFrom === '' && $dateTo !== '', function ($query) use ($dateTo): void {
+            $query->whereDate('created_at', $dateTo);
+        })
         ->orderByDesc('id')
         ->paginate(10)
         ->withQueryString();
@@ -68,6 +79,8 @@ Route::get('/dashboard', function (Request $request) {
         'search' => $search,
         'status' => $status,
         'category' => $category,
+        'dateFrom' => $dateFrom,
+        'dateTo' => $dateTo,
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
