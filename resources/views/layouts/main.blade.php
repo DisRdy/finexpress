@@ -30,7 +30,7 @@
                     <a href="{{ route('home') }}" class="flex items-center shrink-0 focus:outline-none">
                         <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}"
                              alt="FIN Express Logo"
-                             class="h-24 sm:h-36 w-auto object-contain">
+                             class="h-48 sm:h-48 w-auto object-contain">
                     </a>
 
                     <!-- Desktop Navigation -->
