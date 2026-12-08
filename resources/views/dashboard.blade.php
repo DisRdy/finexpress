@@ -32,12 +32,12 @@
 
             <!-- Search & Filters -->
             <form action="{{ route('dashboard') }}" method="GET"
-                  class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row gap-3">
+                  class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-wrap items-center gap-3">
                 <input type="text"
                        name="search"
                        value="{{ $search }}"
                        placeholder="Search by Nomor Resi (e.g. FN-2000 12345), shipper, receiver..."
-                       class="flex-1 rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                       class="flex-1 min-w-[200px] rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
 
                 <select name="category"
                         class="rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
@@ -56,9 +56,9 @@
                 </select>
 
                 <input type="text" name="date_from" value="{{ $dateFrom }}" placeholder="dd/mm/yyyy" title="Dari Tanggal"
-                       class="js-date-filter rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                       class="js-date-filter w-36 rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                 <input type="text" name="date_to" value="{{ $dateTo }}" placeholder="dd/mm/yyyy" title="Sampai Tanggal"
-                       class="js-date-filter rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                       class="js-date-filter w-36 rounded-xl border-slate-200 bg-fin-surface px-3.5 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
 
                 <div class="flex gap-2">
                     <button type="submit"
