@@ -28,7 +28,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- 1. Email -->
-                <a href="mailto:fxpcsdps@finexpress.co.id"
+                <a href="mailto:salesmarketing@finexpress.co.id"
                    class="reveal group rounded-2xl border border-slate-200/80 bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-200/60 hover:border-fin-navy/30">
                     <div class="w-12 h-12 rounded-xl bg-fin-navy/10 text-fin-navy flex items-center justify-center mb-5 group-hover:bg-fin-navy group-hover:text-white transition-colors">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -37,7 +37,7 @@
                     </div>
                     <h2 class="text-lg font-bold text-fin-navy">Email</h2>
                     <p class="mt-2 text-sm font-medium text-slate-600 break-all group-hover:text-fin-red transition-colors">
-                        fxpcsdps@finexpress.co.id
+                        salesmarketing@finexpress.co.id
                     </p>
                 </a>
 
