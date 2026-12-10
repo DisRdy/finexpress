@@ -11,6 +11,7 @@ class Receiver extends Model
      */
     protected $fillable = [
         'name',
+        'contact_person',
         'phone',
         'email',
         'address',

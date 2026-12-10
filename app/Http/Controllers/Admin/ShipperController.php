@@ -62,6 +62,7 @@ class ShipperController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'contact_name' => ['nullable', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:40', Rule::unique('shippers', 'phone')],
             'email' => ['nullable', 'email', 'max:150'],
             'address' => ['required', 'string'],
@@ -85,6 +86,7 @@ class ShipperController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'contact_name' => ['nullable', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:40', Rule::unique('shippers', 'phone')->ignore($shipper->id)],
             'email' => ['nullable', 'email', 'max:150'],
             'address' => ['required', 'string'],

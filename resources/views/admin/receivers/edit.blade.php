@@ -25,6 +25,16 @@
                     @error('name') <p class="mt-1 text-xs text-fin-red">{{ $message }}</p> @enderror
                 </div>
 
+                <div>
+                    <label for="contact_person" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">
+                        Contact Person
+                    </label>
+                    <input id="contact_person" name="contact_person" type="text" value="{{ old('contact_person', $receiver->contact_person) }}"
+                           placeholder="Enter contact person"
+                           class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                    @error('contact_person') <p class="mt-1 text-xs text-fin-red">{{ $message }}</p> @enderror
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                         <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">

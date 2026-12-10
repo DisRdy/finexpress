@@ -61,6 +61,7 @@ class ReceiverController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'contact_person' => ['nullable', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:40', Rule::unique('receivers', 'phone')],
             'email' => ['nullable', 'email', 'max:150'],
             'address' => ['required', 'string'],
@@ -84,6 +85,7 @@ class ReceiverController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'contact_person' => ['nullable', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:40', Rule::unique('receivers', 'phone')->ignore($receiver->id)],
             'email' => ['nullable', 'email', 'max:150'],
             'address' => ['required', 'string'],

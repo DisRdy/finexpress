@@ -23,7 +23,7 @@
                 <input type="text"
                        name="search"
                        value="{{ $search }}"
-                       placeholder="Search by shipper name, phone, or email..."
+                       placeholder="Search by company name, phone, or email..."
                        class="flex-1 rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
 
                 <div class="flex gap-2">
@@ -46,7 +46,7 @@
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
                         <thead class="bg-fin-surface text-left text-xs font-bold uppercase tracking-wider text-slate-500">
                             <tr>
-                                <th class="px-6 py-3.5">Shipper Name</th>
+                                <th class="px-6 py-3.5">Company Name</th>
                                 <th class="px-6 py-3.5">Phone</th>
                                 <th class="px-6 py-3.5">Email</th>
                                 <th class="px-6 py-3.5">Address</th>

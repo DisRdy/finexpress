@@ -11,6 +11,7 @@ class Shipper extends Model
      */
     protected $fillable = [
         'name',
+        'contact_name',
         'phone',
         'email',
         'address',
