@@ -3,9 +3,34 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="FIN Express — Trusted courier, expedition, and cargo services from Bali to all of Indonesia and worldwide. Passion for Perfection.">
+    <meta name="description" content="@yield('meta_description', 'FIN Express — Trusted courier, expedition, and cargo services from Bali to all of Indonesia and worldwide. Passion for Perfection.')">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FIN Express">
+    <meta property="og:title" content="@yield('title', 'FIN Express — Passion for Perfection')">
+    <meta property="og:description" content="@yield('meta_description', 'FIN Express — Trusted courier, expedition, and cargo services from Bali to all of Indonesia and worldwide. Passion for Perfection.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('LogoFIN.svg') }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="@yield('title', 'FIN Express — Passion for Perfection')">
+    <meta name="twitter:description" content="@yield('meta_description', 'FIN Express — Trusted courier, expedition, and cargo services from Bali to all of Indonesia and worldwide. Passion for Perfection.')">
 
     <title>@yield('title', 'FIN Express — Passion for Perfection')</title>
+
+    <script type="application/ld+json">
+        {
+            "@@context": "https://schema.org",
+            "@@type": "Organization",
+            "name": "FIN Express",
+            "url": "{{ url('/') }}",
+            "logo": "{{ asset('LogoFIN.svg') }}"
+        }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('LogoFIN.svg') }}">
 
