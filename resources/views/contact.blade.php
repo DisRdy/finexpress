@@ -291,7 +291,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-xs font-bold uppercase tracking-wider text-slate-400">CUSTOMER EMAIL</p>
-                                <p class="text-sm font-bold text-fin-navy mt-0.5 break-all">fxpcsdps@finexpress.co.id</p>
+                                <p class="text-sm font-bold text-fin-navy mt-0.5 break-all">salesmarketing@finexpress.co.id</p>
                             </div>
                         </div>
                     </div>
