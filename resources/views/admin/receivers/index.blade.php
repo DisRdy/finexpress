@@ -46,7 +46,7 @@
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
                         <thead class="bg-fin-surface text-left text-xs font-bold uppercase tracking-wider text-slate-500">
                             <tr>
-                                <th class="px-6 py-3.5">Receiver Name</th>
+                                <th class="px-6 py-3.5">Company Name</th>
                                 <th class="px-6 py-3.5">Contact Person</th>
                                 <th class="px-6 py-3.5">Phone</th>
                                 <th class="px-6 py-3.5">Email</th>

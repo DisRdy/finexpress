@@ -17,10 +17,10 @@
 
                 <div>
                     <label for="name" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">
-                        Receiver Name <span class="text-fin-red">*</span>
+                        Company Name <span class="text-fin-red">*</span>
                     </label>
                     <input id="name" name="name" type="text" required value="{{ old('name') }}"
-                           placeholder="Enter receiver name"
+                           placeholder="Enter company name"
                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                     @error('name') <p class="mt-1 text-xs text-fin-red">{{ $message }}</p> @enderror
                 </div>

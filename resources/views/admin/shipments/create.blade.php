@@ -98,6 +98,7 @@
                                  shipperLoading: false,
                                  selectedShipper: null,
                                  senderName: @js(old('sender_name', '')),
+                                 senderContactName: @js(old('sender_contact_name', '')),
                                  senderPhone: @js(old('sender_phone', '')),
                                  senderEmail: @js(old('sender_email', '')),
                                  senderAddress: @js(old('sender_address', '')),
@@ -128,6 +129,7 @@
                                  selectShipper(shipper) {
                                      this.selectedShipper = shipper;
                                      this.senderName = shipper.name || '';
+                                     this.senderContactName = shipper.contact_name || '';
                                      this.senderPhone = shipper.phone || '';
                                      this.senderEmail = shipper.email || '';
                                      this.senderAddress = shipper.address || '';
@@ -136,6 +138,7 @@
                                  clearShipper() {
                                      this.selectedShipper = null;
                                      this.senderName = '';
+                                     this.senderContactName = '';
                                      this.senderPhone = '';
                                      this.senderEmail = '';
                                      this.senderAddress = '';
@@ -234,10 +237,18 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div>
                                     <label for="sender_name"
-                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Shipper
+                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Company
                                         Name</label>
                                     <input id="sender_name" name="sender_name" type="text" x-model="senderName"
-                                        placeholder="Enter shipper name"
+                                        placeholder="Enter company name"
+                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                </div>
+                                <div>
+                                    <label for="sender_contact_name"
+                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Contact
+                                        Name</label>
+                                    <input id="sender_contact_name" name="sender_contact_name" type="text"
+                                        x-model="senderContactName" placeholder="Enter contact name"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
                                 <div>
@@ -279,6 +290,7 @@
                                  receiverLoading: false,
                                  selectedReceiver: null,
                                  receiverName: @js(old('receiver_name', '')),
+                                 receiverContactPerson: @js(old('receiver_contact_person', '')),
                                  receiverPhone: @js(old('receiver_phone', '')),
                                  receiverEmail: @js(old('receiver_email', '')),
                                  receiverAddress: @js(old('receiver_address', '')),
@@ -309,6 +321,7 @@
                                  selectReceiver(receiver) {
                                      this.selectedReceiver = receiver;
                                      this.receiverName = receiver.name || '';
+                                     this.receiverContactPerson = receiver.contact_person || '';
                                      this.receiverPhone = receiver.phone || '';
                                      this.receiverEmail = receiver.email || '';
                                      this.receiverAddress = receiver.address || '';
@@ -317,6 +330,7 @@
                                  clearReceiver() {
                                      this.selectedReceiver = null;
                                      this.receiverName = '';
+                                     this.receiverContactPerson = '';
                                      this.receiverPhone = '';
                                      this.receiverEmail = '';
                                      this.receiverAddress = '';
@@ -415,10 +429,18 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div>
                                     <label for="receiver_name"
-                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Receiver
+                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Company
                                         Name</label>
                                     <input id="receiver_name" name="receiver_name" type="text" x-model="receiverName"
-                                        placeholder="Enter receiver name"
+                                        placeholder="Enter company name"
+                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                </div>
+                                <div>
+                                    <label for="receiver_contact_person"
+                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Contact
+                                        Person</label>
+                                    <input id="receiver_contact_person" name="receiver_contact_person" type="text"
+                                        x-model="receiverContactPerson" placeholder="Enter contact person"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
                                 <div>
