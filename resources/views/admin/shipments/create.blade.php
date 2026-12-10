@@ -30,7 +30,7 @@
                         <h3 class="text-lg font-extrabold text-fin-navy">Shipment Information</h3>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
                             <label for="tracking_number"
                                 class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">
@@ -47,11 +47,11 @@
                         <div>
                             <label for="service_type"
                                 class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">
-                                Shipment Categories
+                                Service
                             </label>
                             <select id="service_type" name="service_type"
                                 class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm font-semibold text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                <option value="">-- Select Category --</option>
+                                <option value="">-- Select Service --</option>
                                 @foreach (\App\Models\ShipmentCategory::query()->orderBy('name')->pluck('name') as $category)
                                     <option value="{{ $category }}" @selected(old('service_type') === $category)>
                                         {{ $category }}
@@ -59,6 +59,25 @@
                                 @endforeach
                             </select>
                             @error('service_type')
+                                <p class="mt-1.5 text-xs text-fin-red">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="shipment_category"
+                                class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">
+                                Shipment Categories
+                            </label>
+                            <select id="shipment_category" name="shipment_category"
+                                class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm font-semibold text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                <option value="">-- Select Category --</option>
+                                @foreach (\App\Models\TrackingCategory::query()->orderBy('name')->pluck('name') as $trackingCat)
+                                    <option value="{{ $trackingCat }}" @selected(old('shipment_category') === $trackingCat)>
+                                        {{ $trackingCat }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('shipment_category')
                                 <p class="mt-1.5 text-xs text-fin-red">{{ $message }}</p>
                             @enderror
                         </div>
@@ -274,12 +293,7 @@
                                 </div>
                             </div>
 
-                            <label class="inline-flex items-center gap-2.5 pt-2 cursor-pointer">
-                                <input type="checkbox" name="show_shipper_info" value="1"
-                                    @checked(old('show_shipper_info', true))
-                                    class="rounded border-slate-300 text-fin-red focus:ring-fin-red">
-                                <span class="text-sm font-semibold text-fin-charcoal">Show Shipper Information?</span>
-                            </label>
+                            <input type="hidden" name="show_shipper_info" value="1">
                         </div>
 
                         <!-- 3. Receiver Information Tab -->
@@ -466,12 +480,7 @@
                                 </div>
                             </div>
 
-                            <label class="inline-flex items-center gap-2.5 pt-2 cursor-pointer">
-                                <input type="checkbox" name="show_receiver_info" value="1"
-                                    @checked(old('show_receiver_info', true))
-                                    class="rounded border-slate-300 text-fin-red focus:ring-fin-red">
-                                <span class="text-sm font-semibold text-fin-charcoal">Show Receiver Information?</span>
-                            </label>
+                            <input type="hidden" name="show_receiver_info" value="1">
                         </div>
 
                         <!-- 4. Shipment Information Tab -->
@@ -626,12 +635,7 @@
                                 </div>
                             </div>
 
-                            <label class="inline-flex items-center gap-2.5 pt-2 cursor-pointer">
-                                <input type="checkbox" name="show_shipment_info" value="1"
-                                    @checked(old('show_shipment_info', true))
-                                    class="rounded border-slate-300 text-fin-red focus:ring-fin-red">
-                                <span class="text-sm font-semibold text-fin-charcoal">Show Shipment Information?</span>
-                            </label>
+                            <input type="hidden" name="show_shipment_info" value="1">
                         </div>
                     </div>
                 </div>

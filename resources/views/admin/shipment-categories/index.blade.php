@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <h2 class="font-extrabold text-xl text-fin-navy leading-tight">Shipment Kategori</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Kelola daftar kategori layanan pengiriman FIN Express</p>
+            <h2 class="font-extrabold text-xl text-fin-navy leading-tight">Service</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Kelola daftar layanan FIN Express</p>
         </div>
     </x-slot>
 
@@ -14,7 +14,7 @@
                 @csrf
                 <div class="flex-1 w-full">
                     <label for="name" class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">
-                        Nama Kategori <span class="text-fin-red">*</span>
+                        Nama Service <span class="text-fin-red">*</span>
                     </label>
                     <input id="name" name="name" type="text" required value="{{ old('name') }}"
                            placeholder="Contoh: ANTRE, BEST, LAGAS, WORLDWIDE"
@@ -27,7 +27,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
-                    <span>Tambah Kategori</span>
+                    <span>Tambah Service</span>
                 </button>
             </form>
 
@@ -37,7 +37,7 @@
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
                         <thead class="bg-fin-surface text-left text-xs font-bold uppercase tracking-wider text-slate-500">
                             <tr>
-                                <th class="px-6 py-3.5">Nama Kategori</th>
+                                <th class="px-6 py-3.5">Nama Service</th>
                                 <th class="px-6 py-3.5">Slug</th>
                                 <th class="px-6 py-3.5 text-right">Actions</th>
                             </tr>
@@ -61,7 +61,7 @@
                                     <td class="px-6 py-4 text-slate-500">{{ $category->slug }}</td>
                                     <td class="px-6 py-4 text-right whitespace-nowrap">
                                         <form action="{{ route('admin.shipment-categories.destroy', $category) }}" method="POST" class="inline"
-                                              onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: this, message: 'Yakin ingin menghapus kategori {{ $category->name }}?' } }));">
+                                              onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: this, message: 'Yakin ingin menghapus service {{ $category->name }}?' } }));">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Delete</button>
@@ -70,7 +70,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="px-6 py-10 text-center text-slate-500">Belum ada kategori shipment.</td>
+                                    <td colspan="3" class="px-6 py-10 text-center text-slate-500">Belum ada service.</td>
                                 </tr>
                             @endforelse
                         </tbody>

@@ -30,7 +30,7 @@ class ShipmentCategoryController extends Controller
             'slug' => Str::slug($validated['name']),
         ]);
 
-        return back()->with('success', 'Kategori shipment berhasil ditambahkan.');
+        return back()->with('success', 'Service berhasil ditambahkan.');
     }
 
     public function update(Request $request, ShipmentCategory $shipmentCategory): RedirectResponse
@@ -44,13 +44,13 @@ class ShipmentCategoryController extends Controller
             'slug' => Str::slug($validated['name']),
         ]);
 
-        return back()->with('success', 'Kategori shipment berhasil diperbarui.');
+        return back()->with('success', 'Service berhasil diperbarui.');
     }
 
     public function destroy(ShipmentCategory $shipmentCategory): RedirectResponse
     {
         $shipmentCategory->delete();
 
-        return back()->with('success', 'Kategori shipment berhasil dihapus.');
+        return back()->with('success', 'Service berhasil dihapus.');
     }
 }

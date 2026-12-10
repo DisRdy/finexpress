@@ -92,27 +92,22 @@
                                     {{ $shipment->service_type ?: '-' }}
                                 </p>
                             </div>
-                            @if ($shipment->show_shipper_info)
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Sender</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->sender_name ?: '-' }}</p>
-                                    @if ($shipment->sender_contact_name)
-                                        <p class="text-xs text-slate-500 truncate">{{ $shipment->sender_contact_name }}</p>
-                                    @endif
-                                </div>
-                            @endif
-                            @if ($shipment->show_receiver_info)
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Receiver</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->receiver_name ?: '-' }}</p>
-                                    @if ($shipment->receiver_contact_person)
-                                        <p class="text-xs text-slate-500 truncate">{{ $shipment->receiver_contact_person }}</p>
-                                    @endif
-                                </div>
-                            @endif
-                            @if ($shipment->show_shipment_info)
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Courier</p>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Sender</p>
+                                <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->sender_name ?: '-' }}</p>
+                                @if ($shipment->sender_contact_name)
+                                    <p class="text-xs text-slate-500 truncate">{{ $shipment->sender_contact_name }}</p>
+                                @endif
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Receiver</p>
+                                <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->receiver_name ?: '-' }}</p>
+                                @if ($shipment->receiver_contact_person)
+                                    <p class="text-xs text-slate-500 truncate">{{ $shipment->receiver_contact_person }}</p>
+                                @endif
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Courier</p>
                                     <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->courier_name ?: '-' }}</p>
                                 </div>
                                 <div>
@@ -149,7 +144,6 @@
                                         <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->comments }}</p>
                                     </div>
                                 @endif
-                            @endif
                         </div>
 
                         <!-- Shipment History Timeline -->

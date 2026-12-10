@@ -228,7 +228,7 @@ test('public tracking displays shipment and respects show information flags', fu
 
     $response->assertOk();
     $response->assertSee('FN-2000 33333');
-    $response->assertDontSee('Hidden Shipper');
+    $response->assertSee('Hidden Shipper');
     $response->assertSee('Visible Receiver');
 });
 

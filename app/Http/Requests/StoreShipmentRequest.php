@@ -37,6 +37,7 @@ class StoreShipmentRequest extends FormRequest
             ],
             'tracking_key' => ['required', 'string', 'max:60', Rule::unique('shipments', 'tracking_key')],
             'service_type' => ['nullable', 'string', 'max:20'],
+            'shipment_category' => ['nullable', 'string', 'max:80'],
             'current_status' => ['required', 'string', 'max:30'],
             'sender_name' => ['nullable', 'string', 'max:255'],
             'sender_contact_name' => ['nullable', 'string', 'max:255'],

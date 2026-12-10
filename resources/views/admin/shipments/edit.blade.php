@@ -70,10 +70,6 @@
                         <input name="weight" type="number" step="0.01" value="{{ old('weight', $shipment->weight) }}" class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Jumlah Koli</label>
-                        <input name="pieces" type="number" value="{{ old('pieces', $shipment->pieces) }}" class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
-                    </div>
-                    <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Deskripsi Paket</label>
                         <input name="package_description" type="text" value="{{ old('package_description', $shipment->package_description) }}" class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
                     </div>

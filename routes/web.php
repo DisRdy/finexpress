@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ReceiverController;
 use App\Http\Controllers\Admin\ShipmentCategoryController;
 use App\Http\Controllers\Admin\ShipmentController;
 use App\Http\Controllers\Admin\ShipperController;
+use App\Http\Controllers\Admin\TrackingCategoryController;
 use App\Http\Controllers\Admin\VendorController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProfileController;
@@ -106,6 +107,7 @@ Route::get('/dashboard', function (Request $request) {
 Route::middleware(['auth', 'verified'])->prefix('dashboard')->name('admin.')->group(function (): void {
     Route::resource('shipments', ShipmentController::class);
     Route::resource('shipment-categories', ShipmentCategoryController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('tracking-categories', TrackingCategoryController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::get('shippers/search', [ShipperController::class, 'search'])->name('shippers.search');
     Route::resource('shippers', ShipperController::class)->except(['show']);
     Route::get('receivers/search', [ReceiverController::class, 'search'])->name('receivers.search');
