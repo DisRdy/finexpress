@@ -47,6 +47,7 @@
                         <thead class="bg-fin-surface text-left text-xs font-bold uppercase tracking-wider text-slate-500">
                             <tr>
                                 <th class="px-6 py-3.5">Company Name</th>
+                                <th class="px-6 py-3.5">Contact Name</th>
                                 <th class="px-6 py-3.5">Phone</th>
                                 <th class="px-6 py-3.5">Email</th>
                                 <th class="px-6 py-3.5">Address</th>
@@ -57,6 +58,7 @@
                             @forelse ($shippers as $shipper)
                                 <tr class="hover:bg-slate-50/70">
                                     <td class="px-6 py-4 font-bold text-fin-navy whitespace-nowrap">{{ $shipper->name }}</td>
+                                    <td class="px-6 py-4 text-slate-600 whitespace-nowrap">{{ $shipper->contact_name ?: '-' }}</td>
                                     <td class="px-6 py-4 text-slate-600 whitespace-nowrap">{{ $shipper->phone }}</td>
                                     <td class="px-6 py-4 text-slate-600 whitespace-nowrap">{{ $shipper->email ?: '-' }}</td>
                                     <td class="px-6 py-4 text-slate-600 max-w-xs truncate">{{ $shipper->address }}</td>
