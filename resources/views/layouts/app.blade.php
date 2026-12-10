@@ -50,10 +50,11 @@
                             <span>Dashboard</span>
                         </a>
 
-                        <div x-data="{ open: {{ request()->routeIs('admin.shipments.*') || request()->routeIs('admin.shipment-categories.*') ? 'true' : 'false' }} }">
+                        <div x-data="{ open: localStorage.getItem('sidebar_tracking_open') !== null ? localStorage.getItem('sidebar_tracking_open') === 'true' : {{ request()->routeIs('admin.shipments.*') || request()->routeIs('admin.shipment-categories.*') || request()->routeIs('admin.tracking-categories.*') ? 'true' : 'false' }} }"
+                             x-init="$watch('open', val => localStorage.setItem('sidebar_tracking_open', val))">
                             <button type="button"
                                     @click="open = !open"
-                                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shipments.*') || request()->routeIs('admin.shipment-categories.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shipments.*') || request()->routeIs('admin.shipment-categories.*') || request()->routeIs('admin.tracking-categories.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
                                 <span class="flex items-center gap-3">
                                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
@@ -105,7 +106,8 @@
                             </div>
                         </div>
 
-                        <div x-data="{ open: {{ request()->routeIs('admin.shippers.*') || request()->routeIs('admin.receivers.*') || request()->routeIs('admin.vendors.*') || request()->routeIs('admin.couriers.*') ? 'true' : 'false' }} }">
+                        <div x-data="{ open: localStorage.getItem('sidebar_autofill_open') !== null ? localStorage.getItem('sidebar_autofill_open') === 'true' : {{ request()->routeIs('admin.shippers.*') || request()->routeIs('admin.receivers.*') || request()->routeIs('admin.vendors.*') || request()->routeIs('admin.couriers.*') ? 'true' : 'false' }} }"
+                             x-init="$watch('open', val => localStorage.setItem('sidebar_autofill_open', val))">
                             <button type="button"
                                     @click="open = !open"
                                     class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.shippers.*') || request()->routeIs('admin.receivers.*') || request()->routeIs('admin.vendors.*') || request()->routeIs('admin.couriers.*') ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
