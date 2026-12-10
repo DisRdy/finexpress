@@ -116,6 +116,7 @@
                                  shipperResults: [],
                                  shipperLoading: false,
                                  selectedShipper: null,
+                                 senderCode: @js(old('sender_code', '')),
                                  senderName: @js(old('sender_name', '')),
                                  senderContactName: @js(old('sender_contact_name', '')),
                                  senderPhone: @js(old('sender_phone', '')),
@@ -147,6 +148,7 @@
                                  },
                                  selectShipper(shipper) {
                                      this.selectedShipper = shipper;
+                                     this.senderCode = shipper.code || '';
                                      this.senderName = shipper.name || '';
                                      this.senderContactName = shipper.contact_name || '';
                                      this.senderPhone = shipper.phone || '';
@@ -156,6 +158,7 @@
                                  },
                                  clearShipper() {
                                      this.selectedShipper = null;
+                                     this.senderCode = '';
                                      this.senderName = '';
                                      this.senderContactName = '';
                                      this.senderPhone = '';
@@ -254,13 +257,22 @@
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="sender_name"
-                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Company
-                                        Name</label>
-                                    <input id="sender_name" name="sender_name" type="text" x-model="senderName"
-                                        placeholder="Enter company name"
-                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div class="sm:col-span-1">
+                                        <label for="sender_code"
+                                            class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">3 Letter</label>
+                                        <input id="sender_code" name="sender_code" type="text" maxlength="10" x-model="senderCode"
+                                            placeholder="FIN"
+                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm uppercase text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div class="sm:col-span-3">
+                                        <label for="sender_name"
+                                            class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Company
+                                            Name</label>
+                                        <input id="sender_name" name="sender_name" type="text" x-model="senderName"
+                                            placeholder="Enter company name"
+                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
                                 </div>
                                 <div>
                                     <label for="sender_contact_name"

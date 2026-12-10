@@ -48,7 +48,7 @@ class ShipperController extends Controller
             })
             ->orderBy('name')
             ->limit(15)
-            ->get(['id', 'name', 'phone', 'email', 'address']);
+            ->get(['id', 'code', 'name', 'contact_name', 'phone', 'email', 'address']);
 
         return response()->json($shippers);
     }
@@ -61,6 +61,7 @@ class ShipperController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
+            'code' => ['nullable', 'string', 'max:10'],
             'name' => ['required', 'string', 'max:255'],
             'contact_name' => ['nullable', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:40', Rule::unique('shippers', 'phone')],
@@ -85,6 +86,7 @@ class ShipperController extends Controller
     public function update(Request $request, Shipper $shipper): RedirectResponse
     {
         $validated = $request->validate([
+            'code' => ['nullable', 'string', 'max:10'],
             'name' => ['required', 'string', 'max:255'],
             'contact_name' => ['nullable', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:40', Rule::unique('shippers', 'phone')->ignore($shipper->id)],

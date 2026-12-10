@@ -47,7 +47,7 @@ class ReceiverController extends Controller
             })
             ->orderBy('name')
             ->limit(15)
-            ->get(['id', 'name', 'phone', 'email', 'address']);
+            ->get(['id', 'name', 'contact_person', 'phone', 'email', 'address']);
 
         return response()->json($receivers);
     }

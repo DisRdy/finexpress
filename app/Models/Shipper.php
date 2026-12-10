@@ -10,6 +10,7 @@ class Shipper extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'code',
         'name',
         'contact_name',
         'phone',

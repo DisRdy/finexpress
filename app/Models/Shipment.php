@@ -33,6 +33,7 @@ class Shipment extends Model
         'tracking_key',
         'service_type',
         'shipment_category',
+        'sender_code',
         'sender_name',
         'sender_contact_name',
         'sender_phone',
