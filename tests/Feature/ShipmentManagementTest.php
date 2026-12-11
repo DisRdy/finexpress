@@ -65,10 +65,10 @@ beforeEach(function (): void {
 });
 
 test('authenticated user can create a shipment with history', function (): void {
+    $this->travelTo(now()->setDate(2026, 12, 11)->setTime(10, 0));
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)->post(route('admin.shipments.store'), [
-        'tracking_number' => 'FN-2000 12345',
         'service_type' => 'BEST',
         'current_status' => 'accepted',
         'sender_name' => 'PT Bali Express',
@@ -89,13 +89,14 @@ test('authenticated user can create a shipment with history', function (): void 
         ],
     ]);
 
-    $shipment = Shipment::where('tracking_key', 'FN200012345')->first();
+    $shipment = Shipment::where('tracking_key', 'FN2000260001')->first();
     expect($shipment)->not->toBeNull();
+    expect($shipment->tracking_number)->toBe('FN 2000 260001');
     expect($shipment->histories)->toHaveCount(1);
     $response->assertRedirect(route('admin.shipments.edit', $shipment));
 });
 
-test('duplicate tracking number is rejected', function (): void {
+test('duplicate tracking number is rejected when updating shipment', function (): void {
     $user = User::factory()->create();
 
     Shipment::create([
@@ -104,7 +105,13 @@ test('duplicate tracking number is rejected', function (): void {
         'current_status' => 'accepted',
     ]);
 
-    $response = $this->actingAs($user)->post(route('admin.shipments.store'), [
+    $otherShipment = Shipment::create([
+        'tracking_number' => 'FN-2000 54321',
+        'tracking_key' => 'FN200054321',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($user)->put(route('admin.shipments.update', $otherShipment), [
         'tracking_number' => 'FN-2000 12345',
         'current_status' => 'accepted',
     ]);
@@ -117,7 +124,7 @@ test('required fields are validated when creating shipment', function (): void {
 
     $response = $this->actingAs($user)->post(route('admin.shipments.store'), []);
 
-    $response->assertSessionHasErrors(['tracking_number', 'current_status']);
+    $response->assertSessionHasErrors(['current_status']);
 });
 
 test('authenticated user can add shipment history', function (): void {
@@ -239,7 +246,7 @@ test('public tracking shows not found message for invalid tracking number', func
     $response->assertSee('Not Found');
 });
 
-test('normalized tracking_key prevents duplicate resi with different spacing or casing', function (): void {
+test('normalized tracking_key prevents duplicate resi with different spacing or casing on update', function (): void {
     $user = User::factory()->create();
 
     Shipment::create([
@@ -248,7 +255,13 @@ test('normalized tracking_key prevents duplicate resi with different spacing or 
         'current_status' => 'accepted',
     ]);
 
-    $response = $this->actingAs($user)->post(route('admin.shipments.store'), [
+    $otherShipment = Shipment::create([
+        'tracking_number' => 'FN-2000 54321',
+        'tracking_key' => 'FN200054321',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($user)->put(route('admin.shipments.update', $otherShipment), [
         'tracking_number' => 'fn200012345',
         'current_status' => 'accepted',
     ]);

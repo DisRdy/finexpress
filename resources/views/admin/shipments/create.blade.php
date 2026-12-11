@@ -34,13 +34,20 @@
                         <div>
                             <label for="tracking_number"
                                 class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-2">
-                                Nomor Resi <span class="text-fin-red">*</span>
+                                Nomor Resi (Auto)
                             </label>
-                            <input id="tracking_number" name="tracking_number" type="text" required
-                                value="{{ old('tracking_number') }}" placeholder="FN-2000 12345"
-                                class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm font-semibold text-fin-charcoal placeholder-slate-400 focus:border-fin-navy focus:ring-fin-navy">
+                            <input id="tracking_number" type="text" readonly aria-readonly="true"
+                                value="{{ $previewTrackingNumber ?? '' }}"
+                                placeholder="Batas nomor resi tahun ini tercapai"
+                                class="w-full rounded-xl border-slate-200 bg-slate-100 px-4 py-3 text-sm font-extrabold tracking-wide text-fin-navy cursor-not-allowed focus:border-slate-200 focus:ring-0">
+                            <p class="mt-1.5 text-[11px] text-slate-500">
+                                Preview nomor resi berikutnya. Nomor resmi dialokasikan otomatis oleh sistem saat disimpan.
+                            </p>
+                            @if (! empty($trackingLimitError))
+                                <p class="mt-1.5 text-xs font-semibold text-fin-red">{{ $trackingLimitError }}</p>
+                            @endif
                             @error('tracking_number')
-                                <p class="mt-1.5 text-xs text-fin-red">{{ $message }}</p>
+                                <p class="mt-1.5 text-xs font-semibold text-fin-red">{{ $message }}</p>
                             @enderror
                         </div>
 

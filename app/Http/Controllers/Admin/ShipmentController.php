@@ -7,11 +7,13 @@ use App\Http\Requests\StoreShipmentRequest;
 use App\Http\Requests\UpdateShipmentRequest;
 use App\Models\Shipment;
 use App\Models\ShipmentHistory;
+use App\Services\TrackingNumberGenerator;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use RuntimeException;
 
 class ShipmentController extends Controller
 {
@@ -63,23 +65,38 @@ class ShipmentController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(TrackingNumberGenerator $trackingNumberGenerator): View
     {
-        return view('admin.shipments.create');
+        $previewTrackingNumber = null;
+        $trackingLimitError = null;
+
+        try {
+            $previewTrackingNumber = $trackingNumberGenerator->previewNextNumber();
+        } catch (RuntimeException $e) {
+            $trackingLimitError = $e->getMessage();
+        }
+
+        return view('admin.shipments.create', [
+            'previewTrackingNumber' => $previewTrackingNumber,
+            'trackingLimitError' => $trackingLimitError,
+        ]);
     }
 
-    public function store(StoreShipmentRequest $request): RedirectResponse
+    public function store(StoreShipmentRequest $request, TrackingNumberGenerator $trackingNumberGenerator): RedirectResponse
     {
         $validated = $request->validated();
         $histories = $validated['histories'] ?? [];
-        unset($validated['histories']);
+        unset($validated['histories'], $validated['tracking_number'], $validated['tracking_key']);
 
-        $validated['tracking_key'] = Shipment::normalizeTrackingKey($validated['tracking_number']);
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
         $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
 
-        $shipment = DB::transaction(function () use ($validated, $histories): Shipment {
+        $shipment = DB::transaction(function () use ($trackingNumberGenerator, $validated, $histories): Shipment {
+            $trackingNumber = $trackingNumberGenerator->allocateNextNumber();
+            $validated['tracking_number'] = $trackingNumber;
+            $validated['tracking_key'] = Shipment::normalizeTrackingKey($trackingNumber);
+
             $shipment = Shipment::create($validated);
 
             foreach ($histories as $item) {
@@ -105,7 +122,8 @@ class ShipmentController extends Controller
 
         return redirect()
             ->route('admin.shipments.edit', $shipment)
-            ->with('success', 'Shipment and tracking history saved successfully.');
+            ->with('success', "Shipment berhasil disimpan dengan Nomor Resi resmi: {$shipment->tracking_number}")
+            ->with('allocated_tracking_number', $shipment->tracking_number);
     }
 
     public function show(Shipment $shipment): View
