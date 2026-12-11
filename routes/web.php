@@ -126,3 +126,40 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+if (app()->environment('local')) {
+    Route::get('/dev/receipt-preview', function () {
+        $shipment = (object) [
+            'tracking_number' => 'FN 2000 260001',
+            'chargeable_weight' => 12.5,
+            'sender_city' => 'Jakarta',
+            'origin_code' => 'JKT',
+            'receiver_city' => 'Surabaya',
+            'destination_code' => 'SUB',
+            'sender_name' => 'PT Nusantara Logistik Mandiri',
+            'sender_address' => 'Jl. Jend. Sudirman Kav. 45–46, Graha Niaga Lt. 8, Setiabudi, Jakarta Selatan 12930',
+            'sender_phone' => '+62 21 5550 8821',
+            'receiver_name' => 'Bapak Hendra Wijaya',
+            'receiver_address' => 'Jl. Raya Darmo Permai Selatan No. 118, Dukuhpakis, Kota Surabaya, Jawa Timur 60226',
+            'receiver_phone' => '+62 812 3490 7715',
+            'pickup_date' => '2026-12-10',
+            'pickup_time' => '14:30',
+            'type_of_shipment' => 'Parcel / Non-Doc',
+            'service_type' => 'Next Day',
+            'package_description' => 'Industrial Parts',
+            'quantity' => 2,
+            'dimension' => '40×30×25 cm',
+            'actual_weight' => 8.4,
+            'volume_weight' => 12.5,
+        ];
+
+        return view('dev.receipt-preview', ['shipment' => $shipment]);
+    })->name('dev.receipt-preview');
+
+    Route::get('/dev/receipt-original', function () {
+        $path = base_path('docs/design/fin_express_shipping_receipt_a6.html');
+        abort_unless(file_exists($path), 404);
+
+        return response()->file($path, ['Content-Type' => 'text/html; charset=UTF-8']);
+    })->name('dev.receipt-original');
+}

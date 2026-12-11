@@ -11,7 +11,9 @@
 
     <div class="py-8">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <form action="{{ route('admin.shipments.store') }}" method="POST" x-data="{
+            <form id="create-shipment-form" action="{{ route('admin.shipments.store') }}" method="POST"
+                  data-shipment-weight-form
+                  x-data="{
                       activeTab: 'shipper',
                       histories: [],
                       addHistory() {
@@ -87,6 +89,24 @@
                             @error('shipment_category')
                                 <p class="mt-1.5 text-xs text-fin-red">{{ $message }}</p>
                             @enderror
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <span class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Link Tracking</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-slate-400 italic truncate">Link tracking akan tersedia setelah shipment disimpan.</span>
+                                <button type="button" disabled data-copy-tracking-btn
+                                    title="Simpan shipment dulu untuk menyalin link tracking"
+                                    aria-label="Copy link tracking"
+                                    class="inline-flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -607,10 +627,16 @@
                                 <div>
                                     <label for="weight"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Weight</label>
-                                    <input id="weight" name="weight" type="number" step="0.01"
+                                    <input id="weight" name="weight" type="number" step="0.01" min="0"
                                         value="{{ old('weight') }}" placeholder="e.g. 1.50"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
+                                @include('admin.shipments.partials.dimension-weight-fields', [
+                                    'shipment' => null,
+                                    'dimensionColClass' => '',
+                                    'volumeColClass' => '',
+                                    'chargeableColClass' => 'md:col-span-2',
+                                ])
                                 <div>
                                     <label for="carrier_name"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Vendor</label>
@@ -646,12 +672,25 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label for="comments"
+                                    <label for="notes"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Comments</label>
-                                    <input id="comments" name="comments" type="text" value="{{ old('comments') }}"
+                                    <input id="notes" name="notes" type="text" value="{{ old('notes') }}"
                                         placeholder="Additional shipment comments..."
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button type="button" disabled
+                                    title="Simpan shipment dulu untuk membuat nomor resi"
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-sm font-bold cursor-not-allowed">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <span>Generate Resi</span>
+                                </button>
+                                <span class="text-xs text-slate-400">Simpan shipment dulu untuk membuat nomor resi resmi dan generate foto resi.</span>
                             </div>
 
                             <input type="hidden" name="show_shipment_info" value="1">

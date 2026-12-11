@@ -138,10 +138,10 @@
                                         &bull; {{ $shipment->weight ? $shipment->weight.' kg' : '-' }}
                                     </p>
                                 </div>
-                                @if ($shipment->comments)
+                                @if ($shipment->notes)
                                     <div class="sm:col-span-2 lg:col-span-3">
                                         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Comments</p>
-                                        <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->comments }}</p>
+                                        <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->notes }}</p>
                                     </div>
                                 @endif
                         </div>

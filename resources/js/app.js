@@ -1,4 +1,7 @@
 import Alpine from 'alpinejs';
+import './shipment-weight-calculator';
+import './receipt-qr';
+import './receipt-generator';
 
 window.Alpine = Alpine;
 

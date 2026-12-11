@@ -7,6 +7,7 @@ use App\Http\Requests\StoreShipmentRequest;
 use App\Http\Requests\UpdateShipmentRequest;
 use App\Models\Shipment;
 use App\Models\ShipmentHistory;
+use App\Services\ShipmentWeightCalculator;
 use App\Services\TrackingNumberGenerator;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -82,12 +83,16 @@ class ShipmentController extends Controller
         ]);
     }
 
-    public function store(StoreShipmentRequest $request, TrackingNumberGenerator $trackingNumberGenerator): RedirectResponse
-    {
+    public function store(
+        StoreShipmentRequest $request,
+        TrackingNumberGenerator $trackingNumberGenerator,
+        ShipmentWeightCalculator $weightCalculator,
+    ): RedirectResponse {
         $validated = $request->validated();
         $histories = $validated['histories'] ?? [];
         unset($validated['histories'], $validated['tracking_number'], $validated['tracking_key']);
 
+        $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
         $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
@@ -144,9 +149,13 @@ class ShipmentController extends Controller
         ]);
     }
 
-    public function update(UpdateShipmentRequest $request, Shipment $shipment): RedirectResponse
-    {
+    public function update(
+        UpdateShipmentRequest $request,
+        Shipment $shipment,
+        ShipmentWeightCalculator $weightCalculator,
+    ): RedirectResponse {
         $validated = $request->validated();
+        $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
         $validated['tracking_key'] = Shipment::normalizeTrackingKey($validated['tracking_number']);
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
@@ -223,5 +232,37 @@ class ShipmentController extends Controller
         $history->delete();
 
         return back()->with('success', 'Tracking history deleted successfully.');
+    }
+
+    /**
+     * Compute and overwrite server-authoritative dimension, volume weight, and chargeable weight.
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
+     */
+    private function applyCalculatedWeights(array $validated, ShipmentWeightCalculator $weightCalculator): array
+    {
+        unset($validated['chargeable_weight']);
+
+        $normalizedDims = $weightCalculator->normalizeDimensions(
+            $validated['dimensions'] ?? null,
+            $validated['length_cm'] ?? null,
+            $validated['width_cm'] ?? null,
+            $validated['height_cm'] ?? null,
+        );
+
+        $validated['dimensions'] = $normalizedDims['dimensions'];
+        $validated['length_cm'] = $normalizedDims['length_cm'];
+        $validated['width_cm'] = $normalizedDims['width_cm'];
+        $validated['height_cm'] = $normalizedDims['height_cm'];
+
+        $calculated = $weightCalculator->calculate(
+            $validated['volume_weight'] ?? null,
+        );
+
+        $validated['volume_weight'] = $calculated['volume_weight'];
+        $validated['chargeable_weight'] = $calculated['chargeable_weight'];
+
+        return $validated;
     }
 }

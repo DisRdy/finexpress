@@ -24,6 +24,12 @@ beforeEach(function (): void {
             $table->text('receiver_address')->nullable();
             $table->string('receiver_city', 100)->nullable();
             $table->decimal('weight', 8, 2)->nullable();
+            $table->decimal('length_cm', 8, 2)->nullable();
+            $table->decimal('width_cm', 8, 2)->nullable();
+            $table->decimal('height_cm', 8, 2)->nullable();
+            $table->json('dimensions')->nullable();
+            $table->decimal('volume_weight', 8, 2)->nullable();
+            $table->decimal('chargeable_weight', 8, 2)->nullable();
             $table->unsignedSmallInteger('pieces')->nullable();
             $table->unsignedInteger('quantity')->nullable();
             $table->string('package_description')->nullable();

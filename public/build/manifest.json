@@ -1,17 +1,613 @@
 {
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-500-normal.woff": {
+    "file": "assets/geist-mono-cyrillic-500-normal-DfuvdVgn.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-500-normal.woff2": {
+    "file": "assets/geist-mono-cyrillic-500-normal-D2cXvDHF.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-600-normal.woff": {
+    "file": "assets/geist-mono-cyrillic-600-normal-DzvMIgFZ.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-600-normal.woff2": {
+    "file": "assets/geist-mono-cyrillic-600-normal-Dfv53e6N.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-700-normal.woff": {
+    "file": "assets/geist-mono-cyrillic-700-normal-BfmS5dzu.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-700-normal.woff2": {
+    "file": "assets/geist-mono-cyrillic-700-normal-DIjif5V2.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-500-normal.woff": {
+    "file": "assets/geist-mono-cyrillic-ext-500-normal-BY1KTvO5.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-500-normal.woff2": {
+    "file": "assets/geist-mono-cyrillic-ext-500-normal-C7aYOB1D.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-600-normal.woff": {
+    "file": "assets/geist-mono-cyrillic-ext-600-normal-BLvyY6Bq.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-600-normal.woff2": {
+    "file": "assets/geist-mono-cyrillic-ext-600-normal-BD1CN43b.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-700-normal.woff": {
+    "file": "assets/geist-mono-cyrillic-ext-700-normal-DU94Oyh2.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-700-normal.woff2": {
+    "file": "assets/geist-mono-cyrillic-ext-700-normal-Bxc9dEb-.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff": {
+    "file": "assets/geist-mono-latin-500-normal-D-GG86Jb.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2": {
+    "file": "assets/geist-mono-latin-500-normal-YINYabwD.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff": {
+    "file": "assets/geist-mono-latin-600-normal-bZn07FKM.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff2": {
+    "file": "assets/geist-mono-latin-600-normal-V-KvD_pi.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-700-normal.woff": {
+    "file": "assets/geist-mono-latin-700-normal-BRX2CzoE.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-700-normal.woff2": {
+    "file": "assets/geist-mono-latin-700-normal-DDxuFlf6.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-500-normal.woff": {
+    "file": "assets/geist-mono-latin-ext-500-normal-CrWEgvU_.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-500-normal.woff2": {
+    "file": "assets/geist-mono-latin-ext-500-normal-Buglb9-a.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-600-normal.woff": {
+    "file": "assets/geist-mono-latin-ext-600-normal-B7ybHiTt.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-600-normal.woff2": {
+    "file": "assets/geist-mono-latin-ext-600-normal-TphwrhF8.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-700-normal.woff": {
+    "file": "assets/geist-mono-latin-ext-700-normal-6Jom6Uax.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-700-normal.woff2": {
+    "file": "assets/geist-mono-latin-ext-700-normal-Dk9F-MRR.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-500-normal.woff": {
+    "file": "assets/geist-mono-symbols2-500-normal-CmnCPGa0.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-500-normal.woff2": {
+    "file": "assets/geist-mono-symbols2-500-normal-Q_ksOahU.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-600-normal.woff": {
+    "file": "assets/geist-mono-symbols2-600-normal-D7I4D0GJ.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-600-normal.woff2": {
+    "file": "assets/geist-mono-symbols2-600-normal-DN6Y58xE.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-700-normal.woff": {
+    "file": "assets/geist-mono-symbols2-700-normal-u0VYbY0I.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-700-normal.woff2": {
+    "file": "assets/geist-mono-symbols2-700-normal-D8l1g8Vg.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-symbols2-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-500-normal.woff": {
+    "file": "assets/geist-mono-vietnamese-500-normal-Dx9-epDo.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-500-normal.woff2": {
+    "file": "assets/geist-mono-vietnamese-500-normal-Bs29RrUZ.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-600-normal.woff": {
+    "file": "assets/geist-mono-vietnamese-600-normal-BLL01lwa.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-600-normal.woff2": {
+    "file": "assets/geist-mono-vietnamese-600-normal-DNzgIATH.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-700-normal.woff": {
+    "file": "assets/geist-mono-vietnamese-700-normal-B0ZVBxuA.woff",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-700-normal.woff2": {
+    "file": "assets/geist-mono-vietnamese-700-normal-Duoiovgv.woff2",
+    "src": "node_modules/@fontsource/geist-mono/files/geist-mono-vietnamese-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-400-normal.woff": {
+    "file": "assets/geist-cyrillic-400-normal-DkrqoNl2.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-400-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-400-normal.woff2": {
+    "file": "assets/geist-cyrillic-400-normal-DXusLSnH.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-400-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-500-normal.woff": {
+    "file": "assets/geist-cyrillic-500-normal-BboVsk8R.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-500-normal.woff2": {
+    "file": "assets/geist-cyrillic-500-normal-NWpm63d5.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-600-normal.woff": {
+    "file": "assets/geist-cyrillic-600-normal-CnEeIcMC.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-600-normal.woff2": {
+    "file": "assets/geist-cyrillic-600-normal-BeW5VFD_.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-700-normal.woff": {
+    "file": "assets/geist-cyrillic-700-normal-BH7gZKkM.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-700-normal.woff2": {
+    "file": "assets/geist-cyrillic-700-normal-BSHy2ewF.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-400-normal.woff": {
+    "file": "assets/geist-cyrillic-ext-400-normal-ChfpGzr5.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-400-normal.woff2": {
+    "file": "assets/geist-cyrillic-ext-400-normal-9PYOMWMR.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-500-normal.woff": {
+    "file": "assets/geist-cyrillic-ext-500-normal-BXrH8YSv.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-500-normal.woff2": {
+    "file": "assets/geist-cyrillic-ext-500-normal-UpgxCE-h.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-600-normal.woff": {
+    "file": "assets/geist-cyrillic-ext-600-normal-PR76dHFV.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-600-normal.woff2": {
+    "file": "assets/geist-cyrillic-ext-600-normal-Cr7e20Aw.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-700-normal.woff": {
+    "file": "assets/geist-cyrillic-ext-700-normal-CBIC21Ex.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-cyrillic-ext-700-normal.woff2": {
+    "file": "assets/geist-cyrillic-ext-700-normal-CVY63QZD.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-cyrillic-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-400-normal.woff": {
+    "file": "assets/geist-latin-400-normal-akEymXtG.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-400-normal.woff2": {
+    "file": "assets/geist-latin-400-normal-B40WzpMT.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-500-normal.woff": {
+    "file": "assets/geist-latin-500-normal-BDXIbFrL.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-500-normal.woff2": {
+    "file": "assets/geist-latin-500-normal-CTWBw9NS.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-600-normal.woff": {
+    "file": "assets/geist-latin-600-normal-DsPlZH-9.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-600-normal.woff2": {
+    "file": "assets/geist-latin-600-normal-CSETrqM2.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-700-normal.woff": {
+    "file": "assets/geist-latin-700-normal-Bod5GerT.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-700-normal.woff2": {
+    "file": "assets/geist-latin-700-normal-CFi8mLqe.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-400-normal.woff": {
+    "file": "assets/geist-latin-ext-400-normal-Bz1pQMyt.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-400-normal.woff2": {
+    "file": "assets/geist-latin-ext-400-normal-CND6cjiG.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-500-normal.woff": {
+    "file": "assets/geist-latin-ext-500-normal-C9fx-R30.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-500-normal.woff2": {
+    "file": "assets/geist-latin-ext-500-normal-BovoTgeE.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-600-normal.woff": {
+    "file": "assets/geist-latin-ext-600-normal-TmIUreF9.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-600-normal.woff2": {
+    "file": "assets/geist-latin-ext-600-normal-CVFbg5dS.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-700-normal.woff": {
+    "file": "assets/geist-latin-ext-700-normal-DKAtFBEc.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-latin-ext-700-normal.woff2": {
+    "file": "assets/geist-latin-ext-700-normal-BnofTsEi.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-latin-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-400-normal.woff": {
+    "file": "assets/geist-vietnamese-400-normal-C8xY9-dI.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-400-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-400-normal.woff2": {
+    "file": "assets/geist-vietnamese-400-normal-C4gMWAkH.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-400-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-500-normal.woff": {
+    "file": "assets/geist-vietnamese-500-normal-_b1ojCbH.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-500-normal.woff2": {
+    "file": "assets/geist-vietnamese-500-normal-DEhtl5QD.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-600-normal.woff": {
+    "file": "assets/geist-vietnamese-600-normal-B5MZcNo4.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-600-normal.woff2": {
+    "file": "assets/geist-vietnamese-600-normal-BFUgqsz8.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-700-normal.woff": {
+    "file": "assets/geist-vietnamese-700-normal-Dm6ODIDG.woff",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist/files/geist-vietnamese-700-normal.woff2": {
+    "file": "assets/geist-vietnamese-700-normal-Bnl4KG60.woff2",
+    "src": "node_modules/@fontsource/geist/files/geist-vietnamese-700-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-600-normal.woff": {
+    "file": "assets/suse-latin-600-normal-CkuUNCAa.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-600-normal.woff2": {
+    "file": "assets/suse-latin-600-normal-D4QdoYY5.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-700-normal.woff": {
+    "file": "assets/suse-latin-700-normal-rGsCN5Mx.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-700-normal.woff2": {
+    "file": "assets/suse-latin-700-normal-BarqmM0j.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-800-normal.woff": {
+    "file": "assets/suse-latin-800-normal-DkwMtOID.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-800-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-800-normal.woff2": {
+    "file": "assets/suse-latin-800-normal-CkciHv7Y.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-800-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-ext-600-normal.woff": {
+    "file": "assets/suse-latin-ext-600-normal-gseWOevr.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-ext-600-normal.woff2": {
+    "file": "assets/suse-latin-ext-600-normal-Dw1IdCRD.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-ext-700-normal.woff": {
+    "file": "assets/suse-latin-ext-700-normal-CRTjKJiP.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-ext-700-normal.woff2": {
+    "file": "assets/suse-latin-ext-700-normal-BuTxUc4X.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-ext-800-normal.woff": {
+    "file": "assets/suse-latin-ext-800-normal-Xkoe0wb-.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-ext-800-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-latin-ext-800-normal.woff2": {
+    "file": "assets/suse-latin-ext-800-normal-DdcUSD8c.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-latin-ext-800-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-vietnamese-600-normal.woff": {
+    "file": "assets/suse-vietnamese-600-normal-CgKKBdRf.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-vietnamese-600-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-vietnamese-600-normal.woff2": {
+    "file": "assets/suse-vietnamese-600-normal-BubSQ0fb.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-vietnamese-600-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-vietnamese-700-normal.woff": {
+    "file": "assets/suse-vietnamese-700-normal-DGGxZPGw.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-vietnamese-700-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-vietnamese-700-normal.woff2": {
+    "file": "assets/suse-vietnamese-700-normal-KXxlYdoR.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-vietnamese-700-normal.woff2"
+  },
+  "node_modules/@fontsource/suse/files/suse-vietnamese-800-normal.woff": {
+    "file": "assets/suse-vietnamese-800-normal-D4vQcUZv.woff",
+    "src": "node_modules/@fontsource/suse/files/suse-vietnamese-800-normal.woff"
+  },
+  "node_modules/@fontsource/suse/files/suse-vietnamese-800-normal.woff2": {
+    "file": "assets/suse-vietnamese-800-normal-TLrTVNGU.woff2",
+    "src": "node_modules/@fontsource/suse/files/suse-vietnamese-800-normal.woff2"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-DByu7Gwd.css",
+    "file": "assets/app-UpluPfPq.css",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/geist-cyrillic-ext-400-normal-9PYOMWMR.woff2",
+      "assets/geist-cyrillic-ext-400-normal-ChfpGzr5.woff",
+      "assets/geist-cyrillic-400-normal-DXusLSnH.woff2",
+      "assets/geist-cyrillic-400-normal-DkrqoNl2.woff",
+      "assets/geist-vietnamese-400-normal-C4gMWAkH.woff2",
+      "assets/geist-vietnamese-400-normal-C8xY9-dI.woff",
+      "assets/geist-latin-ext-400-normal-CND6cjiG.woff2",
+      "assets/geist-latin-ext-400-normal-Bz1pQMyt.woff",
+      "assets/geist-latin-400-normal-B40WzpMT.woff2",
+      "assets/geist-latin-400-normal-akEymXtG.woff",
+      "assets/geist-cyrillic-ext-500-normal-UpgxCE-h.woff2",
+      "assets/geist-cyrillic-ext-500-normal-BXrH8YSv.woff",
+      "assets/geist-cyrillic-500-normal-NWpm63d5.woff2",
+      "assets/geist-cyrillic-500-normal-BboVsk8R.woff",
+      "assets/geist-vietnamese-500-normal-DEhtl5QD.woff2",
+      "assets/geist-vietnamese-500-normal-_b1ojCbH.woff",
+      "assets/geist-latin-ext-500-normal-BovoTgeE.woff2",
+      "assets/geist-latin-ext-500-normal-C9fx-R30.woff",
+      "assets/geist-latin-500-normal-CTWBw9NS.woff2",
+      "assets/geist-latin-500-normal-BDXIbFrL.woff",
+      "assets/geist-cyrillic-ext-600-normal-Cr7e20Aw.woff2",
+      "assets/geist-cyrillic-ext-600-normal-PR76dHFV.woff",
+      "assets/geist-cyrillic-600-normal-BeW5VFD_.woff2",
+      "assets/geist-cyrillic-600-normal-CnEeIcMC.woff",
+      "assets/geist-vietnamese-600-normal-BFUgqsz8.woff2",
+      "assets/geist-vietnamese-600-normal-B5MZcNo4.woff",
+      "assets/geist-latin-ext-600-normal-CVFbg5dS.woff2",
+      "assets/geist-latin-ext-600-normal-TmIUreF9.woff",
+      "assets/geist-latin-600-normal-CSETrqM2.woff2",
+      "assets/geist-latin-600-normal-DsPlZH-9.woff",
+      "assets/geist-cyrillic-ext-700-normal-CVY63QZD.woff2",
+      "assets/geist-cyrillic-ext-700-normal-CBIC21Ex.woff",
+      "assets/geist-cyrillic-700-normal-BSHy2ewF.woff2",
+      "assets/geist-cyrillic-700-normal-BH7gZKkM.woff",
+      "assets/geist-vietnamese-700-normal-Bnl4KG60.woff2",
+      "assets/geist-vietnamese-700-normal-Dm6ODIDG.woff",
+      "assets/geist-latin-ext-700-normal-BnofTsEi.woff2",
+      "assets/geist-latin-ext-700-normal-DKAtFBEc.woff",
+      "assets/geist-latin-700-normal-CFi8mLqe.woff2",
+      "assets/geist-latin-700-normal-Bod5GerT.woff",
+      "assets/geist-mono-cyrillic-ext-500-normal-C7aYOB1D.woff2",
+      "assets/geist-mono-cyrillic-ext-500-normal-BY1KTvO5.woff",
+      "assets/geist-mono-cyrillic-500-normal-D2cXvDHF.woff2",
+      "assets/geist-mono-cyrillic-500-normal-DfuvdVgn.woff",
+      "assets/geist-mono-symbols2-500-normal-Q_ksOahU.woff2",
+      "assets/geist-mono-symbols2-500-normal-CmnCPGa0.woff",
+      "assets/geist-mono-vietnamese-500-normal-Bs29RrUZ.woff2",
+      "assets/geist-mono-vietnamese-500-normal-Dx9-epDo.woff",
+      "assets/geist-mono-latin-ext-500-normal-Buglb9-a.woff2",
+      "assets/geist-mono-latin-ext-500-normal-CrWEgvU_.woff",
+      "assets/geist-mono-latin-500-normal-YINYabwD.woff2",
+      "assets/geist-mono-latin-500-normal-D-GG86Jb.woff",
+      "assets/geist-mono-cyrillic-ext-600-normal-BD1CN43b.woff2",
+      "assets/geist-mono-cyrillic-ext-600-normal-BLvyY6Bq.woff",
+      "assets/geist-mono-cyrillic-600-normal-Dfv53e6N.woff2",
+      "assets/geist-mono-cyrillic-600-normal-DzvMIgFZ.woff",
+      "assets/geist-mono-symbols2-600-normal-DN6Y58xE.woff2",
+      "assets/geist-mono-symbols2-600-normal-D7I4D0GJ.woff",
+      "assets/geist-mono-vietnamese-600-normal-DNzgIATH.woff2",
+      "assets/geist-mono-vietnamese-600-normal-BLL01lwa.woff",
+      "assets/geist-mono-latin-ext-600-normal-TphwrhF8.woff2",
+      "assets/geist-mono-latin-ext-600-normal-B7ybHiTt.woff",
+      "assets/geist-mono-latin-600-normal-V-KvD_pi.woff2",
+      "assets/geist-mono-latin-600-normal-bZn07FKM.woff",
+      "assets/geist-mono-cyrillic-ext-700-normal-Bxc9dEb-.woff2",
+      "assets/geist-mono-cyrillic-ext-700-normal-DU94Oyh2.woff",
+      "assets/geist-mono-cyrillic-700-normal-DIjif5V2.woff2",
+      "assets/geist-mono-cyrillic-700-normal-BfmS5dzu.woff",
+      "assets/geist-mono-symbols2-700-normal-D8l1g8Vg.woff2",
+      "assets/geist-mono-symbols2-700-normal-u0VYbY0I.woff",
+      "assets/geist-mono-vietnamese-700-normal-Duoiovgv.woff2",
+      "assets/geist-mono-vietnamese-700-normal-B0ZVBxuA.woff",
+      "assets/geist-mono-latin-ext-700-normal-Dk9F-MRR.woff2",
+      "assets/geist-mono-latin-ext-700-normal-6Jom6Uax.woff",
+      "assets/geist-mono-latin-700-normal-DDxuFlf6.woff2",
+      "assets/geist-mono-latin-700-normal-BRX2CzoE.woff",
+      "assets/suse-vietnamese-600-normal-BubSQ0fb.woff2",
+      "assets/suse-vietnamese-600-normal-CgKKBdRf.woff",
+      "assets/suse-latin-ext-600-normal-Dw1IdCRD.woff2",
+      "assets/suse-latin-ext-600-normal-gseWOevr.woff",
+      "assets/suse-latin-600-normal-D4QdoYY5.woff2",
+      "assets/suse-latin-600-normal-CkuUNCAa.woff",
+      "assets/suse-vietnamese-700-normal-KXxlYdoR.woff2",
+      "assets/suse-vietnamese-700-normal-DGGxZPGw.woff",
+      "assets/suse-latin-ext-700-normal-BuTxUc4X.woff2",
+      "assets/suse-latin-ext-700-normal-CRTjKJiP.woff",
+      "assets/suse-latin-700-normal-BarqmM0j.woff2",
+      "assets/suse-latin-700-normal-rGsCN5Mx.woff",
+      "assets/suse-vietnamese-800-normal-TLrTVNGU.woff2",
+      "assets/suse-vietnamese-800-normal-D4vQcUZv.woff",
+      "assets/suse-latin-ext-800-normal-DdcUSD8c.woff2",
+      "assets/suse-latin-ext-800-normal-Xkoe0wb-.woff",
+      "assets/suse-latin-800-normal-CkciHv7Y.woff2",
+      "assets/suse-latin-800-normal-DkwMtOID.woff"
+    ]
+  },
+  "resources/css/receipt.css": {
+    "file": "assets/receipt-B1ADkCSs.css",
+    "name": "receipt",
+    "names": [
+      "receipt.css"
+    ],
+    "src": "resources/css/receipt.css",
+    "isEntry": true,
+    "assets": [
+      "assets/geist-cyrillic-ext-400-normal-9PYOMWMR.woff2",
+      "assets/geist-cyrillic-ext-400-normal-ChfpGzr5.woff",
+      "assets/geist-cyrillic-400-normal-DXusLSnH.woff2",
+      "assets/geist-cyrillic-400-normal-DkrqoNl2.woff",
+      "assets/geist-vietnamese-400-normal-C4gMWAkH.woff2",
+      "assets/geist-vietnamese-400-normal-C8xY9-dI.woff",
+      "assets/geist-latin-ext-400-normal-CND6cjiG.woff2",
+      "assets/geist-latin-ext-400-normal-Bz1pQMyt.woff",
+      "assets/geist-latin-400-normal-B40WzpMT.woff2",
+      "assets/geist-latin-400-normal-akEymXtG.woff",
+      "assets/geist-cyrillic-ext-500-normal-UpgxCE-h.woff2",
+      "assets/geist-cyrillic-ext-500-normal-BXrH8YSv.woff",
+      "assets/geist-cyrillic-500-normal-NWpm63d5.woff2",
+      "assets/geist-cyrillic-500-normal-BboVsk8R.woff",
+      "assets/geist-vietnamese-500-normal-DEhtl5QD.woff2",
+      "assets/geist-vietnamese-500-normal-_b1ojCbH.woff",
+      "assets/geist-latin-ext-500-normal-BovoTgeE.woff2",
+      "assets/geist-latin-ext-500-normal-C9fx-R30.woff",
+      "assets/geist-latin-500-normal-CTWBw9NS.woff2",
+      "assets/geist-latin-500-normal-BDXIbFrL.woff",
+      "assets/geist-cyrillic-ext-600-normal-Cr7e20Aw.woff2",
+      "assets/geist-cyrillic-ext-600-normal-PR76dHFV.woff",
+      "assets/geist-cyrillic-600-normal-BeW5VFD_.woff2",
+      "assets/geist-cyrillic-600-normal-CnEeIcMC.woff",
+      "assets/geist-vietnamese-600-normal-BFUgqsz8.woff2",
+      "assets/geist-vietnamese-600-normal-B5MZcNo4.woff",
+      "assets/geist-latin-ext-600-normal-CVFbg5dS.woff2",
+      "assets/geist-latin-ext-600-normal-TmIUreF9.woff",
+      "assets/geist-latin-600-normal-CSETrqM2.woff2",
+      "assets/geist-latin-600-normal-DsPlZH-9.woff",
+      "assets/geist-cyrillic-ext-700-normal-CVY63QZD.woff2",
+      "assets/geist-cyrillic-ext-700-normal-CBIC21Ex.woff",
+      "assets/geist-cyrillic-700-normal-BSHy2ewF.woff2",
+      "assets/geist-cyrillic-700-normal-BH7gZKkM.woff",
+      "assets/geist-vietnamese-700-normal-Bnl4KG60.woff2",
+      "assets/geist-vietnamese-700-normal-Dm6ODIDG.woff",
+      "assets/geist-latin-ext-700-normal-BnofTsEi.woff2",
+      "assets/geist-latin-ext-700-normal-DKAtFBEc.woff",
+      "assets/geist-latin-700-normal-CFi8mLqe.woff2",
+      "assets/geist-latin-700-normal-Bod5GerT.woff",
+      "assets/geist-mono-cyrillic-ext-500-normal-C7aYOB1D.woff2",
+      "assets/geist-mono-cyrillic-ext-500-normal-BY1KTvO5.woff",
+      "assets/geist-mono-cyrillic-500-normal-D2cXvDHF.woff2",
+      "assets/geist-mono-cyrillic-500-normal-DfuvdVgn.woff",
+      "assets/geist-mono-symbols2-500-normal-Q_ksOahU.woff2",
+      "assets/geist-mono-symbols2-500-normal-CmnCPGa0.woff",
+      "assets/geist-mono-vietnamese-500-normal-Bs29RrUZ.woff2",
+      "assets/geist-mono-vietnamese-500-normal-Dx9-epDo.woff",
+      "assets/geist-mono-latin-ext-500-normal-Buglb9-a.woff2",
+      "assets/geist-mono-latin-ext-500-normal-CrWEgvU_.woff",
+      "assets/geist-mono-latin-500-normal-YINYabwD.woff2",
+      "assets/geist-mono-latin-500-normal-D-GG86Jb.woff",
+      "assets/geist-mono-cyrillic-ext-600-normal-BD1CN43b.woff2",
+      "assets/geist-mono-cyrillic-ext-600-normal-BLvyY6Bq.woff",
+      "assets/geist-mono-cyrillic-600-normal-Dfv53e6N.woff2",
+      "assets/geist-mono-cyrillic-600-normal-DzvMIgFZ.woff",
+      "assets/geist-mono-symbols2-600-normal-DN6Y58xE.woff2",
+      "assets/geist-mono-symbols2-600-normal-D7I4D0GJ.woff",
+      "assets/geist-mono-vietnamese-600-normal-DNzgIATH.woff2",
+      "assets/geist-mono-vietnamese-600-normal-BLL01lwa.woff",
+      "assets/geist-mono-latin-ext-600-normal-TphwrhF8.woff2",
+      "assets/geist-mono-latin-ext-600-normal-B7ybHiTt.woff",
+      "assets/geist-mono-latin-600-normal-V-KvD_pi.woff2",
+      "assets/geist-mono-latin-600-normal-bZn07FKM.woff",
+      "assets/geist-mono-cyrillic-ext-700-normal-Bxc9dEb-.woff2",
+      "assets/geist-mono-cyrillic-ext-700-normal-DU94Oyh2.woff",
+      "assets/geist-mono-cyrillic-700-normal-DIjif5V2.woff2",
+      "assets/geist-mono-cyrillic-700-normal-BfmS5dzu.woff",
+      "assets/geist-mono-symbols2-700-normal-D8l1g8Vg.woff2",
+      "assets/geist-mono-symbols2-700-normal-u0VYbY0I.woff",
+      "assets/geist-mono-vietnamese-700-normal-Duoiovgv.woff2",
+      "assets/geist-mono-vietnamese-700-normal-B0ZVBxuA.woff",
+      "assets/geist-mono-latin-ext-700-normal-Dk9F-MRR.woff2",
+      "assets/geist-mono-latin-ext-700-normal-6Jom6Uax.woff",
+      "assets/geist-mono-latin-700-normal-DDxuFlf6.woff2",
+      "assets/geist-mono-latin-700-normal-BRX2CzoE.woff",
+      "assets/suse-vietnamese-600-normal-BubSQ0fb.woff2",
+      "assets/suse-vietnamese-600-normal-CgKKBdRf.woff",
+      "assets/suse-latin-ext-600-normal-Dw1IdCRD.woff2",
+      "assets/suse-latin-ext-600-normal-gseWOevr.woff",
+      "assets/suse-latin-600-normal-D4QdoYY5.woff2",
+      "assets/suse-latin-600-normal-CkuUNCAa.woff",
+      "assets/suse-vietnamese-700-normal-KXxlYdoR.woff2",
+      "assets/suse-vietnamese-700-normal-DGGxZPGw.woff",
+      "assets/suse-latin-ext-700-normal-BuTxUc4X.woff2",
+      "assets/suse-latin-ext-700-normal-CRTjKJiP.woff",
+      "assets/suse-latin-700-normal-BarqmM0j.woff2",
+      "assets/suse-latin-700-normal-rGsCN5Mx.woff",
+      "assets/suse-vietnamese-800-normal-TLrTVNGU.woff2",
+      "assets/suse-vietnamese-800-normal-D4vQcUZv.woff",
+      "assets/suse-latin-ext-800-normal-DdcUSD8c.woff2",
+      "assets/suse-latin-ext-800-normal-Xkoe0wb-.woff",
+      "assets/suse-latin-800-normal-CkciHv7Y.woff2",
+      "assets/suse-latin-800-normal-DkwMtOID.woff"
+    ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-XDICGQDL.js",
+    "file": "assets/app-CPWDhaZz.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "resources/js/receipt-generator.js",
+      "resources/js/receipt-qr.js"
+    ]
+  },
+  "resources/js/receipt-generator.js": {
+    "file": "assets/receipt-generator-CGdThGyf.js",
+    "name": "receipt-generator",
+    "src": "resources/js/receipt-generator.js",
+    "isEntry": true,
+    "imports": [
+      "resources/js/receipt-qr.js"
+    ]
+  },
+  "resources/js/receipt-qr.js": {
+    "file": "assets/receipt-qr-WY_VmJsJ.js",
+    "name": "receipt-qr",
+    "src": "resources/js/receipt-qr.js",
     "isEntry": true
   }
 }

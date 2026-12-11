@@ -47,6 +47,12 @@ class Shipment extends Model
         'receiver_address',
         'receiver_city',
         'weight',
+        'length_cm',
+        'width_cm',
+        'height_cm',
+        'dimensions',
+        'volume_weight',
+        'chargeable_weight',
         'pieces',
         'quantity',
         'package_description',
@@ -78,6 +84,12 @@ class Shipment extends Model
     {
         return [
             'weight' => 'decimal:2',
+            'length_cm' => 'decimal:2',
+            'width_cm' => 'decimal:2',
+            'height_cm' => 'decimal:2',
+            'dimensions' => 'array',
+            'volume_weight' => 'decimal:2',
+            'chargeable_weight' => 'decimal:2',
             'pieces' => 'integer',
             'quantity' => 'integer',
             'pickup_date' => 'date',
@@ -98,6 +110,33 @@ class Shipment extends Model
     public static function normalizeTrackingKey(string $trackingNumber): string
     {
         return strtoupper((string) preg_replace('/[^A-Za-z0-9]/', '', $trackingNumber));
+    }
+
+    /**
+     * Build the single canonical public tracking URL used by QR codes, copy links, and share text.
+     */
+    public static function getTrackingUrl(mixed $shipment): string
+    {
+        $baseUrl = rtrim((string) (config('app.receipt_tracking_base_url') ?: config('app.url')), '/');
+        $path = route('tracking', [], false);
+
+        $trackingKey = is_array($shipment)
+            ? ($shipment['tracking_key'] ?? '')
+            : ($shipment->tracking_key ?? '');
+        $trackingNumber = is_array($shipment)
+            ? ($shipment['tracking_number'] ?? '')
+            : ($shipment->tracking_number ?? '');
+
+        $normalized = trim((string) $trackingKey);
+        if ($normalized === '' && trim((string) $trackingNumber) !== '') {
+            $normalized = self::normalizeTrackingKey((string) $trackingNumber);
+        }
+
+        if ($normalized === '') {
+            return $baseUrl.$path;
+        }
+
+        return $baseUrl.$path.'?resi='.rawurlencode($normalized);
     }
 
     public function statusLabel(): string
