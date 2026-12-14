@@ -75,6 +75,7 @@ test('authenticated user can create a shipment with history', function (): void 
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 998877',
         'service_type' => 'BEST',
         'current_status' => 'accepted',
         'sender_name' => 'PT Bali Express',
@@ -95,9 +96,9 @@ test('authenticated user can create a shipment with history', function (): void 
         ],
     ]);
 
-    $shipment = Shipment::where('tracking_key', 'FN2000260001')->first();
+    $shipment = Shipment::where('tracking_key', 'FN2000998877')->first();
     expect($shipment)->not->toBeNull();
-    expect($shipment->tracking_number)->toBe('FN 2000 260001');
+    expect($shipment->tracking_number)->toBe('FN-2000 998877');
     expect($shipment->histories)->toHaveCount(1);
     $response->assertRedirect(route('admin.shipments.edit', $shipment));
 });
@@ -130,7 +131,7 @@ test('required fields are validated when creating shipment', function (): void {
 
     $response = $this->actingAs($user)->post(route('admin.shipments.store'), []);
 
-    $response->assertSessionHasErrors(['current_status']);
+    $response->assertSessionHasErrors(['tracking_number', 'current_status']);
 });
 
 test('authenticated user can add shipment history', function (): void {

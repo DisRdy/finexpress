@@ -13,6 +13,18 @@ class TrackingNumberGenerator
 
     public const MAX_SEQUENCE = 9999;
 
+    public static function autoGenerationStartYear(): int
+    {
+        return (int) config('app.auto_tracking_start_year', 2027);
+    }
+
+    public function isAutoGenerationEnabled(?int $year = null): bool
+    {
+        $year ??= $this->currentYear();
+
+        return $year >= self::autoGenerationStartYear();
+    }
+
     public function currentYear(): int
     {
         return (int) now($this->timezone())->format('Y');

@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Shipment;
+use App\Services\TrackingNumberGenerator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreShipmentRequest extends FormRequest
 {
@@ -11,12 +14,40 @@ class StoreShipmentRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if (! app(TrackingNumberGenerator::class)->isAutoGenerationEnabled() && $this->filled('tracking_number')) {
+            $this->merge([
+                'tracking_key' => Shipment::normalizeTrackingKey((string) $this->input('tracking_number')),
+            ]);
+        }
+    }
+
     /**
      * @return array<string, mixed>
      */
     public function rules(): array
     {
+        $manualTrackingRules = app(TrackingNumberGenerator::class)->isAutoGenerationEnabled()
+            ? []
+            : [
+                'tracking_number' => [
+                    'required',
+                    'string',
+                    'max:60',
+                    'regex:/^[A-Za-z0-9\-\s]+$/',
+                    Rule::unique('shipments', 'tracking_number'),
+                ],
+                'tracking_key' => [
+                    'required',
+                    'string',
+                    'max:60',
+                    Rule::unique('shipments', 'tracking_key'),
+                ],
+            ];
+
         return [
+            ...$manualTrackingRules,
             'service_type' => ['nullable', 'string', 'max:20'],
             'shipment_category' => ['nullable', 'string', 'max:80'],
             'current_status' => ['required', 'string', 'max:30'],

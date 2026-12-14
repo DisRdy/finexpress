@@ -68,16 +68,21 @@ class ShipmentController extends Controller
 
     public function create(TrackingNumberGenerator $trackingNumberGenerator): View
     {
+        $isAutoTrackingEnabled = $trackingNumberGenerator->isAutoGenerationEnabled();
         $previewTrackingNumber = null;
         $trackingLimitError = null;
 
-        try {
-            $previewTrackingNumber = $trackingNumberGenerator->previewNextNumber();
-        } catch (RuntimeException $e) {
-            $trackingLimitError = $e->getMessage();
+        if ($isAutoTrackingEnabled) {
+            try {
+                $previewTrackingNumber = $trackingNumberGenerator->previewNextNumber();
+            } catch (RuntimeException $e) {
+                $trackingLimitError = $e->getMessage();
+            }
         }
 
         return view('admin.shipments.create', [
+            'isAutoTrackingEnabled' => $isAutoTrackingEnabled,
+            'autoTrackingStartYear' => TrackingNumberGenerator::autoGenerationStartYear(),
             'previewTrackingNumber' => $previewTrackingNumber,
             'trackingLimitError' => $trackingLimitError,
         ]);
@@ -90,15 +95,22 @@ class ShipmentController extends Controller
     ): RedirectResponse {
         $validated = $request->validated();
         $histories = $validated['histories'] ?? [];
-        unset($validated['histories'], $validated['tracking_number'], $validated['tracking_key']);
+        $isAutoTrackingEnabled = $trackingNumberGenerator->isAutoGenerationEnabled();
+        unset($validated['histories']);
+
+        if ($isAutoTrackingEnabled) {
+            unset($validated['tracking_number'], $validated['tracking_key']);
+        }
 
         $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
         $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
 
-        $shipment = DB::transaction(function () use ($trackingNumberGenerator, $validated, $histories): Shipment {
-            $trackingNumber = $trackingNumberGenerator->allocateNextNumber();
+        $shipment = DB::transaction(function () use ($trackingNumberGenerator, $isAutoTrackingEnabled, $validated, $histories): Shipment {
+            $trackingNumber = $isAutoTrackingEnabled
+                ? $trackingNumberGenerator->allocateNextNumber()
+                : trim((string) $validated['tracking_number']);
             $validated['tracking_number'] = $trackingNumber;
             $validated['tracking_key'] = Shipment::normalizeTrackingKey($trackingNumber);
 
@@ -127,7 +139,9 @@ class ShipmentController extends Controller
 
         return redirect()
             ->route('admin.shipments.edit', $shipment)
-            ->with('success', "Shipment berhasil disimpan dengan Nomor Resi resmi: {$shipment->tracking_number}")
+            ->with('success', $isAutoTrackingEnabled
+                ? "Shipment berhasil disimpan dengan Nomor Resi resmi: {$shipment->tracking_number}"
+                : "Shipment berhasil disimpan dengan Nomor Resi: {$shipment->tracking_number}")
             ->with('allocated_tracking_number', $shipment->tracking_number);
     }
 

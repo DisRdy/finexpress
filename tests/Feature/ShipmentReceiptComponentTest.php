@@ -289,6 +289,7 @@ test('comments saved via create and edit forms display on public tracking', func
     $admin = User::factory()->create();
 
     $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 260901',
         'current_status' => 'accepted',
         'notes' => 'Fragile cargo handle with care',
     ])->assertRedirect();
@@ -362,6 +363,7 @@ test('multi-row dimensions persist cleanly without altering manual volume weight
     $admin = User::factory()->create();
 
     $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 260902',
         'current_status' => 'accepted',
         'weight' => 8.4,
         'volume_weight' => 12.5,
@@ -426,6 +428,7 @@ test('manual volume weight solely determines chargeable weight on form, server, 
 
     // Case 1: Actual 8.4, manual Volume 12.5 => Chargeable 12.5 (Mengikuti Volume Weight), even if client submits fake chargeable_weight
     $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 260903',
         'current_status' => 'accepted',
         'weight' => 8.4,
         'quantity' => 2,
@@ -515,6 +518,7 @@ test('dimension and volume weight validation rejects invalid values and formats 
     $admin = User::factory()->create();
 
     $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 260904',
         'current_status' => 'accepted',
         'weight' => 6.2,
         'volume_weight' => -2,
@@ -524,6 +528,7 @@ test('dimension and volume weight validation rejects invalid values and formats 
     ])->assertSessionHasErrors(['volume_weight', 'length_cm', 'width_cm']);
 
     $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 260905',
         'current_status' => 'accepted',
         'weight' => 6.2,
         'volume_weight' => null,

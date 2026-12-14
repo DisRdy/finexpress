@@ -56,6 +56,8 @@ return [
 
     'receipt_tracking_base_url' => env('RECEIPT_TRACKING_BASE_URL') ?: env('APP_URL', 'http://localhost'),
 
+    'auto_tracking_start_year' => (int) env('AUTO_TRACKING_START_YEAR', 2027),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
