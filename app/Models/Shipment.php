@@ -104,7 +104,44 @@ class Shipment extends Model
 
     public function histories(): HasMany
     {
-        return $this->hasMany(ShipmentHistory::class)->orderByDesc('tracked_at');
+        return $this->hasMany(ShipmentHistory::class)
+            ->orderByDesc('tracked_at')
+            ->orderByDesc('id');
+    }
+
+    /**
+     * Resolve effective shipment status from the latest Shipment History entry when present.
+     */
+    public function effectiveStatus(): string
+    {
+        $latestHistory = $this->relationLoaded('histories')
+            ? $this->histories
+                ->sortByDesc(fn (ShipmentHistory $history): string => sprintf(
+                    '%s-%010d',
+                    $history->tracked_at?->format('Y-m-d H:i:s') ?? '0000-00-00 00:00:00',
+                    $history->id ?? 0
+                ))
+                ->first()
+            : $this->histories()->first();
+
+        return $latestHistory?->status ?: ($this->current_status ?: 'accepted');
+    }
+
+    /**
+     * Synchronize the stored current_status column with the latest Shipment History entry.
+     */
+    public function syncCurrentStatusFromHistories(): string
+    {
+        $latestHistory = $this->histories()->first();
+        if (! $latestHistory) {
+            return $this->current_status ?: 'accepted';
+        }
+
+        if ($this->current_status !== $latestHistory->status) {
+            $this->forceFill(['current_status' => $latestHistory->status])->save();
+        }
+
+        return $latestHistory->status;
     }
 
     public static function normalizeTrackingKey(string $trackingNumber): string
@@ -138,6 +175,46 @@ class Shipment extends Model
     }
 
     /**
+     * Normalize time strings (including 12-hour AM/PM or HH.MM) into 24-hour HH:MM format.
+     */
+    public static function normalize24HourTime(mixed $value): mixed
+    {
+        if (! is_string($value)) {
+            return $value;
+        }
+
+        $trimmed = trim((string) preg_replace('/\s*(WITA|WIB|WIT)\s*$/i', '', $value));
+        if ($trimmed === '') {
+            return '';
+        }
+
+        if (preg_match('/^(\d{1,2})[:.](\d{2})(?::\d{2})?$/', $trimmed, $matches)) {
+            $hour = (int) $matches[1];
+            $minute = (int) $matches[2];
+            if ($hour >= 0 && $hour <= 23 && $minute >= 0 && $minute <= 59) {
+                return sprintf('%02d:%02d', $hour, $minute);
+            }
+        }
+
+        if (preg_match('/^(\d{1,2})[:.](\d{2})(?::\d{2})?\s*([AP]M)$/i', $trimmed, $matches)) {
+            $hour = (int) $matches[1];
+            $minute = (int) $matches[2];
+            $meridiem = strtoupper($matches[3]);
+            if ($hour >= 1 && $hour <= 12 && $minute >= 0 && $minute <= 59) {
+                if ($meridiem === 'AM') {
+                    $hour = $hour === 12 ? 0 : $hour;
+                } elseif ($hour < 12) {
+                    $hour += 12;
+                }
+
+                return sprintf('%02d:%02d', $hour, $minute);
+            }
+        }
+
+        return $value;
+    }
+
+    /**
      * Normalize Indonesian dd/mm/yyyy date fields inside shipment form payloads.
      *
      * @param  array<string, mixed>  $input
@@ -151,6 +228,10 @@ class Shipment extends Model
             $merged['pickup_date'] = self::normalizeIndonesianDate($input['pickup_date']);
         }
 
+        if (array_key_exists('pickup_time', $input)) {
+            $merged['pickup_time'] = self::normalize24HourTime($input['pickup_time']);
+        }
+
         foreach (['histories', 'existing_histories'] as $group) {
             if (! is_array($input[$group] ?? null)) {
                 continue;
@@ -158,8 +239,14 @@ class Shipment extends Model
 
             $rows = $input[$group];
             foreach ($rows as $idx => $row) {
-                if (is_array($row) && array_key_exists('date', $row)) {
+                if (! is_array($row)) {
+                    continue;
+                }
+                if (array_key_exists('date', $row)) {
                     $rows[$idx]['date'] = self::normalizeIndonesianDate($row['date']);
+                }
+                if (array_key_exists('time', $row)) {
+                    $rows[$idx]['time'] = self::normalize24HourTime($row['time']);
                 }
             }
             $merged[$group] = $rows;
@@ -197,22 +284,24 @@ class Shipment extends Model
 
     public function statusLabel(): string
     {
-        if (isset(self::STATUSES[$this->current_status])) {
-            return self::STATUSES[$this->current_status];
+        $status = $this->effectiveStatus();
+
+        if (isset(self::STATUSES[$status])) {
+            return self::STATUSES[$status];
         }
 
-        return match ($this->current_status) {
+        return match ($status) {
             'air_freight' => 'Air Freight',
             'sea_freight' => 'Sea Freight',
             'info_received' => 'Info Received',
             'failed_attempt' => 'Failed Attempt',
-            default => ucwords(str_replace('_', ' ', $this->current_status ?? 'accepted')),
+            default => ucwords(str_replace('_', ' ', $status)),
         };
     }
 
     public function statusBadgeClass(): string
     {
-        return match ($this->current_status) {
+        return match ($this->effectiveStatus()) {
             'delivered' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
             'on_hold' => 'bg-amber-50 text-amber-700 border-amber-200',
             'returned', 'cancelled', 'failed_attempt' => 'bg-red-50 text-fin-red border-red-200',

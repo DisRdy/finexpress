@@ -25,7 +25,7 @@
             @php
                 $trackingUrl = \App\Models\Shipment::getTrackingUrl($shipment);
                 $typeVal = (string) old('type_of_shipment', $shipment->type_of_shipment ?? '');
-                $isPresetType = in_array($typeVal, ['Paket', 'Document', ''], true);
+                $isPresetType = in_array($typeVal, ['Package', 'Document', ''], true);
             @endphp
 
             <form id="edit-shipment-form" action="{{ route('admin.shipments.update', $shipment) }}" method="POST"
@@ -182,7 +182,7 @@
                                             :name="selectedType === 'Other' ? '' : 'type_of_shipment'"
                                             class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                         <option value="">-- Select Type --</option>
-                                        <option value="Paket">Paket</option>
+                                        <option value="Package">Package</option>
                                         <option value="Document">Document</option>
                                         <option value="Other">Other</option>
                                     </select>
@@ -205,9 +205,9 @@
                                     <label for="pickup_time"
                                            class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Pickup
                                         Time</label>
-                                    <input id="pickup_time" name="pickup_time" type="time"
-                                           value="{{ old('pickup_time', $shipment->pickup_time) }}"
-                                           class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    <input id="pickup_time" name="pickup_time" type="text" placeholder="HH:MM" maxlength="5"
+                                           value="{{ \App\Models\Shipment::normalize24HourTime(old('pickup_time', $shipment->pickup_time)) }}"
+                                           class="js-time-24hr w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
 
                                 <div>
@@ -303,20 +303,7 @@
                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
 
-                                <div>
-                                    <label for="current_status"
-                                           class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Status *</label>
-                                    <select id="current_status" name="current_status" required
-                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                        @foreach (\App\Models\Shipment::STATUSES as $val => $label)
-                                            <option value="{{ $val }}" @selected(old('current_status', $shipment->current_status) === $val)>
-                                                {{ $label }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div>
+                                <div class="md:col-span-2">
                                     <label for="notes"
                                            class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Comments</label>
                                     <input id="notes" name="notes" type="text" value="{{ old('notes', $shipment->notes) }}"
@@ -351,11 +338,11 @@
                                     <img data-receipt-preview-img src="" alt="Preview Foto Resi"
                                          class="w-full max-w-[360px] h-auto rounded-xl border border-slate-200 bg-white shadow-md mx-auto block">
 
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 max-w-[480px] mx-auto">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 pt-2 max-w-[660px] mx-auto">
                                         <button type="button" disabled
                                                 data-download-receipt-btn
                                                 aria-label="Download Resi PNG"
-                                                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fin-navy text-white text-sm font-bold hover:bg-fin-navy-dark transition-colors shadow-sm opacity-50 cursor-not-allowed">
+                                                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-fin-navy text-white text-sm font-bold whitespace-nowrap hover:bg-fin-navy-dark transition-colors shadow-sm opacity-50 cursor-not-allowed">
                                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                                             </svg>
@@ -366,7 +353,7 @@
                                                 data-preview-copy-btn
                                                 data-static-tracking-url="{{ $trackingUrl }}"
                                                 aria-label="Salin Link Tracking"
-                                                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-fin-navy text-sm font-bold hover:bg-slate-50 transition-colors shadow-sm opacity-50 cursor-not-allowed">
+                                                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-fin-navy text-sm font-bold whitespace-nowrap hover:bg-slate-50 transition-colors shadow-sm opacity-50 cursor-not-allowed">
                                             <svg data-copy-icon class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                       d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -381,11 +368,21 @@
                                                 data-share-receipt-btn
                                                 data-static-tracking-url="{{ $trackingUrl }}"
                                                 aria-label="Share Resi"
-                                                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fin-red text-white text-sm font-bold hover:bg-fin-red-dark transition-colors shadow-sm opacity-50 cursor-not-allowed">
+                                                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-fin-red text-white text-sm font-bold whitespace-nowrap hover:bg-fin-red-dark transition-colors shadow-sm opacity-50 cursor-not-allowed">
                                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
                                             </svg>
                                             <span>Share Resi</span>
+                                        </button>
+
+                                        <button type="button" disabled
+                                                data-hide-receipt-btn
+                                                aria-label="Sembunyikan Preview Resi"
+                                                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-sm font-bold whitespace-nowrap hover:bg-slate-100 hover:text-fin-charcoal transition-colors shadow-sm opacity-50 cursor-not-allowed">
+                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                                            </svg>
+                                            <span>Hide Resi</span>
                                         </button>
                                     </div>
                                 </div>
@@ -431,10 +428,11 @@
                                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Time</label>
-                                        <input type="time"
+                                        <input type="text"
                                                name="existing_histories[{{ $history->id }}][time]"
-                                               value="{{ old("existing_histories.{$history->id}.time", $history->tracked_at?->format('H:i')) }}"
-                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                               value="{{ \App\Models\Shipment::normalize24HourTime(old("existing_histories.{$history->id}.time", $history->tracked_at?->format('H:i'))) }}"
+                                               placeholder="HH:MM" maxlength="5"
+                                               class="js-time-24hr w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
@@ -487,7 +485,9 @@
                                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Time</label>
-                                        <input type="time" :name="`histories[${index}][time]`" x-model="item.time"
+                                        <input type="text" :name="`histories[${index}][time]`" x-model="item.time"
+                                               placeholder="HH:MM" maxlength="5"
+                                               x-init="$nextTick(() => window.initIndonesianTimePicker && window.initIndonesianTimePicker($el, (timeStr) => { item.time = timeStr }))"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>

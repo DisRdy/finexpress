@@ -237,8 +237,8 @@ test('failed store or rolled-back transaction does not consume counter number', 
 
     // 1. Validation failure does not touch counter
     $this->actingAs($admin)->post(route('admin.shipments.store'), [
-        'current_status' => '',
-    ])->assertSessionHasErrors('current_status');
+        'sender_email' => 'not-an-email',
+    ])->assertSessionHasErrors('sender_email');
     expect(ShipmentCounter::where('year', 2027)->first())->toBeNull();
 
     // 2. Simulated failure inside transaction rolls back counter

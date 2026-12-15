@@ -376,7 +376,7 @@
     "src": "node_modules/@fontsource/suse/files/suse-vietnamese-800-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DjOAjVv9.css",
+    "file": "assets/app--ii9z3Bu.css",
     "name": "app",
     "names": [
       "app.css"
@@ -481,7 +481,7 @@
     ]
   },
   "resources/css/receipt.css": {
-    "file": "assets/receipt-B1ADkCSs.css",
+    "file": "assets/receipt-BZ8Vt0mq.css",
     "name": "receipt",
     "names": [
       "receipt.css"
@@ -586,7 +586,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-CPWDhaZz.js",
+    "file": "assets/app-XOrTbhJ2.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -596,7 +596,7 @@
     ]
   },
   "resources/js/receipt-generator.js": {
-    "file": "assets/receipt-generator-CGdThGyf.js",
+    "file": "assets/receipt-generator-OjP5X7Fk.js",
     "name": "receipt-generator",
     "src": "resources/js/receipt-generator.js",
     "isEntry": true,

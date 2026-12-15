@@ -131,7 +131,7 @@ test('required fields are validated when creating shipment', function (): void {
 
     $response = $this->actingAs($user)->post(route('admin.shipments.store'), []);
 
-    $response->assertSessionHasErrors(['tracking_number', 'current_status']);
+    $response->assertSessionHasErrors(['tracking_number']);
 });
 
 test('authenticated user can add shipment history', function (): void {
@@ -226,12 +226,18 @@ test('authenticated user can view shipment detail page', function (): void {
     $response->assertSee('Jakarta Receiver');
 });
 
-test('public tracking displays shipment and respects show information flags', function (): void {
+test('public tracking hides sender, courier, type of shipment, mode, and qty/weight fields while showing core route and receiver', function (): void {
     $shipment = Shipment::create([
         'tracking_number' => 'FN-2000 33333',
         'tracking_key' => 'FN200033333',
         'sender_name' => 'Hidden Shipper',
         'receiver_name' => 'Visible Receiver',
+        'courier_name' => 'Secret Courier',
+        'type_of_shipment' => 'Secret Type',
+        'freight_mode' => 'Secret Mode',
+        'quantity' => 7,
+        'weight' => 12.5,
+        'package_description' => 'Document',
         'current_status' => 'in_transit',
         'show_shipper_info' => false,
         'show_receiver_info' => true,
@@ -242,8 +248,14 @@ test('public tracking displays shipment and respects show information flags', fu
 
     $response->assertOk();
     $response->assertSee('FN-2000 33333');
-    $response->assertSee('Hidden Shipper');
     $response->assertSee('Visible Receiver');
+    $response->assertSee('Document');
+    $response->assertDontSee('Hidden Shipper');
+    $response->assertDontSee('Secret Courier');
+    $response->assertDontSee('Secret Type');
+    $response->assertDontSee('Secret Mode');
+    $response->assertDontSee('QTY &amp; Weight', false);
+    $response->assertDontSee('Type of Shipment');
 });
 
 test('public tracking shows not found message for invalid tracking number', function (): void {

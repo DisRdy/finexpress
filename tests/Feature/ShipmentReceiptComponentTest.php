@@ -86,9 +86,11 @@ test('shipment receipt component renders all fields matching A6 design format', 
         'receiver_city' => 'Surabaya',
         'destination_code' => 'SUB',
         'sender_name' => 'PT Nusantara Logistik Mandiri',
+        'sender_contact_name' => 'Budi Santoso',
         'sender_address' => 'Jl. Jend. Sudirman Kav. 45–46, Graha Niaga Lt. 8, Setiabudi, Jakarta Selatan 12930',
         'sender_phone' => '+62 21 5550 8821',
         'receiver_name' => 'Bapak Hendra Wijaya',
+        'receiver_contact_person' => 'Sari Dewi',
         'receiver_address' => 'Jl. Raya Darmo Permai Selatan No. 118, Dukuhpakis, Kota Surabaya, Jawa Timur 60226',
         'receiver_phone' => '+62 812 3490 7715',
         'pickup_date' => '2026-12-10',
@@ -113,7 +115,9 @@ test('shipment receipt component renders all fields matching A6 design format', 
         ->toContain('JAKARTA (JKT)')
         ->toContain('SURABAYA (SUB)')
         ->toContain('PT Nusantara Logistik Mandiri')
+        ->toContain('Budi Santoso')
         ->toContain('Bapak Hendra Wijaya')
+        ->toContain('Sari Dewi')
         ->toContain('10 Des 2026, 14:30 WITA')
         ->toContain('Parcel / Non-Doc')
         ->toContain('Next Day')
@@ -125,6 +129,9 @@ test('shipment receipt component renders all fields matching A6 design format', 
         ->not->toContain('WIB')
         ->not->toContain('fonts.googleapis.com')
         ->not->toContain('data:image/svg+xml;base64');
+
+    expect($html)->toMatch('/data-receipt-field="sender_address".*data-receipt-field="sender_contact_name">Budi Santoso<.*data-receipt-field="sender_phone"/s')
+        ->toMatch('/data-receipt-field="receiver_address".*data-receipt-field="receiver_contact_person">Sari Dewi<.*data-receipt-field="receiver_phone"/s');
 });
 
 test('shipment receipt formats missing values as dash and never renders null or undefined', function (): void {
@@ -254,9 +261,12 @@ test('edit shipment form renders tracking link, copy button, enabled Generate Re
     $response->assertSee('aria-label="Salin Link Tracking"', false);
     $response->assertSee('data-share-receipt-btn', false);
     $response->assertSee('aria-label="Share Resi"', false);
+    $response->assertSee('data-hide-receipt-btn', false);
+    $response->assertSee('aria-label="Sembunyikan Preview Resi"', false);
     $response->assertSee('Download Resi');
     $response->assertSee('Copy Link');
     $response->assertSee('Share Resi');
+    $response->assertSee('Hide Resi');
     $response->assertSee('id="offscreen-shipment-receipt"', false);
     $response->assertSee('left: -99999px', false);
     $response->assertSee('fin-receipt-a6', false);
@@ -615,7 +625,7 @@ test('edit shipment view matches create form tabs and updates all shipper, recei
         'freight_mode' => 'Air Freight',
         'carrier_name' => 'Garuda Cargo',
         'carrier_reference_number' => 'GA-9988',
-        'type_of_shipment' => 'Paket',
+        'type_of_shipment' => 'Package',
         'current_status' => 'accepted',
     ]);
 
@@ -637,6 +647,13 @@ test('edit shipment view matches create form tabs and updates all shipper, recei
     $response->assertSee('Shipment History');
     $response->assertSee('PT Pengirim');
     $response->assertSee('PT Penerima');
+    $response->assertSee('<option value="Package">Package</option>', false);
+    $response->assertDontSee('<option value="Paket">Paket</option>', false);
+
+    $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
+    $createResponse->assertOk();
+    $createResponse->assertSee('<option value="Package">Package</option>', false);
+    $createResponse->assertDontSee('<option value="Paket">Paket</option>', false);
 
     $this->actingAs($admin)->put(route('admin.shipments.update', $shipment), [
         'tracking_number' => 'FN-2000 778899',
@@ -794,4 +811,101 @@ test('all shipment date inputs use Indonesian dd/mm/yyyy format and accept typed
     expect($shipment->pickup_date)->not->toBeNull()
         ->and(Carbon::parse($shipment->pickup_date)->format('Y-m-d'))->toBe('2026-12-17')
         ->and(Carbon::parse($updatedHistory->tracked_at)->format('Y-m-d H:i'))->toBe('2026-12-18 14:30');
+});
+
+test('status field is removed from shipment information and public tracking Current Status reads latest shipment history', function (): void {
+    $admin = User::factory()->create();
+
+    $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
+    $createResponse->assertOk();
+    $createResponse->assertDontSee('name="current_status"', false);
+
+    $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 887766',
+        'histories' => [
+            [
+                'date' => '15/12/2026',
+                'time' => '09:00',
+                'status' => 'accepted',
+                'remarks' => 'Accepted at Denpasar',
+            ],
+            [
+                'date' => '15/12/2026',
+                'time' => '14:00',
+                'status' => 'in_transit',
+                'remarks' => 'Departed to Jakarta',
+            ],
+        ],
+    ])->assertRedirect();
+
+    /** @var Shipment $shipment */
+    $shipment = Shipment::query()->where('tracking_key', 'FN2000887766')->firstOrFail();
+    expect($shipment->current_status)->toBe('in_transit');
+
+    $editResponse = $this->actingAs($admin)->get(route('admin.shipments.edit', $shipment));
+    $editResponse->assertOk();
+    $editResponse->assertDontSee('name="current_status"', false);
+
+    $trackingResponse = $this->get(route('tracking', ['resi' => 'FN-2000 887766']));
+    $trackingResponse->assertOk();
+    $trackingResponse->assertSee('In Transit');
+
+    // Adding a newer Delivered history in edit updates public Current Status automatically
+    $this->actingAs($admin)->put(route('admin.shipments.update', $shipment), [
+        'tracking_number' => 'FN-2000 887766',
+        'histories' => [
+            [
+                'date' => '16/12/2026',
+                'time' => '10:30',
+                'status' => 'delivered',
+                'remarks' => 'Received by customer',
+            ],
+        ],
+    ])->assertRedirect();
+
+    expect($shipment->fresh()->current_status)->toBe('delivered');
+
+    $this->get(route('tracking', ['resi' => 'FN-2000 887766']))
+        ->assertOk()
+        ->assertSee('Delivered');
+});
+
+test('shipment information and shipment history use 24-hour time inputs without AM/PM', function (): void {
+    $admin = User::factory()->create();
+
+    $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
+    $createResponse->assertOk();
+    $createResponse->assertSee('initIndonesianTimePicker', false);
+    $createResponse->assertSee('time_24hr: true', false);
+    $createResponse->assertSee('placeholder="HH:MM"', false);
+    $createResponse->assertDontSee('type="time"', false);
+
+    $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 990011',
+        'pickup_date' => '15/12/2026',
+        'pickup_time' => '02:30 PM',
+        'histories' => [
+            [
+                'date' => '15/12/2026',
+                'time' => '17.45',
+                'status' => 'accepted',
+                'remarks' => 'Diterima',
+            ],
+        ],
+    ])->assertRedirect();
+
+    /** @var Shipment $shipment */
+    $shipment = Shipment::query()->where('tracking_key', 'FN2000990011')->firstOrFail();
+    /** @var ShipmentHistory $history */
+    $history = $shipment->histories()->firstOrFail();
+
+    expect($shipment->pickup_time)->toBe('14:30')
+        ->and(Carbon::parse($history->tracked_at)->format('H:i'))->toBe('17:45');
+
+    $editResponse = $this->actingAs($admin)->get(route('admin.shipments.edit', $shipment));
+    $editResponse->assertOk();
+    $editResponse->assertSee('initIndonesianTimePicker', false);
+    $editResponse->assertDontSee('type="time"', false);
+    $editResponse->assertSee('value="14:30"', false);
+    $editResponse->assertSee('value="17:45"', false);
 });

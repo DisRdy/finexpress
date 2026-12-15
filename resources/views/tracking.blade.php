@@ -93,13 +93,6 @@
                                 </p>
                             </div>
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Sender</p>
-                                <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->sender_name ?: '-' }}</p>
-                                @if ($shipment->sender_contact_name)
-                                    <p class="text-xs text-slate-500 truncate">{{ $shipment->sender_contact_name }}</p>
-                                @endif
-                            </div>
-                            <div>
                                 <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Receiver</p>
                                 <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->receiver_name ?: '-' }}</p>
                                 @if ($shipment->receiver_contact_person)
@@ -107,43 +100,24 @@
                                 @endif
                             </div>
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Courier</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->courier_name ?: '-' }}</p>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pickup Date &amp; Time</p>
+                                <p class="mt-1 text-sm font-semibold text-fin-charcoal">
+                                    {{ $shipment->pickup_date?->format('d/m/Y') ?: '-' }}
+                                    @if ($shipment->pickup_time)
+                                        &bull; {{ $shipment->pickup_time }}
+                                    @endif
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Product</p>
+                                <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->package_description ?: '-' }}</p>
+                            </div>
+                            @if ($shipment->notes)
+                                <div class="sm:col-span-2 lg:col-span-3">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Comments</p>
+                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->notes }}</p>
                                 </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Type of Shipment</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->type_of_shipment ?: '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pickup Date &amp; Time</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">
-                                        {{ $shipment->pickup_date?->format('d/m/Y') ?: '-' }}
-                                        @if ($shipment->pickup_time)
-                                            &bull; {{ $shipment->pickup_time }}
-                                        @endif
-                                    </p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Mode</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->freight_mode ?: '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Product</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->package_description ?: '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">QTY &amp; Weight</p>
-                                    <p class="mt-1 text-sm font-semibold text-fin-charcoal">
-                                        {{ $shipment->quantity ?? '-' }} qty
-                                        &bull; {{ $shipment->weight ? $shipment->weight.' kg' : '-' }}
-                                    </p>
-                                </div>
-                                @if ($shipment->notes)
-                                    <div class="sm:col-span-2 lg:col-span-3">
-                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Comments</p>
-                                        <p class="mt-1 text-sm font-semibold text-fin-charcoal">{{ $shipment->notes }}</p>
-                                    </div>
-                                @endif
+                            @endif
                         </div>
 
                         <!-- Shipment History Timeline -->

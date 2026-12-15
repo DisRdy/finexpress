@@ -176,8 +176,8 @@
                                     </select>
                                 </div>
                                 <div x-data="{
-                                    selectedType: '{{ in_array(old('type_of_shipment'), ['Paket', 'Document', '']) ? old('type_of_shipment') : 'Other' }}',
-                                    customType: '{{ in_array(old('type_of_shipment'), ['Paket', 'Document', '']) ? '' : old('type_of_shipment') }}'
+                                    selectedType: '{{ in_array(old('type_of_shipment'), ['Package', 'Document', '']) ? old('type_of_shipment') : 'Other' }}',
+                                    customType: '{{ in_array(old('type_of_shipment'), ['Package', 'Document', '']) ? '' : old('type_of_shipment') }}'
                                 }">
                                     <label for="type_of_shipment_select"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Type
@@ -186,7 +186,7 @@
                                         :name="selectedType === 'Other' ? '' : 'type_of_shipment'"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                         <option value="">-- Select Type --</option>
-                                        <option value="Paket">Paket</option>
+                                        <option value="Package">Package</option>
                                         <option value="Document">Document</option>
                                         <option value="Other">Other</option>
                                     </select>
@@ -207,9 +207,9 @@
                                     <label for="pickup_time"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Pickup
                                         Time</label>
-                                    <input id="pickup_time" name="pickup_time" type="time"
-                                        value="{{ old('pickup_time') }}"
-                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    <input id="pickup_time" name="pickup_time" type="text" placeholder="HH:MM" maxlength="5"
+                                        value="{{ \App\Models\Shipment::normalize24HourTime(old('pickup_time')) }}"
+                                        class="js-time-24hr w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
                                 <div>
                                     <label for="freight_mode"
@@ -296,19 +296,7 @@
                                         placeholder="Vendor tracking / reference number"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
-                                <div>
-                                    <label for="current_status"
-                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Status</label>
-                                    <select id="current_status" name="current_status"
-                                        class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                        @foreach (\App\Models\Shipment::STATUSES as $val => $label)
-                                            <option value="{{ $val }}" @selected(old('current_status', 'accepted') === $val)>
-                                                {{ $label }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div>
+                                <div class="md:col-span-2">
                                     <label for="notes"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Comments</label>
                                     <input id="notes" name="notes" type="text" value="{{ old('notes') }}"
@@ -369,7 +357,9 @@
                                     <div>
                                         <label
                                             class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Time</label>
-                                        <input type="time" :name="`histories[${index}][time]`" x-model="item.time"
+                                        <input type="text" :name="`histories[${index}][time]`" x-model="item.time"
+                                            placeholder="HH:MM" maxlength="5"
+                                            x-init="$nextTick(() => window.initIndonesianTimePicker && window.initIndonesianTimePicker($el, (timeStr) => { item.time = timeStr }))"
                                             class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>

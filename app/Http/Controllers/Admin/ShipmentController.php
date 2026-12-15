@@ -103,6 +103,7 @@ class ShipmentController extends Controller
         }
 
         $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
+        $validated['current_status'] = ! empty($validated['current_status']) ? $validated['current_status'] : 'accepted';
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
         $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
@@ -117,6 +118,7 @@ class ShipmentController extends Controller
             $shipment = Shipment::create($validated);
 
             $this->appendHistories($shipment, $histories);
+            $shipment->syncCurrentStatusFromHistories();
 
             return $shipment;
         });
@@ -158,6 +160,9 @@ class ShipmentController extends Controller
         unset($validated['existing_histories'], $validated['histories']);
 
         $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
+        if (empty($validated['current_status'])) {
+            unset($validated['current_status']);
+        }
         $validated['tracking_key'] = Shipment::normalizeTrackingKey($validated['tracking_number']);
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
@@ -184,6 +189,7 @@ class ShipmentController extends Controller
             }
 
             $this->appendHistories($shipment, $newHistories);
+            $shipment->syncCurrentStatusFromHistories();
         });
 
         return back()->with('success', 'Shipment updated successfully.');
@@ -219,7 +225,7 @@ class ShipmentController extends Controller
                 $shipment->histories()->create($validated);
             }
 
-            $shipment->update(['current_status' => $validated['status']]);
+            $shipment->syncCurrentStatusFromHistories();
         });
 
         return back()->with('success', 'Tracking history added successfully.');
@@ -240,6 +246,7 @@ class ShipmentController extends Controller
         ]);
 
         $history->update($validated);
+        $shipment->syncCurrentStatusFromHistories();
 
         return back()->with('success', 'Tracking history updated successfully.');
     }
@@ -251,6 +258,7 @@ class ShipmentController extends Controller
         }
 
         $history->delete();
+        $shipment->syncCurrentStatusFromHistories();
 
         return back()->with('success', 'Tracking history deleted successfully.');
     }

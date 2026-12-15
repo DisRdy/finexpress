@@ -246,10 +246,12 @@ function syncReceiptWithForm(form, receiptEl) {
     setField('destination', formatCity(readFormInput(form, 'receiver_city'), readFormInput(form, 'destination_code')));
 
     setField('sender_name', safeText(readFormInput(form, 'sender_name')));
+    setField('sender_contact_name', safeText(readFormInput(form, 'sender_contact_name')));
     setField('sender_address', safeText(readFormInput(form, 'sender_address')));
     setField('sender_phone', safeText(readFormInput(form, 'sender_phone')));
 
     setField('receiver_name', safeText(readFormInput(form, 'receiver_name')));
+    setField('receiver_contact_person', safeText(readFormInput(form, 'receiver_contact_person')));
     setField('receiver_address', safeText(readFormInput(form, 'receiver_address')));
     setField('receiver_phone', safeText(readFormInput(form, 'receiver_phone')));
 
@@ -308,6 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadBtn = document.querySelector('[data-download-receipt-btn]');
     const previewCopyBtn = document.querySelector('[data-preview-copy-btn]');
     const shareBtn = document.querySelector('[data-share-receipt-btn]');
+    const hideBtn = document.querySelector('[data-hide-receipt-btn]');
 
     const revokePreviousObjectUrl = () => {
         if (state.objectUrl) {
@@ -319,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('beforeunload', revokePreviousObjectUrl);
 
     const setActionButtonsEnabled = (enabled) => {
-        [downloadBtn, previewCopyBtn, shareBtn].forEach((btn) => {
+        [downloadBtn, previewCopyBtn, shareBtn, hideBtn].forEach((btn) => {
             if (!btn) {
                 return;
             }
@@ -488,6 +491,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
             window.open(waUrl, '_blank', 'noopener,noreferrer');
             showToast('Gambar resi diunduh, lampirkan ke chat WhatsApp', 'success');
+        });
+    }
+
+    // 4. Hide Resi preview
+    if (hideBtn) {
+        hideBtn.addEventListener('click', () => {
+            if (hideBtn.disabled || !previewWrapper) {
+                return;
+            }
+            previewWrapper.classList.add('hidden');
         });
     }
 });

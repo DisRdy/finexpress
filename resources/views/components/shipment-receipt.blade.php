@@ -64,10 +64,12 @@
     $destinationDisplay = $formatCity($get('receiver_city'), $get('destination_code'));
 
     $shipperName = $safeText($get('sender_name'));
+    $shipperContact = $safeText($get('sender_contact_name'));
     $shipperAddress = $safeText($get('sender_address'));
     $shipperPhone = $safeText($get('sender_phone'));
 
     $receiverName = $safeText($get('receiver_name'));
+    $receiverContact = $safeText($get('receiver_contact_person'));
     $receiverAddress = $safeText($get('receiver_address'));
     $receiverPhone = $safeText($get('receiver_phone'));
 
@@ -179,6 +181,7 @@
             <div class="party-card-body">
                 <div class="party-name" data-receipt-field="sender_name">{{ $shipperName }}</div>
                 <div class="party-address" data-receipt-field="sender_address">{{ $shipperAddress }}</div>
+                <div class="party-contact" data-receipt-field="sender_contact_name">{{ $shipperContact }}</div>
                 <div class="party-phone" data-receipt-field="sender_phone">{{ $shipperPhone }}</div>
             </div>
         </div>
@@ -188,6 +191,7 @@
             <div class="party-card-body">
                 <div class="party-name" data-receipt-field="receiver_name">{{ $receiverName }}</div>
                 <div class="party-address" data-receipt-field="receiver_address">{{ $receiverAddress }}</div>
+                <div class="party-contact" data-receipt-field="receiver_contact_person">{{ $receiverContact }}</div>
                 <div class="party-phone" data-receipt-field="receiver_phone">{{ $receiverPhone }}</div>
             </div>
         </div>
