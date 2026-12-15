@@ -80,7 +80,7 @@
                             @endif
                         </div>
 
-                        <!-- Route & Details Grid (No phone, email, or full address exposed) -->
+                        <!-- Route & Details Grid (No phone, email, or sender address exposed) -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 rounded-2xl bg-fin-surface p-5 sm:p-6 border border-slate-200/70">
                             <div>
                                 <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Origin &rarr; Destination</p>
@@ -96,9 +96,12 @@
                             </div>
                             <div>
                                 <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Receiver</p>
-                                <p class="mt-1 text-sm font-semibold text-fin-charcoal truncate">{{ $shipment->receiver_name ?: '-' }}</p>
+                                <p class="mt-1 text-sm font-bold text-fin-charcoal break-words">{{ $shipment->receiver_name ?: '-' }}</p>
                                 @if ($shipment->receiver_contact_person)
-                                    <p class="text-xs text-slate-500 truncate">{{ $shipment->receiver_contact_person }}</p>
+                                    <p class="mt-0.5 text-xs font-bold text-fin-charcoal break-words">{{ $shipment->receiver_contact_person }}</p>
+                                @endif
+                                @if ($shipment->receiver_address)
+                                    <p class="mt-1 text-xs font-normal text-slate-600 leading-relaxed break-words">{{ $shipment->receiver_address }}</p>
                                 @endif
                             </div>
                             <div>

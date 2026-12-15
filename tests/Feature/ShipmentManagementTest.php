@@ -309,7 +309,7 @@ test('public tracking handles empty search gracefully', function (): void {
     $response->assertDontSee('Not Found');
 });
 
-test('public tracking never leaks sensitive phone email or full address', function (): void {
+test('public tracking displays receiver name and address without leaking phone email or sender address', function (): void {
     Shipment::create([
         'tracking_number' => 'FN-2000 66666',
         'tracking_key' => 'FN200066666',
@@ -318,6 +318,7 @@ test('public tracking never leaks sensitive phone email or full address', functi
         'sender_email' => 'secret-sender@example.com',
         'sender_address' => 'Jl. Rahasia No. 99',
         'receiver_name' => 'Budi Santoso',
+        'receiver_contact_person' => 'Siti Aminah',
         'receiver_phone' => '081222333444',
         'receiver_email' => 'secret-receiver@example.com',
         'receiver_address' => 'Jl. Pribadi No. 10',
@@ -329,12 +330,16 @@ test('public tracking never leaks sensitive phone email or full address', functi
     $response = $this->get(route('tracking', ['resi' => 'FN-2000 66666']));
 
     $response->assertOk();
+    $response->assertSee('Budi Santoso');
+    $response->assertSee('Siti Aminah');
+    $response->assertSee('Jl. Pribadi No. 10');
+    $response->assertSee('font-bold text-fin-charcoal break-words">Budi Santoso', false);
+    $response->assertSee('font-normal text-slate-600 leading-relaxed break-words">Jl. Pribadi No. 10', false);
     $response->assertDontSee('081999888777');
     $response->assertDontSee('secret-sender@example.com');
     $response->assertDontSee('Jl. Rahasia No. 99');
     $response->assertDontSee('081222333444');
     $response->assertDontSee('secret-receiver@example.com');
-    $response->assertDontSee('Jl. Pribadi No. 10');
 });
 
 test('public tracking displays histories in descending chronological order', function (): void {

@@ -926,4 +926,33 @@ test('shipment information and shipment history use 24-hour time inputs without 
     $editResponse->assertDontSee('type="time"', false);
     $editResponse->assertSee('value="14:30"', false);
     $editResponse->assertSee('value="17:45"', false);
+    $editResponse->assertSee('attachAutoSeparatorMask', false);
+    $editResponse->assertSee('formatDigitsWithSeparators', false);
+});
+
+test('compact numeric pickup date and time inputs like 15122026 and 1249 normalize automatically', function (): void {
+    $admin = User::factory()->create();
+
+    $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 990022',
+        'pickup_date' => '15122026',
+        'pickup_time' => '1249',
+        'histories' => [
+            [
+                'date' => '16122026',
+                'time' => '0930',
+                'status' => 'accepted',
+                'remarks' => 'Auto separator test',
+            ],
+        ],
+    ])->assertRedirect();
+
+    /** @var Shipment $shipment */
+    $shipment = Shipment::query()->where('tracking_key', 'FN2000990022')->firstOrFail();
+    /** @var ShipmentHistory $history */
+    $history = $shipment->histories()->firstOrFail();
+
+    expect(Carbon::parse($shipment->pickup_date)->format('Y-m-d'))->toBe('2026-12-15')
+        ->and($shipment->pickup_time)->toBe('12:49')
+        ->and(Carbon::parse($history->tracked_at)->format('Y-m-d H:i'))->toBe('2026-12-16 09:30');
 });

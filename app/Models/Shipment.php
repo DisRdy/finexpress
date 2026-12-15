@@ -163,7 +163,7 @@ class Shipment extends Model
         }
 
         $trimmed = trim($value);
-        if (! preg_match('/^(\d{2})\/(\d{2})\/(\d{4})$/', $trimmed, $matches)) {
+        if (! preg_match('/^(\d{2})\/?(\d{2})\/?(\d{4})$/', $trimmed, $matches)) {
             return $value;
         }
 
@@ -192,7 +192,8 @@ class Shipment extends Model
             return '';
         }
 
-        if (preg_match('/^(\d{1,2})[:.](\d{2})(?::\d{2})?$/', $trimmed, $matches)) {
+        if (preg_match('/^(\d{1,2})[:.](\d{2})(?::\d{2})?$/', $trimmed, $matches)
+            || preg_match('/^(\d{2})(\d{2})$/', $trimmed, $matches)) {
             $hour = (int) $matches[1];
             $minute = (int) $matches[2];
             if ($hour >= 0 && $hour <= 23 && $minute >= 0 && $minute <= 59) {
