@@ -14,11 +14,13 @@ beforeEach(function (): void {
             $table->string('tracking_key', 60)->unique();
             $table->string('service_type', 20)->nullable();
             $table->string('sender_name')->nullable();
+            $table->string('sender_contact_name')->nullable();
             $table->string('sender_phone', 40)->nullable();
             $table->string('sender_email', 150)->nullable();
             $table->text('sender_address')->nullable();
             $table->string('sender_city', 100)->nullable();
             $table->string('receiver_name')->nullable();
+            $table->string('receiver_contact_person')->nullable();
             $table->string('receiver_phone', 40)->nullable();
             $table->string('receiver_email', 150)->nullable();
             $table->text('receiver_address')->nullable();
