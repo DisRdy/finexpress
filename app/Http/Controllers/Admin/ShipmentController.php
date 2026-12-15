@@ -116,23 +116,7 @@ class ShipmentController extends Controller
 
             $shipment = Shipment::create($validated);
 
-            foreach ($histories as $item) {
-                $hasContent = ! empty($item['date']) || ! empty($item['remarks']) || ! empty($item['address']) || ! empty($item['link_map']);
-                if (! $hasContent) {
-                    continue;
-                }
-
-                $datePart = $item['date'] ?? now()->format('Y-m-d');
-                $timePart = $item['time'] ?? now()->format('H:i');
-
-                $shipment->histories()->create([
-                    'status' => $item['status'] ?? $shipment->current_status,
-                    'location' => $item['address'] ?? null,
-                    'description' => $item['remarks'] ?? null,
-                    'proof_url' => $item['link_map'] ?? null,
-                    'tracked_at' => Carbon::parse("{$datePart} {$timePart}"),
-                ]);
-            }
+            $this->appendHistories($shipment, $histories);
 
             return $shipment;
         });
@@ -169,14 +153,37 @@ class ShipmentController extends Controller
         ShipmentWeightCalculator $weightCalculator,
     ): RedirectResponse {
         $validated = $request->validated();
+        $existingHistories = $validated['existing_histories'] ?? [];
+        $newHistories = $validated['histories'] ?? [];
+        unset($validated['existing_histories'], $validated['histories']);
+
         $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
         $validated['tracking_key'] = Shipment::normalizeTrackingKey($validated['tracking_number']);
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
         $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
 
-        DB::transaction(function () use ($shipment, $validated): void {
+        DB::transaction(function () use ($shipment, $validated, $existingHistories, $newHistories): void {
             $shipment->update($validated);
+
+            foreach ($existingHistories as $historyId => $item) {
+                $history = $shipment->histories()->whereKey((int) $historyId)->first();
+                if (! $history) {
+                    continue;
+                }
+
+                $datePart = $item['date'] ?? $history->tracked_at?->format('Y-m-d') ?? now()->format('Y-m-d');
+                $timePart = $item['time'] ?? $history->tracked_at?->format('H:i') ?? now()->format('H:i');
+
+                $history->update([
+                    'status' => $item['status'] ?? $history->status,
+                    'location' => $item['address'] ?? null,
+                    'description' => $item['remarks'] ?? null,
+                    'tracked_at' => Carbon::parse("{$datePart} {$timePart}"),
+                ]);
+            }
+
+            $this->appendHistories($shipment, $newHistories);
         });
 
         return back()->with('success', 'Shipment updated successfully.');
@@ -278,5 +285,29 @@ class ShipmentController extends Controller
         $validated['chargeable_weight'] = $calculated['chargeable_weight'];
 
         return $validated;
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $histories
+     */
+    private function appendHistories(Shipment $shipment, array $histories): void
+    {
+        foreach ($histories as $item) {
+            $hasContent = ! empty($item['date']) || ! empty($item['time']) || ! empty($item['remarks']) || ! empty($item['address']) || ! empty($item['link_map']);
+            if (! $hasContent) {
+                continue;
+            }
+
+            $datePart = $item['date'] ?? now()->format('Y-m-d');
+            $timePart = $item['time'] ?? now()->format('H:i');
+
+            $shipment->histories()->create([
+                'status' => $item['status'] ?? $shipment->current_status,
+                'location' => $item['address'] ?? null,
+                'description' => $item['remarks'] ?? null,
+                'proof_url' => $item['link_map'] ?? null,
+                'tracked_at' => Carbon::parse("{$datePart} {$timePart}"),
+            ]);
+        }
     }
 }

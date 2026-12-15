@@ -87,6 +87,19 @@ class UpdateShipmentRequest extends FormRequest
             'show_shipper_info' => ['nullable', 'boolean'],
             'show_receiver_info' => ['nullable', 'boolean'],
             'show_shipment_info' => ['nullable', 'boolean'],
+            'histories' => ['nullable', 'array'],
+            'histories.*.date' => ['nullable', 'date'],
+            'histories.*.time' => ['nullable', 'string', 'max:20'],
+            'histories.*.status' => ['nullable', 'string', 'max:30'],
+            'histories.*.remarks' => ['nullable', 'string', 'max:1000'],
+            'histories.*.address' => ['nullable', 'string', 'max:255'],
+            'histories.*.link_map' => ['nullable', 'url', 'max:500'],
+            'existing_histories' => ['nullable', 'array'],
+            'existing_histories.*.date' => ['nullable', 'date'],
+            'existing_histories.*.time' => ['nullable', 'string', 'max:20'],
+            'existing_histories.*.status' => ['nullable', 'string', 'max:30'],
+            'existing_histories.*.remarks' => ['nullable', 'string', 'max:1000'],
+            'existing_histories.*.address' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

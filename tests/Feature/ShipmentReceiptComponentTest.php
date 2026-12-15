@@ -675,3 +675,60 @@ test('edit shipment view matches create form tabs and updates all shipper, recei
         ->and($shipment->carrier_reference_number)->toBe('MR-5566')
         ->and($shipment->type_of_shipment)->toBe('Special Cargo');
 });
+
+test('edit shipment saves existing and newly added shipment histories together via Simpan Perubahan', function (): void {
+    $admin = User::factory()->create();
+
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 554433',
+        'tracking_key' => 'FN2000554433',
+        'current_status' => 'accepted',
+    ]);
+
+    $existingHistory = $shipment->histories()->create([
+        'status' => 'accepted',
+        'location' => 'Denpasar Hub',
+        'description' => 'Package accepted',
+        'tracked_at' => '2026-12-15 08:00:00',
+    ]);
+
+    $editResponse = $this->actingAs($admin)->get(route('admin.shipments.edit', $shipment));
+    $editResponse->assertOk();
+    $editResponse->assertSee('Add More');
+    $editResponse->assertSee("name=\"existing_histories[{$existingHistory->id}][status]\"", false);
+    $editResponse->assertSeeInOrder(['Shipment History', 'Simpan Perubahan']);
+
+    $this->actingAs($admin)->put(route('admin.shipments.update', $shipment), [
+        'tracking_number' => 'FN-2000 554433',
+        'current_status' => 'in_transit',
+        'existing_histories' => [
+            $existingHistory->id => [
+                'date' => '2026-12-15',
+                'time' => '09:30',
+                'status' => 'picked_up',
+                'remarks' => 'Picked up by courier',
+                'address' => 'Kuta Hub',
+            ],
+        ],
+        'histories' => [
+            [
+                'date' => '2026-12-15',
+                'time' => '13:15',
+                'status' => 'in_transit',
+                'remarks' => 'Departed to Jakarta',
+                'address' => 'Ngurah Rai Cargo',
+            ],
+        ],
+    ])->assertRedirect();
+
+    $shipment->refresh();
+    $histories = $shipment->histories()->reorder('id')->get();
+
+    expect($histories)->toHaveCount(2)
+        ->and($histories[0]->status)->toBe('picked_up')
+        ->and($histories[0]->location)->toBe('Kuta Hub')
+        ->and($histories[0]->description)->toBe('Picked up by courier')
+        ->and($histories[1]->status)->toBe('in_transit')
+        ->and($histories[1]->location)->toBe('Ngurah Rai Cargo')
+        ->and($histories[1]->description)->toBe('Departed to Jakarta');
+});

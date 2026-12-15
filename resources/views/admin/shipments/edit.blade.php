@@ -11,7 +11,17 @@
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" x-data="{ activeTab: 'shipper' }">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+             x-data="{
+                 activeTab: 'shipper',
+                 histories: @js(array_values(old('histories', []))),
+                 addHistory() {
+                     this.histories.push({ time: '', date: '', status: 'accepted', remarks: '', address: '', link_map: '' });
+                 },
+                 removeHistory(index) {
+                     this.histories.splice(index, 1);
+                 }
+             }">
             @php
                 $trackingUrl = \App\Models\Shipment::getTrackingUrl($shipment);
                 $typeVal = (string) old('type_of_shipment', $shipment->type_of_shipment ?? '');
@@ -386,6 +396,138 @@
                     </div>
                 </div>
 
+                <!-- 5. Shipment History (Only visible on Shipment Information tab) -->
+                <div x-show="activeTab === 'shipment'" x-cloak
+                     class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-6 rounded-full bg-fin-navy"></span>
+                            <h3 class="text-lg font-extrabold text-fin-navy">Shipment History</h3>
+                        </div>
+                        <button type="button" @click="addHistory()"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-fin-navy text-white text-xs font-bold hover:bg-fin-navy-dark transition-colors">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span>Add More</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        @foreach ($shipment->histories as $history)
+                            <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-fin-navy">
+                                        Saved History #{{ $loop->iteration }}
+                                    </span>
+                                    <button type="button"
+                                            @click="window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: document.getElementById('delete-history-{{ $history->id }}'), message: 'Hapus riwayat ini?' } }))"
+                                            class="text-xs font-bold text-fin-red hover:underline">
+                                        Remove
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Time</label>
+                                        <input type="time"
+                                               name="existing_histories[{{ $history->id }}][time]"
+                                               value="{{ old("existing_histories.{$history->id}.time", $history->tracked_at?->format('H:i')) }}"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
+                                        <input type="date" lang="id-ID"
+                                               name="existing_histories[{{ $history->id }}][date]"
+                                               value="{{ old("existing_histories.{$history->id}.date", $history->tracked_at?->format('Y-m-d')) }}"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Status</label>
+                                        <select name="existing_histories[{{ $history->id }}][status]"
+                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                            @foreach (\App\Models\Shipment::STATUSES as $val => $label)
+                                                <option value="{{ $val }}" @selected(old("existing_histories.{$history->id}.status", $history->status) === $val)>{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Remarks</label>
+                                        <input type="text"
+                                               name="existing_histories[{{ $history->id }}][remarks]"
+                                               value="{{ old("existing_histories.{$history->id}.remarks", $history->description) }}"
+                                               placeholder="Status remarks"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Address</label>
+                                        <input type="text"
+                                               name="existing_histories[{{ $history->id }}][address]"
+                                               value="{{ old("existing_histories.{$history->id}.address", $history->location) }}"
+                                               placeholder="Location / Hub address"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+
+                        <template x-for="(item, index) in histories" :key="index">
+                            <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-fin-navy"
+                                          x-text="'New History #' + (index + 1)"></span>
+                                    <button type="button" @click="removeHistory(index)"
+                                            class="text-xs font-bold text-fin-red hover:underline">
+                                        Remove
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Time</label>
+                                        <input type="time" :name="`histories[${index}][time]`" x-model="item.time"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
+                                        <input type="date" lang="id-ID" :name="`histories[${index}][date]`"
+                                               x-model="item.date"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Status</label>
+                                        <select :name="`histories[${index}][status]`" x-model="item.status"
+                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                            @foreach (\App\Models\Shipment::STATUSES as $val => $label)
+                                                <option value="{{ $val }}">{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Remarks</label>
+                                        <input type="text" :name="`histories[${index}][remarks]`" x-model="item.remarks"
+                                               placeholder="Status remarks"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Address</label>
+                                        <input type="text" :name="`histories[${index}][address]`" x-model="item.address"
+                                               placeholder="Location / Hub address"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        @if ($shipment->histories->isEmpty())
+                            <p x-show="histories.length === 0" class="text-sm text-slate-500">
+                                Belum ada riwayat tracking. Klik <strong>Add More</strong> untuk menambah riwayat.
+                            </p>
+                        @endif
+                    </div>
+                </div>
+
                 <!-- Submit -->
                 <div class="flex justify-end">
                     <button type="submit"
@@ -395,103 +537,14 @@
                 </div>
             </form>
 
-            <!-- 5. Shipment History (Only visible on Shipment Information tab) -->
-            <div x-show="activeTab === 'shipment'" x-cloak
-                 class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-6">
-                <div class="flex items-center gap-3">
-                    <span class="w-1.5 h-6 rounded-full bg-fin-navy"></span>
-                    <h3 class="text-lg font-extrabold text-fin-navy">Shipment History</h3>
-                </div>
-
-                <form action="{{ route('admin.shipments.histories.store', $shipment) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            @foreach ($shipment->histories as $history)
+                <form id="delete-history-{{ $history->id }}"
+                      action="{{ route('admin.shipments.histories.destroy', [$shipment, $history]) }}"
+                      method="POST" class="hidden">
                     @csrf
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Status *</label>
-                        <select name="status" required class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
-                            @foreach (\App\Models\Shipment::STATUSES as $val => $label)
-                                <option value="{{ $val }}">{{ $label }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Waktu Kejadian *</label>
-                        <input name="tracked_at" type="datetime-local" required value="{{ now()->format('Y-m-d\TH:i') }}"
-                               class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Lokasi / Cabang</label>
-                        <input name="location" type="text" placeholder="Contoh: Hub Denpasar / Jakarta"
-                               class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Keterangan</label>
-                        <input name="description" type="text" placeholder="Paket sedang dalam perjalanan..."
-                               class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm">
-                    </div>
-                    <div class="sm:col-span-2 flex justify-end">
-                        <button type="submit"
-                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-fin-navy text-white text-sm font-bold hover:bg-fin-navy-dark transition-colors">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                            </svg>
-                            <span>Tambah Riwayat</span>
-                        </button>
-                    </div>
+                    @method('DELETE')
                 </form>
-
-                <!-- Existing History List (Editable) -->
-                <div class="pt-4 border-t border-slate-100 space-y-4">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Riwayat Saat Ini</h4>
-                    @forelse ($shipment->histories as $history)
-                        <div class="rounded-xl bg-fin-surface p-4 border border-slate-200/70 space-y-3">
-                            <form action="{{ route('admin.shipments.histories.update', [$shipment, $history]) }}" method="POST"
-                                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
-                                @csrf
-                                @method('PUT')
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Status</label>
-                                    <select name="status" required class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
-                                        @foreach (\App\Models\Shipment::STATUSES as $val => $label)
-                                            <option value="{{ $val }}" @selected($history->status === $val)>{{ $label }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Waktu</label>
-                                    <input name="tracked_at" type="datetime-local" required
-                                           value="{{ $history->tracked_at?->format('Y-m-d\TH:i') }}"
-                                           class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Lokasi</label>
-                                    <input name="location" type="text" value="{{ $history->location }}"
-                                           class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Keterangan</label>
-                                    <input name="description" type="text" value="{{ $history->description }}"
-                                           class="w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-xs">
-                                </div>
-                                <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-end gap-3">
-                                    <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-fin-navy text-white text-xs font-semibold hover:bg-fin-navy-dark">
-                                        Simpan Riwayat
-                                    </button>
-                                </div>
-                            </form>
-
-                            <form action="{{ route('admin.shipments.histories.destroy', [$shipment, $history]) }}" method="POST"
-                                  class="flex justify-end"
-                                  onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: this, message: 'Hapus riwayat ini?' } }));">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Hapus Riwayat</button>
-                            </form>
-                        </div>
-                    @empty
-                        <p class="text-sm text-slate-500">Belum ada riwayat tracking untuk resi ini.</p>
-                    @endforelse
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
 
