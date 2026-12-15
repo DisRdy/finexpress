@@ -113,6 +113,62 @@ class Shipment extends Model
     }
 
     /**
+     * Normalize Indonesian dd/mm/yyyy date strings into Y-m-d for validation and persistence.
+     */
+    public static function normalizeIndonesianDate(mixed $value): mixed
+    {
+        if (! is_string($value)) {
+            return $value;
+        }
+
+        $trimmed = trim($value);
+        if (! preg_match('/^(\d{2})\/(\d{2})\/(\d{4})$/', $trimmed, $matches)) {
+            return $value;
+        }
+
+        $day = (int) $matches[1];
+        $month = (int) $matches[2];
+        $year = (int) $matches[3];
+
+        if (! checkdate($month, $day, $year)) {
+            return $value;
+        }
+
+        return sprintf('%04d-%02d-%02d', $year, $month, $day);
+    }
+
+    /**
+     * Normalize Indonesian dd/mm/yyyy date fields inside shipment form payloads.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     */
+    public static function normalizeIndonesianDatePayload(array $input): array
+    {
+        $merged = [];
+
+        if (array_key_exists('pickup_date', $input)) {
+            $merged['pickup_date'] = self::normalizeIndonesianDate($input['pickup_date']);
+        }
+
+        foreach (['histories', 'existing_histories'] as $group) {
+            if (! is_array($input[$group] ?? null)) {
+                continue;
+            }
+
+            $rows = $input[$group];
+            foreach ($rows as $idx => $row) {
+                if (is_array($row) && array_key_exists('date', $row)) {
+                    $rows[$idx]['date'] = self::normalizeIndonesianDate($row['date']);
+                }
+            }
+            $merged[$group] = $rows;
+        }
+
+        return $merged;
+    }
+
+    /**
      * Build the single canonical public tracking URL used by QR codes, copy links, and share text.
      */
     public static function getTrackingUrl(mixed $shipment): string

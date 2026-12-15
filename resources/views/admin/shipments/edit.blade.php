@@ -438,10 +438,11 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
-                                        <input type="date" lang="id-ID"
+                                        <input type="text"
                                                name="existing_histories[{{ $history->id }}][date]"
                                                value="{{ old("existing_histories.{$history->id}.date", $history->tracked_at?->format('Y-m-d')) }}"
-                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                               placeholder="dd/mm/yyyy"
+                                               class="js-date-indo w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Status</label>
@@ -491,8 +492,11 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
-                                        <input type="date" lang="id-ID" :name="`histories[${index}][date]`"
+                                        <input type="text" :name="`histories[${index}][date]`"
                                                x-model="item.date"
+                                               placeholder="dd/mm/yyyy"
+                                               data-indo-date-dynamic
+                                               x-init="$nextTick(() => window.initIndonesianDatePicker && window.initIndonesianDatePicker($el, (dateStr) => { item.date = dateStr }))"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>
@@ -554,16 +558,5 @@
         <x-shipment-receipt :shipment="$shipment" />
     </div>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            flatpickr('#pickup_date', {
-                dateFormat: 'Y-m-d',
-                altInput: true,
-                altFormat: 'd/m/Y',
-                allowInput: true,
-            });
-        });
-    </script>
+    <x-indonesian-date-picker-assets />
 </x-app-layout>

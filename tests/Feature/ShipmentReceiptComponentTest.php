@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\Shipment;
+use App\Models\ShipmentHistory;
 use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Schema;
 
@@ -731,4 +733,65 @@ test('edit shipment saves existing and newly added shipment histories together v
         ->and($histories[1]->status)->toBe('in_transit')
         ->and($histories[1]->location)->toBe('Ngurah Rai Cargo')
         ->and($histories[1]->description)->toBe('Departed to Jakarta');
+});
+
+test('all shipment date inputs use Indonesian dd/mm/yyyy format and accept typed dd/mm/yyyy dates', function (): void {
+    $admin = User::factory()->create();
+
+    $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
+    $createResponse->assertOk();
+    $createResponse->assertDontSee('type="date"', false);
+    $createResponse->assertSee('initIndonesianDatePicker', false);
+    $createResponse->assertSee('altFormat: \'d/m/Y\'', false);
+
+    $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 151226',
+        'current_status' => 'accepted',
+        'pickup_date' => '15/12/2026',
+        'histories' => [
+            [
+                'date' => '16/12/2026',
+                'time' => '10:00',
+                'status' => 'accepted',
+                'remarks' => 'Diterima',
+            ],
+        ],
+    ])->assertRedirect();
+
+    /** @var Shipment $shipment */
+    $shipment = Shipment::query()->firstOrFail();
+
+    /** @var ShipmentHistory $history */
+    $history = ShipmentHistory::query()->where('shipment_id', $shipment->id)->firstOrFail();
+
+    expect($shipment->pickup_date)->not->toBeNull()
+        ->and(Carbon::parse($shipment->pickup_date)->format('Y-m-d'))->toBe('2026-12-15')
+        ->and(Carbon::parse($history->tracked_at)->format('Y-m-d H:i'))->toBe('2026-12-16 10:00');
+
+    $editResponse = $this->actingAs($admin)->get(route('admin.shipments.edit', $shipment));
+    $editResponse->assertOk();
+    $editResponse->assertDontSee('type="date"', false);
+    $editResponse->assertSee('initIndonesianDatePicker', false);
+
+    $this->actingAs($admin)->put(route('admin.shipments.update', $shipment), [
+        'tracking_number' => 'FN-2000 151226',
+        'current_status' => 'in_transit',
+        'pickup_date' => '17/12/2026',
+        'existing_histories' => [
+            $history->id => [
+                'date' => '18/12/2026',
+                'time' => '14:30',
+                'status' => 'in_transit',
+                'remarks' => 'Dalam perjalanan',
+            ],
+        ],
+    ])->assertRedirect();
+
+    $shipment->refresh();
+    /** @var ShipmentHistory $updatedHistory */
+    $updatedHistory = ShipmentHistory::query()->findOrFail($history->id);
+
+    expect($shipment->pickup_date)->not->toBeNull()
+        ->and(Carbon::parse($shipment->pickup_date)->format('Y-m-d'))->toBe('2026-12-17')
+        ->and(Carbon::parse($updatedHistory->tracked_at)->format('Y-m-d H:i'))->toBe('2026-12-18 14:30');
 });

@@ -15,10 +15,14 @@ class UpdateShipmentRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $merged = Shipment::normalizeIndonesianDatePayload($this->all());
+
         if ($this->filled('tracking_number')) {
-            $this->merge([
-                'tracking_key' => Shipment::normalizeTrackingKey((string) $this->input('tracking_number')),
-            ]);
+            $merged['tracking_key'] = Shipment::normalizeTrackingKey((string) $this->input('tracking_number'));
+        }
+
+        if ($merged !== []) {
+            $this->merge($merged);
         }
     }
 
