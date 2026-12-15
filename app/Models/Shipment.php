@@ -124,17 +124,21 @@ class Shipment extends Model
                 ->first()
             : $this->histories()->first();
 
-        return $latestHistory?->status ?: ($this->current_status ?: 'accepted');
+        return $latestHistory?->status ?: (string) ($this->current_status ?: '');
     }
 
     /**
      * Synchronize the stored current_status column with the latest Shipment History entry.
      */
-    public function syncCurrentStatusFromHistories(): string
+    public function syncCurrentStatusFromHistories(bool $clearWhenEmpty = false): string
     {
         $latestHistory = $this->histories()->first();
         if (! $latestHistory) {
-            return $this->current_status ?: 'accepted';
+            if ($clearWhenEmpty && $this->current_status !== '') {
+                $this->forceFill(['current_status' => ''])->save();
+            }
+
+            return $clearWhenEmpty ? '' : (string) ($this->current_status ?: '');
         }
 
         if ($this->current_status !== $latestHistory->status) {
@@ -285,6 +289,9 @@ class Shipment extends Model
     public function statusLabel(): string
     {
         $status = $this->effectiveStatus();
+        if ($status === '') {
+            return '-';
+        }
 
         if (isset(self::STATUSES[$status])) {
             return self::STATUSES[$status];

@@ -103,7 +103,7 @@ class ShipmentController extends Controller
         }
 
         $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
-        $validated['current_status'] = ! empty($validated['current_status']) ? $validated['current_status'] : 'accepted';
+        $validated['current_status'] = ! empty($validated['current_status']) ? $validated['current_status'] : '';
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
         $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
@@ -258,7 +258,7 @@ class ShipmentController extends Controller
         }
 
         $history->delete();
-        $shipment->syncCurrentStatusFromHistories();
+        $shipment->syncCurrentStatusFromHistories(clearWhenEmpty: true);
 
         return back()->with('success', 'Tracking history deleted successfully.');
     }

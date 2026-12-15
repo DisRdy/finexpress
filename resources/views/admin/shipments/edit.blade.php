@@ -14,9 +14,10 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
              x-data="{
                  activeTab: 'shipper',
-                 histories: @js(array_values(old('histories', []))),
+                 historySeed: 0,
+                 histories: @js(array_values(old('histories', []))).map((item, idx) => ({ _key: 'old-' + idx, ...item })),
                  addHistory() {
-                     this.histories.push({ time: '', date: '', status: 'accepted', remarks: '', address: '', link_map: '' });
+                     this.histories.unshift({ _key: 'new-' + (++this.historySeed), time: '', date: '', status: 'accepted', remarks: '', address: '', link_map: '' });
                  },
                  removeHistory(index) {
                      this.histories.splice(index, 1);
@@ -412,6 +413,59 @@
                     </div>
 
                     <div class="space-y-4">
+                        <template x-for="(item, index) in histories" :key="item._key">
+                            <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-fin-navy"
+                                          x-text="'New History #' + (histories.length - index)"></span>
+                                    <button type="button" @click="removeHistory(index)"
+                                            class="text-xs font-bold text-fin-red hover:underline">
+                                        Remove
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Time</label>
+                                        <input type="text" :name="`histories[${index}][time]`" x-model="item.time"
+                                               placeholder="HH:MM" maxlength="5"
+                                               x-init="$nextTick(() => window.initIndonesianTimePicker && window.initIndonesianTimePicker($el, (timeStr) => { item.time = timeStr }))"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
+                                        <input type="text" :name="`histories[${index}][date]`"
+                                               x-model="item.date"
+                                               placeholder="dd/mm/yyyy"
+                                               data-indo-date-dynamic
+                                               x-init="$nextTick(() => window.initIndonesianDatePicker && window.initIndonesianDatePicker($el, (dateStr) => { item.date = dateStr }))"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Status</label>
+                                        <select :name="`histories[${index}][status]`" x-model="item.status"
+                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                            @foreach (\App\Models\Shipment::STATUSES as $val => $label)
+                                                <option value="{{ $val }}">{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Remarks</label>
+                                        <input type="text" :name="`histories[${index}][remarks]`" x-model="item.remarks"
+                                               placeholder="Status remarks"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Address</label>
+                                        <input type="text" :name="`histories[${index}][address]`" x-model="item.address"
+                                               placeholder="Location / Hub address"
+                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
                         @foreach ($shipment->histories as $history)
                             <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
                                 <div class="flex items-center justify-between">
@@ -470,59 +524,6 @@
                                 </div>
                             </div>
                         @endforeach
-
-                        <template x-for="(item, index) in histories" :key="index">
-                            <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-fin-navy"
-                                          x-text="'New History #' + (index + 1)"></span>
-                                    <button type="button" @click="removeHistory(index)"
-                                            class="text-xs font-bold text-fin-red hover:underline">
-                                        Remove
-                                    </button>
-                                </div>
-
-                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Time</label>
-                                        <input type="text" :name="`histories[${index}][time]`" x-model="item.time"
-                                               placeholder="HH:MM" maxlength="5"
-                                               x-init="$nextTick(() => window.initIndonesianTimePicker && window.initIndonesianTimePicker($el, (timeStr) => { item.time = timeStr }))"
-                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
-                                        <input type="text" :name="`histories[${index}][date]`"
-                                               x-model="item.date"
-                                               placeholder="dd/mm/yyyy"
-                                               data-indo-date-dynamic
-                                               x-init="$nextTick(() => window.initIndonesianDatePicker && window.initIndonesianDatePicker($el, (dateStr) => { item.date = dateStr }))"
-                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Status</label>
-                                        <select :name="`histories[${index}][status]`" x-model="item.status"
-                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                            @foreach (\App\Models\Shipment::STATUSES as $val => $label)
-                                                <option value="{{ $val }}">{{ $label }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Remarks</label>
-                                        <input type="text" :name="`histories[${index}][remarks]`" x-model="item.remarks"
-                                               placeholder="Status remarks"
-                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Address</label>
-                                        <input type="text" :name="`histories[${index}][address]`" x-model="item.address"
-                                               placeholder="Location / Hub address"
-                                               class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
-                                    </div>
-                                </div>
-                            </div>
-                        </template>
 
                         @if ($shipment->histories->isEmpty())
                             <p x-show="histories.length === 0" class="text-sm text-slate-500">

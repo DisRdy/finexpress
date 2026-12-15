@@ -70,12 +70,14 @@
                                 <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Tracking Number</p>
                                 <h3 class="text-2xl font-extrabold text-fin-navy mt-0.5">{{ $shipment->tracking_number }}</h3>
                             </div>
-                            <div class="flex flex-col sm:items-end gap-1">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Current Status</span>
-                                <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg border text-xs font-bold uppercase {{ $shipment->statusBadgeClass() }}">
-                                    {{ $shipment->statusLabel() }}
-                                </span>
-                            </div>
+                            @if ($shipment->histories->isNotEmpty())
+                                <div class="flex flex-col sm:items-end gap-1">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Current Status</span>
+                                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg border text-xs font-bold uppercase {{ $shipment->statusBadgeClass() }}">
+                                        {{ $shipment->statusLabel() }}
+                                    </span>
+                                </div>
+                            @endif
                         </div>
 
                         <!-- Route & Details Grid (No phone, email, or full address exposed) -->

@@ -15,9 +15,10 @@
                   data-shipment-weight-form
                   x-data="{
                       activeTab: 'shipper',
+                      historySeed: 0,
                       histories: [],
                       addHistory() {
-                          this.histories.push({ time: '', date: '', status: 'accepted', remarks: '', address: '', link_map: '' });
+                          this.histories.unshift({ _key: 'new-' + (++this.historySeed), time: '', date: '', status: 'accepted', remarks: '', address: '', link_map: '' });
                       },
                       removeHistory(index) {
                           this.histories.splice(index, 1);
@@ -342,11 +343,11 @@
                     </div>
 
                     <div class="space-y-4">
-                        <template x-for="(item, index) in histories" :key="index">
+                        <template x-for="(item, index) in histories" :key="item._key">
                             <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
                                 <div class="flex items-center justify-between">
                                     <span class="text-xs font-bold uppercase tracking-wider text-fin-navy"
-                                        x-text="'History #' + (index + 1)"></span>
+                                        x-text="'History #' + (histories.length - index)"></span>
                                     <button type="button" @click="removeHistory(index)"
                                         class="text-xs font-bold text-fin-red hover:underline">
                                         Remove

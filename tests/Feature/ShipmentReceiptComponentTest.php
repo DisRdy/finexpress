@@ -715,7 +715,12 @@ test('edit shipment saves existing and newly added shipment histories together v
     $editResponse->assertOk();
     $editResponse->assertSee('Add More');
     $editResponse->assertSee("name=\"existing_histories[{$existingHistory->id}][status]\"", false);
-    $editResponse->assertSeeInOrder(['Shipment History', 'Simpan Perubahan']);
+    $editResponse->assertSee('this.histories.unshift', false);
+    $editResponse->assertSeeInOrder(['Shipment History', 'New History #', 'Saved History #1', 'Simpan Perubahan'], false);
+
+    $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
+    $createResponse->assertOk();
+    $createResponse->assertSee('this.histories.unshift', false);
 
     $this->actingAs($admin)->put(route('admin.shipments.update', $shipment), [
         'tracking_number' => 'FN-2000 554433',
@@ -819,6 +824,19 @@ test('status field is removed from shipment information and public tracking Curr
     $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
     $createResponse->assertOk();
     $createResponse->assertDontSee('name="current_status"', false);
+
+    // Creating a shipment with NO shipment history must not display Current Status / ACCEPTED on public tracking
+    $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 887765',
+    ])->assertRedirect();
+
+    $emptyHistoryShipment = Shipment::query()->where('tracking_key', 'FN2000887765')->firstOrFail();
+    expect($emptyHistoryShipment->current_status)->toBe('');
+
+    $this->get(route('tracking', ['resi' => 'FN-2000 887765']))
+        ->assertOk()
+        ->assertDontSee('Current Status')
+        ->assertDontSee('ACCEPTED');
 
     $this->actingAs($admin)->post(route('admin.shipments.store'), [
         'tracking_number' => 'FN-2000 887766',
