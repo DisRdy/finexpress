@@ -587,3 +587,91 @@ test('legacy shipment without dimensions or volume weight renders, updates, and 
         ->toContain('data-receipt-field="dimension">-<')
         ->toContain('data-receipt-field="volume_weight">-<');
 });
+
+test('edit shipment view matches create form tabs and updates all shipper, receiver, and shipment fields', function (): void {
+    $admin = User::factory()->create();
+
+    $shipment = Shipment::create([
+        'tracking_number' => 'FN-2000 778899',
+        'tracking_key' => 'FN2000778899',
+        'service_type' => 'BEST',
+        'shipment_category' => 'AIR CARGO',
+        'sender_code' => 'FIN',
+        'sender_name' => 'PT Pengirim',
+        'sender_contact_name' => 'Budi',
+        'sender_phone' => '0811111111',
+        'sender_email' => 'budi@example.com',
+        'sender_address' => 'Jl. Raya Kuta No. 1',
+        'sender_city' => 'Denpasar',
+        'receiver_name' => 'PT Penerima',
+        'receiver_contact_person' => 'Siti',
+        'receiver_phone' => '0822222222',
+        'receiver_email' => 'siti@example.com',
+        'receiver_address' => 'Jl. Sudirman No. 2',
+        'receiver_city' => 'Jakarta',
+        'courier_name' => 'Andi',
+        'freight_mode' => 'Air Freight',
+        'carrier_name' => 'Garuda Cargo',
+        'carrier_reference_number' => 'GA-9988',
+        'type_of_shipment' => 'Paket',
+        'current_status' => 'accepted',
+    ]);
+
+    $response = $this->actingAs($admin)->get(route('admin.shipments.edit', $shipment));
+    $response->assertOk();
+    $response->assertSee('Select Saved Shipper');
+    $response->assertSee('Select Saved Receiver');
+    $response->assertSee('Shipment Categories');
+    $response->assertSee('name="shipment_category"', false);
+    $response->assertSee('name="sender_code"', false);
+    $response->assertSee('name="sender_contact_name"', false);
+    $response->assertSee('name="sender_email"', false);
+    $response->assertSee('name="receiver_contact_person"', false);
+    $response->assertSee('name="receiver_email"', false);
+    $response->assertSee('name="courier_name"', false);
+    $response->assertSee('name="freight_mode"', false);
+    $response->assertSee('name="carrier_name"', false);
+    $response->assertSee('name="carrier_reference_number"', false);
+    $response->assertSee('Shipment History');
+    $response->assertSee('PT Pengirim');
+    $response->assertSee('PT Penerima');
+
+    $this->actingAs($admin)->put(route('admin.shipments.update', $shipment), [
+        'tracking_number' => 'FN-2000 778899',
+        'service_type' => 'LAGAS',
+        'shipment_category' => 'SEA CARGO',
+        'sender_code' => 'ABC',
+        'sender_name' => 'PT Pengirim Baru',
+        'sender_contact_name' => 'Agus',
+        'sender_phone' => '0833333333',
+        'sender_email' => 'agus@example.com',
+        'sender_address' => 'Jl. Sunset Road',
+        'sender_city' => 'Badung',
+        'receiver_name' => 'PT Penerima Baru',
+        'receiver_contact_person' => 'Dewi',
+        'receiver_phone' => '0844444444',
+        'receiver_email' => 'dewi@example.com',
+        'receiver_address' => 'Jl. Thamrin No. 9',
+        'receiver_city' => 'Surabaya',
+        'courier_name' => 'Rudi',
+        'freight_mode' => 'Sea Freight',
+        'carrier_name' => 'Meratus',
+        'carrier_reference_number' => 'MR-5566',
+        'type_of_shipment' => 'Special Cargo',
+        'current_status' => 'in_transit',
+    ])->assertRedirect();
+
+    $shipment->refresh();
+
+    expect($shipment->shipment_category)->toBe('SEA CARGO')
+        ->and($shipment->sender_code)->toBe('ABC')
+        ->and($shipment->sender_contact_name)->toBe('Agus')
+        ->and($shipment->sender_email)->toBe('agus@example.com')
+        ->and($shipment->receiver_contact_person)->toBe('Dewi')
+        ->and($shipment->receiver_email)->toBe('dewi@example.com')
+        ->and($shipment->courier_name)->toBe('Rudi')
+        ->and($shipment->freight_mode)->toBe('Sea Freight')
+        ->and($shipment->carrier_name)->toBe('Meratus')
+        ->and($shipment->carrier_reference_number)->toBe('MR-5566')
+        ->and($shipment->type_of_shipment)->toBe('Special Cargo');
+});
