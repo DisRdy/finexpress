@@ -13,7 +13,7 @@
     <div class="py-8">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" x-data="{ activeTab: 'shipper' }">
             @php
-                $trackingUrl = getTrackingUrl($shipment);
+                $trackingUrl = \App\Models\Shipment::getTrackingUrl($shipment);
                 $typeVal = (string) old('type_of_shipment', $shipment->type_of_shipment ?? '');
                 $isPresetType = in_array($typeVal, ['Paket', 'Document', ''], true);
             @endphp

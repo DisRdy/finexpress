@@ -124,7 +124,7 @@
     $volumeWeightDisplay = $volumeNum !== null ? $volumeNum.' KG' : '-';
 
     $trackingBaseUrl = rtrim((string) (config('app.receipt_tracking_base_url') ?: config('app.url')), '/').route('tracking', [], false);
-    $qrTrackingUrl = getTrackingUrl($shipment);
+    $qrTrackingUrl = \App\Models\Shipment::getTrackingUrl($shipment);
 @endphp
 
 <article {{ $attributes->merge([
