@@ -716,6 +716,8 @@ test('edit shipment saves existing and newly added shipment histories together v
     $editResponse->assertSee('Add More');
     $editResponse->assertSee("name=\"existing_histories[{$existingHistory->id}][status]\"", false);
     $editResponse->assertSee('this.histories.unshift', false);
+    $editResponse->assertSee('savedHistoryCount: 1', false);
+    $editResponse->assertSee('(savedHistoryCount + histories.length - index)', false);
     $editResponse->assertSeeInOrder(['Shipment History', 'New History #', 'Saved History #1', 'Simpan Perubahan'], false);
 
     $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
@@ -755,6 +757,12 @@ test('edit shipment saves existing and newly added shipment histories together v
         ->and($histories[1]->status)->toBe('in_transit')
         ->and($histories[1]->location)->toBe('Ngurah Rai Cargo')
         ->and($histories[1]->description)->toBe('Departed to Jakarta');
+
+    // When 2 saved histories exist, newer saved history gets #2, older gets #1, and Add More continues at +1 (#3)
+    $multiHistoryResponse = $this->actingAs($admin)->get(route('admin.shipments.edit', $shipment->fresh()));
+    $multiHistoryResponse->assertOk();
+    $multiHistoryResponse->assertSee('savedHistoryCount: 2', false);
+    $multiHistoryResponse->assertSeeInOrder(['Saved History #2', 'Saved History #1'], false);
 });
 
 test('all shipment date inputs use Indonesian dd/mm/yyyy format and accept typed dd/mm/yyyy dates', function (): void {

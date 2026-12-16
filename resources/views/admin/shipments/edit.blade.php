@@ -14,6 +14,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
              x-data="{
                  activeTab: 'shipper',
+                 savedHistoryCount: {{ $shipment->histories->count() }},
                  historySeed: 0,
                  histories: @js(array_values(old('histories', []))).map((item, idx) => ({ _key: 'old-' + idx, ...item })),
                  addHistory() {
@@ -417,7 +418,7 @@
                             <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
                                 <div class="flex items-center justify-between">
                                     <span class="text-xs font-bold uppercase tracking-wider text-fin-navy"
-                                          x-text="'New History #' + (histories.length - index)"></span>
+                                          x-text="'New History #' + (savedHistoryCount + histories.length - index)"></span>
                                     <button type="button" @click="removeHistory(index)"
                                             class="text-xs font-bold text-fin-red hover:underline">
                                         Remove
@@ -470,7 +471,7 @@
                             <div class="rounded-xl border border-slate-200 bg-fin-surface p-4 sm:p-5 space-y-4">
                                 <div class="flex items-center justify-between">
                                     <span class="text-xs font-bold uppercase tracking-wider text-fin-navy">
-                                        Saved History #{{ $loop->iteration }}
+                                        Saved History #{{ $shipment->histories->count() - $loop->index }}
                                     </span>
                                     <button type="button"
                                             @click="window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: document.getElementById('delete-history-{{ $history->id }}'), message: 'Hapus riwayat ini?' } }))"
