@@ -102,6 +102,7 @@ class StoreShipmentRequest extends FormRequest
             'histories.*.status' => ['nullable', 'string', 'max:30'],
             'histories.*.remarks' => ['nullable', 'string', 'max:1000'],
             'histories.*.address' => ['nullable', 'string', 'max:255'],
+            'histories.*.location' => ['nullable', 'string', 'max:255'],
             'histories.*.link_map' => ['nullable', 'url', 'max:500'],
         ];
     }

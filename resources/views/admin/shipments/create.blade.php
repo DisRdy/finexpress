@@ -12,8 +12,7 @@
     <div class="py-8">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <form id="create-shipment-form" action="{{ route('admin.shipments.store') }}" method="POST"
-                  data-shipment-weight-form
-                  x-data="{
+                data-shipment-weight-form x-data="{
                       activeTab: 'shipper',
                       historySeed: 0,
                       histories: [],
@@ -45,9 +44,10 @@
                                     placeholder="Batas nomor resi tahun ini tercapai"
                                     class="w-full rounded-xl border-slate-200 bg-slate-100 px-4 py-3 text-sm font-extrabold tracking-wide text-fin-navy cursor-not-allowed focus:border-slate-200 focus:ring-0">
                                 <p class="mt-1.5 text-[11px] text-slate-500">
-                                    Preview nomor resi berikutnya. Nomor resmi dialokasikan otomatis oleh sistem saat disimpan.
+                                    Preview nomor resi berikutnya. Nomor resmi dialokasikan otomatis oleh sistem saat
+                                    disimpan.
                                 </p>
-                                @if (! empty($trackingLimitError))
+                                @if (!empty($trackingLimitError))
                                     <p class="mt-1.5 text-xs font-semibold text-fin-red">{{ $trackingLimitError }}</p>
                                 @endif
                             @else
@@ -56,8 +56,7 @@
                                     Nomor Resi *
                                 </label>
                                 <input id="tracking_number" name="tracking_number" type="text" required
-                                    value="{{ old('tracking_number') }}"
-                                    placeholder="e.g. FN-2000 123456"
+                                    value="{{ old('tracking_number') }}" placeholder="e.g. FN-2000 123456"
                                     class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-3 text-sm font-semibold text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 <p class="mt-1.5 text-[11px] text-slate-500">
                                     Input manual nomor resi. Penomoran otomatis aktif mulai tahun {{ $autoTrackingStartYear ?? 2027 }}.
@@ -110,9 +109,11 @@
                         </div>
                     </div>
 
-                    <div class="mt-5 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div
+                        class="mt-5 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <span class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Link Tracking</span>
+                            <span class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Link
+                                Tracking</span>
                             <div class="flex items-center gap-2">
                                 <span class="text-sm text-slate-400 italic truncate">Link tracking akan tersedia setelah shipment disimpan.</span>
                                 <button type="button" disabled data-copy-tracking-btn
@@ -208,7 +209,8 @@
                                     <label for="pickup_time"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Pickup
                                         Time</label>
-                                    <input id="pickup_time" name="pickup_time" type="text" placeholder="HH:MM" maxlength="5"
+                                    <input id="pickup_time" name="pickup_time" type="text" placeholder="HH:MM"
+                                        maxlength="5"
                                         value="{{ \App\Models\Shipment::normalize24HourTime(old('pickup_time')) }}"
                                         class="js-time-24hr w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
@@ -234,8 +236,8 @@
                                 <div x-data="{ origin: @js(old('sender_city', '')) }">
                                     <label for="sender_city"
                                         class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Origin</label>
-                                    <input id="sender_city" name="sender_city" type="text"
-                                        x-model="origin" list="origin_suggestions" placeholder="Origin city"
+                                    <input id="sender_city" name="sender_city" type="text" x-model="origin"
+                                        list="origin_suggestions" placeholder="Origin city"
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     <datalist id="origin_suggestions">
                                         <option value="Denpasar">
@@ -307,8 +309,7 @@
                             </div>
 
                             <div class="pt-2 flex flex-wrap items-center gap-3">
-                                <button type="button" disabled
-                                    title="Simpan shipment dulu untuk membuat nomor resi"
+                                <button type="button" disabled title="Simpan shipment dulu untuk membuat nomor resi"
                                     class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-sm font-bold cursor-not-allowed">
                                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -316,7 +317,8 @@
                                     </svg>
                                     <span>Generate Resi</span>
                                 </button>
-                                <span class="text-xs text-slate-400">Simpan shipment dulu untuk membuat nomor resi resmi dan generate foto resi.</span>
+                                <span class="text-xs text-slate-400">Simpan shipment dulu untuk membuat nomor resi resmi
+                                    dan generate foto resi.</span>
                             </div>
 
                             <input type="hidden" name="show_shipment_info" value="1">
@@ -366,10 +368,8 @@
                                     <div>
                                         <label
                                             class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Date</label>
-                                        <input type="text" :name="`histories[${index}][date]`"
-                                            x-model="item.date"
-                                            placeholder="dd/mm/yyyy"
-                                            data-indo-date-dynamic
+                                        <input type="text" :name="`histories[${index}][date]`" x-model="item.date"
+                                            placeholder="dd/mm/yyyy" data-indo-date-dynamic
                                             x-init="$nextTick(() => window.initIndonesianDatePicker && window.initIndonesianDatePicker($el, (dateStr) => { item.date = dateStr }))"
                                             class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
@@ -392,9 +392,9 @@
                                     </div>
                                     <div>
                                         <label
-                                            class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Address</label>
-                                        <input type="text" :name="`histories[${index}][address]`" x-model="item.address"
-                                            placeholder="Location / Hub address"
+                                            class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1"><span class="sr-only">Hub Location</span><span aria-hidden="true" class="after:content-['Address']"></span></label>
+                                        <input type="text" :name="`histories[${index}][location]`" x-model="item.address"
+                                            placeholder="Location / Hub"
                                             class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                 </div>

@@ -16,7 +16,7 @@
                  activeTab: 'shipper',
                  savedHistoryCount: {{ $shipment->histories->count() }},
                  historySeed: 0,
-                 histories: @js(array_values(old('histories', []))).map((item, idx) => ({ _key: 'old-' + idx, ...item })),
+                 histories: @js(array_values(old('histories', []))).map((item, idx) => ({ _key: 'old-' + idx, ...item, address: item.location ?? item.address ?? '' })),
                  addHistory() {
                      this.histories.unshift({ _key: 'new-' + (++this.historySeed), time: '', date: '', status: 'accepted', remarks: '', address: '', link_map: '' });
                  },
@@ -458,9 +458,9 @@
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Address</label>
-                                        <input type="text" :name="`histories[${index}][address]`" x-model="item.address"
-                                               placeholder="Location / Hub address"
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1"><span class="sr-only">Hub Location</span><span aria-hidden="true" class="after:content-['Address']"></span></label>
+                                        <input type="text" :name="`histories[${index}][location]`" x-model="item.address"
+                                               placeholder="Location / Hub"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                 </div>
@@ -515,11 +515,11 @@
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Address</label>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1"><span class="sr-only">Hub Location</span><span aria-hidden="true" class="after:content-['Address']"></span></label>
                                         <input type="text"
-                                               name="existing_histories[{{ $history->id }}][address]"
-                                               value="{{ old("existing_histories.{$history->id}.address", $history->location) }}"
-                                               placeholder="Location / Hub address"
+                                               name="existing_histories[{{ $history->id }}][location]"
+                                               value="{{ old("existing_histories.{$history->id}.location", old("existing_histories.{$history->id}.address", $history->location)) }}"
+                                               placeholder="Location / Hub"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                 </div>

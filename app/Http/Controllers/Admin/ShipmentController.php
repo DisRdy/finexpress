@@ -185,7 +185,7 @@ class ShipmentController extends Controller
 
                 $history->update([
                     'status' => $item['status'] ?? $history->status,
-                    'location' => $item['address'] ?? null,
+                    'location' => $item['location'] ?? $item['address'] ?? null,
                     'description' => $item['remarks'] ?? null,
                     'tracked_at' => Carbon::parse("{$datePart} {$timePart}"),
                 ]);
@@ -304,7 +304,7 @@ class ShipmentController extends Controller
     private function appendHistories(Shipment $shipment, array $histories): void
     {
         foreach ($histories as $item) {
-            $hasContent = ! empty($item['date']) || ! empty($item['time']) || ! empty($item['remarks']) || ! empty($item['address']) || ! empty($item['link_map']);
+            $hasContent = ! empty($item['date']) || ! empty($item['time']) || ! empty($item['remarks']) || ! empty($item['location']) || ! empty($item['address']) || ! empty($item['link_map']);
             if (! $hasContent) {
                 continue;
             }
@@ -314,7 +314,7 @@ class ShipmentController extends Controller
 
             $shipment->histories()->create([
                 'status' => $item['status'] ?? $shipment->current_status,
-                'location' => $item['address'] ?? null,
+                'location' => $item['location'] ?? $item['address'] ?? null,
                 'description' => $item['remarks'] ?? null,
                 'proof_url' => $item['link_map'] ?? null,
                 'tracked_at' => Carbon::parse("{$datePart} {$timePart}"),

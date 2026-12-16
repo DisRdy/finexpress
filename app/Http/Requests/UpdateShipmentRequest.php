@@ -97,6 +97,7 @@ class UpdateShipmentRequest extends FormRequest
             'histories.*.status' => ['nullable', 'string', 'max:30'],
             'histories.*.remarks' => ['nullable', 'string', 'max:1000'],
             'histories.*.address' => ['nullable', 'string', 'max:255'],
+            'histories.*.location' => ['nullable', 'string', 'max:255'],
             'histories.*.link_map' => ['nullable', 'url', 'max:500'],
             'existing_histories' => ['nullable', 'array'],
             'existing_histories.*.date' => ['nullable', 'date'],
@@ -104,6 +105,7 @@ class UpdateShipmentRequest extends FormRequest
             'existing_histories.*.status' => ['nullable', 'string', 'max:30'],
             'existing_histories.*.remarks' => ['nullable', 'string', 'max:1000'],
             'existing_histories.*.address' => ['nullable', 'string', 'max:255'],
+            'existing_histories.*.location' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

@@ -157,9 +157,18 @@ test('shipment receipt formats missing values as dash and never renders null or 
 
 test('shipment receipt formats all twelve Indonesian short months in Asia/Makassar WITA', function (): void {
     $expectedMonths = [
-        1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr',
-        5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu',
-        9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
+        1 => 'Jan',
+        2 => 'Feb',
+        3 => 'Mar',
+        4 => 'Apr',
+        5 => 'Mei',
+        6 => 'Jun',
+        7 => 'Jul',
+        8 => 'Agu',
+        9 => 'Sep',
+        10 => 'Okt',
+        11 => 'Nov',
+        12 => 'Des',
     ];
 
     foreach ($expectedMonths as $month => $shortMonth) {
@@ -963,4 +972,55 @@ test('compact numeric pickup date and time inputs like 15122026 and 1249 normali
     expect(Carbon::parse($shipment->pickup_date)->format('Y-m-d'))->toBe('2026-12-15')
         ->and($shipment->pickup_time)->toBe('12:49')
         ->and(Carbon::parse($history->tracked_at)->format('Y-m-d H:i'))->toBe('2026-12-16 09:30');
+});
+
+test('shipment history location input avoids address autofill hijack while saving both location and address keys', function (): void {
+    $admin = User::factory()->create();
+
+    $createResponse = $this->actingAs($admin)->get(route('admin.shipments.create'));
+    $createResponse->assertOk();
+    $createResponse->assertSee('[location]`', false);
+    $createResponse->assertSee('placeholder="Location / Hub"', false);
+    $createResponse->assertDontSee('list="history-address-options"', false);
+    $createResponse->assertDontSee('Location / Hub address', false);
+
+    $this->actingAs($admin)->post(route('admin.shipments.store'), [
+        'tracking_number' => 'FN-2000 990044',
+        'histories' => [
+            [
+                'date' => '16/12/2026',
+                'time' => '15:20',
+                'status' => 'in_transit',
+                'remarks' => 'Tiba di hub',
+                'location' => 'Hub Denpasar',
+            ],
+        ],
+    ])->assertRedirect();
+
+    /** @var Shipment $shipment */
+    $shipment = Shipment::query()->where('tracking_key', 'FN2000990044')->firstOrFail();
+    /** @var ShipmentHistory $history */
+    $history = $shipment->histories()->firstOrFail();
+
+    expect($history->location)->toBe('Hub Denpasar');
+
+    $editResponse = $this->actingAs($admin)->get(route('admin.shipments.edit', $shipment));
+    $editResponse->assertOk();
+    $editResponse->assertSee("name=\"existing_histories[{$history->id}][location]\"", false);
+    $editResponse->assertSee('placeholder="Location / Hub"', false);
+
+    $this->actingAs($admin)->put(route('admin.shipments.update', $shipment), [
+        'tracking_number' => 'FN-2000 990044',
+        'existing_histories' => [
+            $history->id => [
+                'date' => '16/12/2026',
+                'time' => '15:30',
+                'status' => 'out_for_delivery',
+                'remarks' => 'Dibawa kurir',
+                'location' => 'Hub Surabaya',
+            ],
+        ],
+    ])->assertRedirect();
+
+    expect($history->fresh()->location)->toBe('Hub Surabaya');
 });
