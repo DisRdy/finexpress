@@ -59,8 +59,11 @@ Route::get('/dashboard', function (Request $request) {
     $category = trim((string) $request->query('category', ''));
     $dateFrom = trim((string) $request->query('date_from', ''));
     $dateTo = trim((string) $request->query('date_to', ''));
+    $normalizedDateFrom = (string) Shipment::normalizeIndonesianDate($dateFrom);
+    $normalizedDateTo = (string) Shipment::normalizeIndonesianDate($dateTo);
 
     $recentShipments = Shipment::query()
+        ->with('histories')
         ->when($search !== '', function ($query) use ($search): void {
             $key = Shipment::normalizeTrackingKey($search);
             $query->where(function ($q) use ($search, $key): void {
@@ -75,26 +78,28 @@ Route::get('/dashboard', function (Request $request) {
             $query->where('service_type', $category);
         })
         ->when($status !== '', function ($query) use ($status): void {
-            $query->where('current_status', $status);
+            $query->whereRaw(Shipment::effectiveStatusSqlExpression('shipments').' = ?', [$status]);
         })
-        ->when($dateFrom !== '' && $dateTo !== '', function ($query) use ($dateFrom, $dateTo): void {
-            $query->whereDate('created_at', '>=', $dateFrom)->whereDate('created_at', '<=', $dateTo);
+        ->when($normalizedDateFrom !== '' && $normalizedDateTo !== '', function ($query) use ($normalizedDateFrom, $normalizedDateTo): void {
+            $query->whereDate('created_at', '>=', $normalizedDateFrom)->whereDate('created_at', '<=', $normalizedDateTo);
         })
-        ->when($dateFrom !== '' && $dateTo === '', function ($query) use ($dateFrom): void {
-            $query->whereDate('created_at', $dateFrom);
+        ->when($normalizedDateFrom !== '' && $normalizedDateTo === '', function ($query) use ($normalizedDateFrom): void {
+            $query->whereDate('created_at', $normalizedDateFrom);
         })
-        ->when($dateFrom === '' && $dateTo !== '', function ($query) use ($dateTo): void {
-            $query->whereDate('created_at', $dateTo);
+        ->when($normalizedDateFrom === '' && $normalizedDateTo !== '', function ($query) use ($normalizedDateTo): void {
+            $query->whereDate('created_at', $normalizedDateTo);
         })
         ->orderByDesc('id')
         ->paginate(10)
         ->withQueryString();
 
+    $statusCounts = Shipment::dashboardStatusCounts();
+
     return view('dashboard', [
-        'totalShipments' => Shipment::count(),
-        'inTransitCount' => Shipment::whereIn('current_status', ['in_transit', 'out_for_delivery', 'air_freight', 'sea_freight'])->count(),
-        'deliveredCount' => Shipment::where('current_status', 'delivered')->count(),
-        'pendingCount' => Shipment::whereIn('current_status', ['pending', 'info_received', 'accepted'])->count(),
+        'totalShipments' => $statusCounts['total'],
+        'inTransitCount' => $statusCounts['in_transit'],
+        'deliveredCount' => $statusCounts['delivered'],
+        'pendingCount' => $statusCounts['pending'],
         'recentShipments' => $recentShipments,
         'search' => $search,
         'status' => $status,

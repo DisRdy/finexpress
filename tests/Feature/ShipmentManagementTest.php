@@ -368,3 +368,79 @@ test('public tracking displays histories in descending chronological order', fun
     $response->assertOk();
     $response->assertSeeInOrder(['Jakarta', 'Denpasar']);
 });
+
+test('dashboard cards synchronize with latest shipment histories and sum to total shipments', function (): void {
+    if (! Schema::hasTable('shipment_categories')) {
+        Schema::create('shipment_categories', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name')->unique();
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    $user = User::factory()->create();
+
+    // 1. Stale current_status = 'delivered', but latest history is 'trucking' (should count under Dalam Perjalanan)
+    $truckingShipment = Shipment::create([
+        'tracking_number' => 'FN-2000 30001',
+        'tracking_key' => 'FN200030001',
+        'current_status' => 'delivered',
+    ]);
+    $truckingShipment->histories()->create([
+        'status' => 'trucking',
+        'tracked_at' => '2026-12-10 10:00:00',
+    ]);
+
+    // 2. Stale current_status = 'in_transit', but latest history is 'delivered' (should count under Terkirim)
+    $deliveredShipment = Shipment::create([
+        'tracking_number' => 'FN-2000 30002',
+        'tracking_key' => 'FN200030002',
+        'current_status' => 'in_transit',
+    ]);
+    $deliveredShipment->histories()->create([
+        'status' => 'delivered',
+        'tracked_at' => '2026-12-10 12:00:00',
+    ]);
+
+    // 3. 'processed' with history (should count under Dalam Perjalanan)
+    $processedShipment = Shipment::create([
+        'tracking_number' => 'FN-2000 30003',
+        'tracking_key' => 'FN200030003',
+        'current_status' => 'processed',
+    ]);
+    $processedShipment->histories()->create([
+        'status' => 'processed',
+        'tracked_at' => '2026-12-10 13:00:00',
+    ]);
+
+    // 4. 'expired' and empty status without history (should count under Pending / Lainnya so total = 2 + 1 + 2 = 5)
+    Shipment::create([
+        'tracking_number' => 'FN-2000 30004',
+        'tracking_key' => 'FN200030004',
+        'current_status' => 'expired',
+    ]);
+    Shipment::create([
+        'tracking_number' => 'FN-2000 30005',
+        'tracking_key' => 'FN200030005',
+        'current_status' => '',
+    ]);
+
+    $counts = Shipment::dashboardStatusCounts();
+
+    expect($counts['total'])->toBe(5)
+        ->and($counts['in_transit'])->toBe(2)
+        ->and($counts['delivered'])->toBe(1)
+        ->and($counts['pending'])->toBe(2)
+        ->and($counts['in_transit'] + $counts['delivered'] + $counts['pending'])->toBe($counts['total']);
+
+    $dashboardResponse = $this->actingAs($user)->get(route('dashboard'));
+    $dashboardResponse->assertOk();
+    $dashboardResponse->assertSee('Pending / Lainnya');
+
+    // Status filter on dashboard also matches effective latest history status ('delivered' returns FN-2000 30002, not FN-2000 30001)
+    $filtered = $this->actingAs($user)->get(route('dashboard', ['status' => 'delivered']));
+    $filtered->assertOk();
+    $filtered->assertSee('FN-2000 30002');
+    $filtered->assertDontSee('FN-2000 30001');
+});

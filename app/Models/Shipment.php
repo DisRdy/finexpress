@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class Shipment extends Model
 {
@@ -22,6 +23,28 @@ class Shipment extends Model
         'on_hold' => 'On Hold',
         'returned' => 'Returned',
         'cancelled' => 'Cancelled',
+    ];
+
+    /**
+     * @var list<string>
+     */
+    public const IN_TRANSIT_STATUSES = [
+        'picked_up',
+        'processed',
+        'departure',
+        'in_transit',
+        'arrived_at_destination',
+        'out_for_delivery',
+        'air_freight',
+        'sea_freight',
+        'trucking',
+    ];
+
+    /**
+     * @var list<string>
+     */
+    public const DELIVERED_STATUSES = [
+        'delivered',
     ];
 
     /**
@@ -307,13 +330,59 @@ class Shipment extends Model
         };
     }
 
+    public static function effectiveStatusSqlExpression(string $table = 'shipments'): string
+    {
+        return "COALESCE((SELECT sh.status FROM shipment_histories sh WHERE sh.shipment_id = {$table}.id ORDER BY sh.tracked_at DESC, sh.id DESC LIMIT 1), NULLIF({$table}.current_status, ''), '')";
+    }
+
+    /**
+     * Compute synchronized dashboard card totals from effective statuses.
+     *
+     * @return array{total: int, in_transit: int, delivered: int, pending: int}
+     */
+    public static function dashboardStatusCounts(): array
+    {
+        $expr = self::effectiveStatusSqlExpression('shipments');
+
+        $rows = DB::table('shipments')
+            ->selectRaw("{$expr} as effective_status, COUNT(*) as total")
+            ->groupBy('effective_status')
+            ->get();
+
+        $total = 0;
+        $inTransit = 0;
+        $delivered = 0;
+        $pending = 0;
+
+        foreach ($rows as $row) {
+            $count = (int) $row->total;
+            $status = (string) $row->effective_status;
+            $total += $count;
+
+            if (in_array($status, self::DELIVERED_STATUSES, true)) {
+                $delivered += $count;
+            } elseif (in_array($status, self::IN_TRANSIT_STATUSES, true)) {
+                $inTransit += $count;
+            } else {
+                $pending += $count;
+            }
+        }
+
+        return [
+            'total' => $total,
+            'in_transit' => $inTransit,
+            'delivered' => $delivered,
+            'pending' => $pending,
+        ];
+    }
+
     public function statusBadgeClass(): string
     {
         return match ($this->effectiveStatus()) {
             'delivered' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
             'on_hold' => 'bg-amber-50 text-amber-700 border-amber-200',
-            'returned', 'cancelled', 'failed_attempt' => 'bg-red-50 text-fin-red border-red-200',
-            'accepted', 'picked_up', 'in_transit', 'arrived_at_destination', 'out_for_delivery', 'air_freight', 'sea_freight' => 'bg-sky-50 text-fin-navy border-sky-200',
+            'returned', 'cancelled', 'failed_attempt', 'exception', 'expired' => 'bg-red-50 text-fin-red border-red-200',
+            'accepted', 'picked_up', 'processed', 'departure', 'in_transit', 'arrived_at_destination', 'out_for_delivery', 'air_freight', 'sea_freight', 'trucking' => 'bg-sky-50 text-fin-navy border-sky-200',
             default => 'bg-slate-100 text-slate-700 border-slate-200',
         };
     }

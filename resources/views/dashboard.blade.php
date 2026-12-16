@@ -25,7 +25,7 @@
                     <p class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-600">{{ number_format($deliveredCount) }}</p>
                 </div>
                 <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pending / Info</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pending / Lainnya</p>
                     <p class="mt-2 text-2xl sm:text-3xl font-extrabold text-fin-red">{{ number_format($pendingCount) }}</p>
                 </div>
             </div>
@@ -125,7 +125,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="8" class="px-6 py-10 text-center text-slate-500">No shipments found.</td>
+                                    <td colspan="9" class="px-6 py-10 text-center text-slate-500">No shipments found.</td>
                                 </tr>
                             @endforelse
                         </tbody>
