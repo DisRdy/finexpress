@@ -1024,3 +1024,19 @@ test('shipment history location input avoids address autofill hijack while savin
 
     expect($history->fresh()->location)->toBe('Hub Surabaya');
 });
+
+test('admin layout enables auto-capitalization attribute while public tracking does not', function (): void {
+    $admin = User::factory()->create();
+
+    $this->actingAs($admin)->get(route('admin.shipments.create'))
+        ->assertOk()
+        ->assertSee('data-admin-auto-capitalize="true"', false);
+
+    $this->actingAs($admin)->get(route('admin.shippers.create'))
+        ->assertOk()
+        ->assertSee('data-admin-auto-capitalize="true"', false);
+
+    $this->get(route('tracking'))
+        ->assertOk()
+        ->assertDontSee('data-admin-auto-capitalize="true"', false);
+});

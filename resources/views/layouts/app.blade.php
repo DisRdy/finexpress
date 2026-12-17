@@ -15,7 +15,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-fin-surface text-fin-charcoal overflow-x-hidden">
+    <body data-admin-auto-capitalize="true" class="font-sans antialiased bg-fin-surface text-fin-charcoal overflow-x-hidden">
         <div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
             <!-- Mobile Sidebar Backdrop -->
             <div x-show="sidebarOpen"

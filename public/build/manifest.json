@@ -376,7 +376,7 @@
     "src": "node_modules/@fontsource/suse/files/suse-vietnamese-800-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DVmXmLN5.css",
+    "file": "assets/app-opbTxNWI.css",
     "name": "app",
     "names": [
       "app.css"
@@ -586,7 +586,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-XOrTbhJ2.js",
+    "file": "assets/app-jDl60DjL.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
