@@ -75,69 +75,7 @@
             </form>
 
             <!-- Shipments Table (Same as Riwayat Tracking) -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full divide-y divide-slate-200 text-xs">
-                        <thead class="bg-fin-surface text-left text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <tr>
-                                <th class="px-3 py-3">Nomor Resi</th>
-                                <th class="px-3 py-3">Tanggal</th>
-                                <th class="px-3 py-3">Shipper</th>
-                                <th class="px-3 py-3">Receiver</th>
-                                <th class="px-3 py-3">Origin</th>
-                                <th class="px-3 py-3">Destination</th>
-                                <th class="px-3 py-3">Courier</th>
-                                <th class="px-3 py-3">Status</th>
-                                <th class="px-3 py-3 text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 bg-white">
-                            @forelse ($recentShipments as $shipment)
-                                <tr class="hover:bg-slate-50/70">
-                                    <td class="px-3 py-3 font-bold text-fin-navy whitespace-nowrap">
-                                        <a href="{{ route('admin.shipments.show', $shipment) }}" class="hover:text-fin-red">
-                                            {{ $shipment->tracking_number }}
-                                        </a>
-                                    </td>
-                                    <td class="px-3 py-3 text-slate-600 whitespace-nowrap">{{ $shipment->created_at?->format('d/m/Y') ?: '-' }}</td>
-                                    <td class="px-3 py-3 text-slate-600 max-w-[110px] truncate">{{ $shipment->sender_name ?: '-' }}</td>
-                                    <td class="px-3 py-3 text-slate-600 max-w-[110px] truncate">{{ $shipment->receiver_name ?: '-' }}</td>
-                                    <td class="px-3 py-3 text-slate-600 max-w-[90px] truncate">{{ $shipment->sender_city ?: '-' }}</td>
-                                    <td class="px-3 py-3 text-slate-600 max-w-[90px] truncate">{{ $shipment->receiver_city ?: '-' }}</td>
-                                    <td class="px-3 py-3 text-slate-600 max-w-[90px] truncate">{{ $shipment->courier_name ?: '-' }}</td>
-                                    <td class="px-3 py-3 whitespace-nowrap">
-                                        <span class="px-2 py-0.5 rounded-md border text-[11px] font-bold {{ $shipment->statusBadgeClass() }}">
-                                            {{ $shipment->statusLabel() }}
-                                        </span>
-                                    </td>
-                                    <td class="px-3 py-3 text-right whitespace-nowrap space-x-2">
-                                        <a href="{{ route('admin.shipments.show', $shipment) }}"
-                                           class="text-xs font-semibold text-slate-600 hover:text-fin-navy">Detail</a>
-                                        <a href="{{ route('admin.shipments.edit', $shipment) }}"
-                                           class="text-xs font-semibold text-fin-navy hover:text-fin-red">Edit</a>
-                                        <form action="{{ route('admin.shipments.destroy', $shipment) }}" method="POST" class="inline"
-                                              onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('open-confirm-modal', { detail: { form: this, message: 'Yakin ingin menghapus resi {{ $shipment->tracking_number }}?' } }));">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-xs font-semibold text-fin-red hover:underline">Delete</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="9" class="px-6 py-10 text-center text-slate-500">No shipments found.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-
-                @if ($recentShipments->hasPages())
-                    <div class="px-6 py-4 border-t border-slate-100">
-                        {{ $recentShipments->links('vendor.pagination.fin') }}
-                    </div>
-                @endif
-            </div>
+            @include('admin.shipments.partials.shipments-table', ['shipments' => $recentShipments])
         </div>
     </div>
     <x-indonesian-date-picker-assets />

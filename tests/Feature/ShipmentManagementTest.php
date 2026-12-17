@@ -6,13 +6,14 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 beforeEach(function (): void {
-    if (! Schema::hasTable('shipments')) {
+    if (!Schema::hasTable('shipments')) {
         Schema::create('shipments', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('legacy_wp_post_id')->nullable();
             $table->string('tracking_number', 60)->unique();
             $table->string('tracking_key', 60)->unique();
             $table->string('service_type', 20)->nullable();
+            $table->string('shipment_category', 80)->nullable();
             $table->string('sender_name')->nullable();
             $table->string('sender_contact_name')->nullable();
             $table->string('sender_phone', 40)->nullable();
@@ -58,7 +59,7 @@ beforeEach(function (): void {
         });
     }
 
-    if (! Schema::hasTable('shipment_histories')) {
+    if (!Schema::hasTable('shipment_histories')) {
         Schema::create('shipment_histories', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('shipment_id')->constrained('shipments')->cascadeOnDelete();
@@ -370,7 +371,7 @@ test('public tracking displays histories in descending chronological order', fun
 });
 
 test('dashboard cards synchronize with latest shipment histories and sum to total shipments', function (): void {
-    if (! Schema::hasTable('shipment_categories')) {
+    if (!Schema::hasTable('shipment_categories')) {
         Schema::create('shipment_categories', function (Blueprint $table): void {
             $table->id();
             $table->string('name')->unique();
@@ -443,4 +444,42 @@ test('dashboard cards synchronize with latest shipment histories and sum to tota
     $filtered->assertOk();
     $filtered->assertSee('FN-2000 30002');
     $filtered->assertDontSee('FN-2000 30001');
+});
+
+test('dashboard and shipments index tables display Service and Shipment Categories columns in fit table', function (): void {
+    if (! Schema::hasTable('shipment_categories')) {
+        Schema::create('shipment_categories', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name')->unique();
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    $user = User::factory()->create();
+
+    Shipment::create([
+        'tracking_number' => 'FN 2000 260099',
+        'tracking_key' => 'FN2000260099',
+        'service_type' => 'Next Day Air',
+        'shipment_category' => 'International Priority',
+        'sender_name' => 'PT Bali Express',
+        'receiver_name' => 'Tokyo Corp',
+        'sender_city' => 'Denpasar',
+        'receiver_city' => 'Tokyo',
+        'courier_name' => 'Made',
+        'current_status' => 'in_transit',
+    ]);
+
+    foreach ([route('dashboard'), route('admin.shipments.index')] as $url) {
+        $response = $this->actingAs($user)->get($url);
+
+        $response->assertOk();
+        $response->assertSee('Service');
+        $response->assertSee('Shipment Categories');
+        $response->assertSee('Next Day Air');
+        $response->assertSee('International Priority');
+        $response->assertSee('table-fixed', false);
+        $response->assertDontSee('overflow-x-auto', false);
+    }
 });
