@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import './auto-capitalize';
+import './shipment-history-autocomplete';
 import './shipment-weight-calculator';
 import './receipt-qr';
 import './receipt-generator';

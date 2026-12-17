@@ -44,7 +44,7 @@ class ShipmentController extends Controller
                 $query->where('service_type', $category);
             })
             ->when($status !== '', function ($query) use ($status): void {
-                $query->whereRaw(Shipment::effectiveStatusSqlExpression('shipments').' = ?', [$status]);
+                $query->whereRaw(Shipment::effectiveStatusSqlExpression('shipments') . ' = ?', [$status]);
             })
             ->when($normalizedDateFrom !== '' && $normalizedDateTo !== '', function ($query) use ($normalizedDateFrom, $normalizedDateTo): void {
                 $query->whereDate('created_at', '>=', $normalizedDateFrom)->whereDate('created_at', '<=', $normalizedDateTo);
@@ -106,7 +106,7 @@ class ShipmentController extends Controller
         }
 
         $validated = $this->applyCalculatedWeights($validated, $weightCalculator);
-        $validated['current_status'] = ! empty($validated['current_status']) ? $validated['current_status'] : '';
+        $validated['current_status'] = !empty($validated['current_status']) ? $validated['current_status'] : '';
         $validated['show_shipper_info'] = $request->boolean('show_shipper_info');
         $validated['show_receiver_info'] = $request->boolean('show_receiver_info');
         $validated['show_shipment_info'] = $request->boolean('show_shipment_info');
@@ -175,8 +175,9 @@ class ShipmentController extends Controller
             $shipment->update($validated);
 
             foreach ($existingHistories as $historyId => $item) {
+                /** @var ShipmentHistory|null $history */
                 $history = $shipment->histories()->whereKey((int) $historyId)->first();
-                if (! $history) {
+                if (! $history instanceof ShipmentHistory) {
                     continue;
                 }
 
@@ -224,7 +225,7 @@ class ShipmentController extends Controller
                 ->where('location', $validated['location'] ?? null)
                 ->exists();
 
-            if (! $exists) {
+            if (!$exists) {
                 $shipment->histories()->create($validated);
             }
 
@@ -304,8 +305,8 @@ class ShipmentController extends Controller
     private function appendHistories(Shipment $shipment, array $histories): void
     {
         foreach ($histories as $item) {
-            $hasContent = ! empty($item['date']) || ! empty($item['time']) || ! empty($item['remarks']) || ! empty($item['location']) || ! empty($item['address']) || ! empty($item['link_map']);
-            if (! $hasContent) {
+            $hasContent = !empty($item['date']) || !empty($item['time']) || !empty($item['remarks']) || !empty($item['location']) || !empty($item['address']) || !empty($item['link_map']);
+            if (!$hasContent) {
                 continue;
             }
 

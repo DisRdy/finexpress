@@ -18,6 +18,14 @@
     display: none !important;
 }
 
+input[data-history-suggest]::-webkit-calendar-picker-indicator {
+    display: none !important;
+    -webkit-appearance: none;
+    appearance: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .reveal {
     opacity: 0;
     transform: translateY(20px);

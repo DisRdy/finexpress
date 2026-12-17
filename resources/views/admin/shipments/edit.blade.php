@@ -454,12 +454,14 @@
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1">Remarks</label>
                                         <input type="text" :name="`histories[${index}][remarks]`" x-model="item.remarks"
+                                               list="history_remarks_suggestions" data-history-suggest="remarks"
                                                placeholder="Status remarks"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1"><span class="sr-only">Hub Location</span><span aria-hidden="true" class="after:content-['Address']"></span></label>
                                         <input type="text" :name="`histories[${index}][location]`" x-model="item.address"
+                                               list="history_location_suggestions" data-history-suggest="location"
                                                placeholder="Location / Hub"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
@@ -511,6 +513,7 @@
                                         <input type="text"
                                                name="existing_histories[{{ $history->id }}][remarks]"
                                                value="{{ old("existing_histories.{$history->id}.remarks", $history->description) }}"
+                                               list="history_remarks_suggestions" data-history-suggest="remarks"
                                                placeholder="Status remarks"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
@@ -519,6 +522,7 @@
                                         <input type="text"
                                                name="existing_histories[{{ $history->id }}][location]"
                                                value="{{ old("existing_histories.{$history->id}.location", old("existing_histories.{$history->id}.address", $history->location)) }}"
+                                               list="history_location_suggestions" data-history-suggest="location"
                                                placeholder="Location / Hub"
                                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                     </div>
@@ -532,6 +536,8 @@
                             </p>
                         @endif
                     </div>
+                    <datalist id="history_remarks_suggestions"></datalist>
+                    <datalist id="history_location_suggestions"></datalist>
                 </div>
 
                 <!-- Submit -->
