@@ -307,9 +307,9 @@
 
                                 <div class="md:col-span-2">
                                     <label for="notes"
-                                           class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Comments</label>
+                                           class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Remarks</label>
                                     <input id="notes" name="notes" type="text" value="{{ old('notes', $shipment->notes) }}"
-                                           placeholder="Additional shipment comments..."
+                                           placeholder="Additional shipment remarks..."
                                            class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
                             </div>
@@ -369,12 +369,16 @@
                                         <button type="button" disabled
                                                 data-share-receipt-btn
                                                 data-static-tracking-url="{{ $trackingUrl }}"
-                                                aria-label="Share Resi"
+                                                aria-label="Copy Share Resi"
                                                 class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-fin-red text-white text-sm font-bold whitespace-nowrap hover:bg-fin-red-dark transition-colors shadow-sm opacity-50 cursor-not-allowed">
-                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                                            <svg data-copy-icon class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
-                                            <span>Share Resi</span>
+                                            <svg data-check-icon class="hidden w-4 h-4 shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                            <span>Copy Share</span>
                                         </button>
 
                                         <button type="button" disabled

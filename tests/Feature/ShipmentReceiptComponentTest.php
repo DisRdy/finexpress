@@ -269,12 +269,12 @@ test('edit shipment form renders tracking link, copy button, enabled Generate Re
     $response->assertSee('data-preview-copy-btn', false);
     $response->assertSee('aria-label="Salin Link Tracking"', false);
     $response->assertSee('data-share-receipt-btn', false);
-    $response->assertSee('aria-label="Share Resi"', false);
+    $response->assertSee('aria-label="Copy Share Resi"', false);
     $response->assertSee('data-hide-receipt-btn', false);
     $response->assertSee('aria-label="Sembunyikan Preview Resi"', false);
     $response->assertSee('Download Resi');
     $response->assertSee('Copy Link');
-    $response->assertSee('Share Resi');
+    $response->assertSee('Copy Share');
     $response->assertSee('Hide Resi');
     $response->assertSee('id="offscreen-shipment-receipt"', false);
     $response->assertSee('left: -99999px', false);

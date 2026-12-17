@@ -301,9 +301,9 @@
                                 </div>
                                 <div class="md:col-span-2">
                                     <label for="notes"
-                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Comments</label>
+                                        class="block text-xs font-bold uppercase tracking-wider text-fin-charcoal mb-1.5">Remarks</label>
                                     <input id="notes" name="notes" type="text" value="{{ old('notes') }}"
-                                        placeholder="Additional shipment comments..."
+                                        placeholder="Additional shipment remarks..."
                                         class="w-full rounded-xl border-slate-200 bg-fin-surface px-4 py-2.5 text-sm text-fin-charcoal focus:border-fin-navy focus:ring-fin-navy">
                                 </div>
                             </div>

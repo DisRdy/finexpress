@@ -106,7 +106,7 @@ function buildReceiptFilename(trackingNumber) {
     return `Resi-${cleanKey || 'FIN'}.png`;
 }
 
-function showToast(message, variant = 'success') {
+function showToast(message, variant = 'success', durationMs = 4000) {
     if (activeToastTimer) {
         clearTimeout(activeToastTimer);
         activeToastTimer = null;
@@ -132,7 +132,7 @@ function showToast(message, variant = 'success') {
     activeToastTimer = setTimeout(() => {
         toast.remove();
         activeToastTimer = null;
-    }, 4000);
+    }, durationMs);
 }
 
 async function copyTextWithFallback(text) {
@@ -193,6 +193,40 @@ function downloadObjectUrl(objectUrl, filename) {
     document.body.appendChild(link);
     link.click();
     link.remove();
+}
+
+async function copyReceiptAndTextToClipboard(blob, text) {
+    if (
+        blob
+        && navigator.clipboard
+        && typeof navigator.clipboard.write === 'function'
+        && typeof window.ClipboardItem === 'function'
+        && window.isSecureContext
+    ) {
+        try {
+            const textBlob = new Blob([text], { type: 'text/plain' });
+            await navigator.clipboard.write([
+                new window.ClipboardItem({
+                    'image/png': blob,
+                    'text/plain': textBlob,
+                }),
+            ]);
+
+            return { image: true, text: true };
+        } catch {
+            try {
+                await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
+
+                return { image: true, text: false };
+            } catch {
+                // Fall through to text-only clipboard fallback
+            }
+        }
+    }
+
+    const textCopied = await copyTextWithFallback(text);
+
+    return { image: false, text: textCopied };
 }
 
 async function waitForReceiptImages(receiptEl) {
@@ -458,39 +492,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Share Resi
+    // 3. Copy Share (copy receipt PNG + tracking text to clipboard for manual paste in WhatsApp)
     if (shareBtn) {
         shareBtn.addEventListener('click', async () => {
-            if (shareBtn.disabled || !state.blob || !state.objectUrl) {
+            if (shareBtn.disabled || !state.blob) {
                 return;
             }
 
             const trackingUrl = state.trackingUrl || shareBtn.getAttribute('data-static-tracking-url') || '';
             const shareText = `Resi FIN Express\nNo. Resi: ${state.trackingNumber}\nLacak pengiriman: ${trackingUrl}`;
-            const filename = buildReceiptFilename(state.trackingNumber);
+            const result = await copyReceiptAndTextToClipboard(state.blob, shareText);
 
-            try {
-                const file = new File([state.blob], filename, { type: 'image/png' });
-
-                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: `Resi FIN Express - ${state.trackingNumber}`,
-                        text: shareText,
-                    });
-                    return;
-                }
-            } catch (error) {
-                if (error && error.name === 'AbortError') {
-                    return;
-                }
-                // Fall through to WhatsApp Web + auto download fallback
+            if (result.image && result.text) {
+                temporarilyShowCheckIcon(shareBtn);
+                showToast('Gambar resi & teks tracking disalin. Buka WhatsApp lalu tekan Ctrl+V.', 'success', 5000);
+            } else if (result.image) {
+                temporarilyShowCheckIcon(shareBtn);
+                showToast('Gambar resi disalin (teks tidak didukung browser, gunakan Copy Link jika perlu).', 'success', 5000);
+            } else if (result.text) {
+                temporarilyShowCheckIcon(shareBtn);
+                showToast('Browser tidak mendukung salin gambar langsung; hanya teks tracking yang disalin.', 'success', 5000);
+            } else {
+                showToast('Gagal menyalin resi ke clipboard. Gunakan tombol Download Resi & Copy Link.', 'error', 5000);
             }
-
-            downloadObjectUrl(state.objectUrl, filename);
-            const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
-            showToast('Gambar resi diunduh, lampirkan ke chat WhatsApp', 'success');
         });
     }
 
