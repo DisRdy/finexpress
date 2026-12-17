@@ -27,25 +27,48 @@
             <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
                    class="fixed inset-y-0 left-0 z-50 w-64 bg-fin-charcoal text-white flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:inset-auto shrink-0">
                 <div>
-                    <!-- Brand Logo -->
-                    <div class="h-20 px-5 flex items-center justify-between gap-2 border-b border-white/10">
-                        <a href="{{ route('dashboard') }}" class="relative h-12 inline-flex items-center focus:outline-none">
-                            <span class="absolute left-[5%] w-11 h-5 sm:w-12 sm:h-5 rounded-full bg-white pointer-events-none"></span>
-                            <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="relative z-10 h-40 sm:h-44 w-auto object-contain">
+                    <!-- Brand Logo + Home Link -->
+                    <div class="relative h-20 pl-3.5 pr-0 flex items-center justify-between border-b border-white/10">
+                        <a href="{{ route('dashboard') }}" class="relative h-12 inline-flex items-center min-w-0 focus:outline-none">
+                            <span class="absolute left-[5%] w-10 h-4 sm:w-11 sm:h-5 rounded-full bg-white pointer-events-none"></span>
+                            <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="relative z-10 h-36 sm:h-40 w-auto object-contain">
                         </a>
-                        <button type="button" @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                            </svg>
-                        </button>
+                        <div class="flex items-center gap-1 shrink-0 relative z-20">
+                            <button type="button" @click="sidebarOpen = false" aria-label="Tutup menu"
+                                    class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                            <a href="{{ route('home') }}"
+                               title="Lihat Halaman Utama (Home)"
+                               aria-label="Halaman Utama FIN Express"
+                               class="group relative flex items-center w-20 h-[70px] shrink-0 focus:outline-none">
+                                <svg class="w-full h-full text-white pointer-events-none" viewBox="0 0 64 56" fill="currentColor" aria-hidden="true">
+                                    <path d="M64 13.3 A16.48 16.48 0 0 1 40.13 13.43 A21 21 0 1 0 40.13 42.57 A16.48 16.48 0 0 1 64 42.7 Z"/>
+                                </svg>
+                                <svg class="w-7 h-7 text-fin-charcoal group-hover:text-fin-red group-hover:scale-110 transition-all duration-200 absolute left-[17px] top-1/2 -translate-y-1/2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M15.0 2.3 C15.2 6.0 17.5 7.9 19.3 8.9 C19.8 9.7 19.1 10.6 18.0 10.3 C15.6 9.8 13.5 7.8 11.7 7.7 C9.9 7.8 7.4 10.9 5.4 12.4 C4.4 12.9 3.6 12.0 4.3 11.1 C6.5 8.1 10.2 1.8 15.0 2.3 Z"/>
+                                    <path d="M3.0 9.6 C4.2 8.2 5.5 7.0 6.9 5.9 C6.1 7.3 5.0 8.8 3.8 10.2 C3.3 10.6 2.6 10.0 3.0 9.6 Z"/>
+                                    <rect x="10.0" y="11.8" width="1.5" height="1.5" rx="0.2"/>
+                                    <rect x="12.0" y="11.8" width="1.5" height="1.5" rx="0.2"/>
+                                    <rect x="10.0" y="13.8" width="1.5" height="1.5" rx="0.2"/>
+                                    <rect x="12.0" y="13.8" width="1.5" height="1.5" rx="0.2"/>
+                                    <path d="M6.8 18.7 C6.3 18.7 6.3 19.6 7.0 19.7 C11.4 20.0 14.5 21.7 18.2 21.7 C20.2 21.7 21.4 20.9 22.1 20.1 C20.2 18.1 19.6 15.6 19.5 12.7 C19.5 11.8 18.1 11.8 17.7 12.9 C17.1 14.6 17.2 16.7 17.1 17.8 C14.2 18.1 10.5 18.4 6.8 18.7 Z"/>
+                                    <path d="M7.5 20.4 C7.0 20.4 7.0 21.1 7.6 21.1 L12.6 21.1 C11.2 20.6 9.4 20.4 7.5 20.4 Z"/>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Navigation Links -->
                     <nav class="p-4 space-y-1.5" aria-label="Sidebar Navigation">
                         <a href="{{ route('dashboard') }}"
                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('dashboard') ? 'bg-fin-red text-white shadow-sm' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
-                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            <svg class="w-5 h-5 shrink-0 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M 3.1 1.5 L 8.5 1.5 Q 10.1 1.5 10.1 3.1 L 10.1 6.4 C 10.1 9.6 14.4 13.9 17.6 13.9 L 20.9 13.9 Q 22.5 13.9 22.5 15.5 L 22.5 20.9 Q 22.5 22.5 20.9 22.5 L 15.5 22.5 Q 13.9 22.5 13.9 20.9 L 13.9 17.6 C 13.9 14.4 9.6 10.1 6.4 10.1 L 3.1 10.1 Q 1.5 10.1 1.5 8.5 L 1.5 3.1 Q 1.5 1.5 3.1 1.5 Z"/>
+                                <circle cx="18.2" cy="5.8" r="4.3"/>
+                                <circle cx="5.8" cy="18.2" r="4.3"/>
                             </svg>
                             <span>Dashboard</span>
                         </a>

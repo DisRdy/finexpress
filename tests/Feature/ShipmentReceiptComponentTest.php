@@ -1060,4 +1060,10 @@ test('public terms and conditions page renders all sections and appears right af
     $this->get('/sitemap.xml')
         ->assertOk()
         ->assertSee(route('terms'));
+
+    $admin = User::factory()->create();
+    $this->actingAs($admin)->get(route('admin.shipments.create'))
+        ->assertOk()
+        ->assertSee('aria-label="Halaman Utama FIN Express"', false)
+        ->assertSee('href="'.route('home').'"', false);
 });
