@@ -42,6 +42,7 @@ class ShipperController extends Controller
             ->when($query !== '', function ($builder) use ($query): void {
                 $builder->where(function ($q) use ($query): void {
                     $q->where('name', 'like', "%{$query}%")
+                        ->orWhere('contact_name', 'like', "%{$query}%")
                         ->orWhere('phone', 'like', "%{$query}%")
                         ->orWhere('email', 'like', "%{$query}%");
                 });

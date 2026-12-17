@@ -129,15 +129,20 @@
                     <template x-for="receiver in receiverResults" :key="receiver.id">
                         <button type="button" @click="selectReceiver(receiver)"
                             class="w-full text-left px-4 py-3 hover:bg-fin-surface transition-colors flex items-center justify-between gap-3">
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <p class="text-sm font-bold text-fin-navy truncate"
                                     x-text="receiver.name"></p>
                                 <p class="text-xs text-slate-500 truncate"
                                     x-text="receiver.phone + (receiver.email ? ' • ' + receiver.email : '')">
                                 </p>
                             </div>
-                            <span
-                                class="text-xs font-semibold text-fin-red shrink-0">Select</span>
+                            <div class="flex items-center gap-3 shrink-0">
+                                <span x-show="receiver.contact_person"
+                                    class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-medium text-slate-600 max-w-[140px] sm:max-w-[200px] truncate"
+                                    x-text="receiver.contact_person"></span>
+                                <span
+                                    class="text-xs font-semibold text-fin-red shrink-0">Select</span>
+                            </div>
                         </button>
                     </template>
                 </div>

@@ -99,3 +99,24 @@ test('authenticated user can delete a receiver', function (): void {
     $response->assertRedirect(route('admin.receivers.index'));
     expect(Receiver::find($receiver->id))->toBeNull();
 });
+
+test('admin can search receivers by name, contact person, phone, or email for autofill', function () {
+    $user = User::factory()->create();
+
+    Receiver::create([
+        'name' => 'Hotel Mulia Senayan',
+        'contact_person' => 'Dewi Lestari',
+        'phone' => '08984740123',
+        'email' => 'dewi@mulia.test',
+        'address' => 'Jakarta',
+    ]);
+
+    $this->actingAs($user)
+        ->getJson(route('admin.receivers.search', ['q' => 'Dewi']))
+        ->assertOk()
+        ->assertJsonCount(1)
+        ->assertJsonFragment([
+            'name' => 'Hotel Mulia Senayan',
+            'contact_person' => 'Dewi Lestari',
+        ]);
+});

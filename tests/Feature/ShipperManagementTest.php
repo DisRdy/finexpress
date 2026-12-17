@@ -105,6 +105,7 @@ test('shipper search endpoint filters by name phone and email', function (): voi
 
     Shipper::create([
         'name' => 'PT Nusa Indah',
+        'contact_name' => 'Budi Santoso',
         'phone' => '081777666555',
         'email' => 'nusa@indah.test',
         'address' => 'Kuta, Bali',
@@ -112,6 +113,7 @@ test('shipper search endpoint filters by name phone and email', function (): voi
 
     Shipper::create([
         'name' => 'CV Bintang Timur',
+        'contact_name' => 'Siti Aminah',
         'phone' => '082111222333',
         'email' => 'bintang@timur.test',
         'address' => 'Denpasar, Bali',
@@ -121,7 +123,7 @@ test('shipper search endpoint filters by name phone and email', function (): voi
         ->getJson(route('admin.shippers.search', ['q' => 'Nusa']))
         ->assertOk()
         ->assertJsonCount(1)
-        ->assertJsonFragment(['name' => 'PT Nusa Indah']);
+        ->assertJsonFragment(['name' => 'PT Nusa Indah', 'contact_name' => 'Budi Santoso']);
 
     $this->actingAs($user)
         ->getJson(route('admin.shippers.search', ['q' => '082111']))
@@ -134,4 +136,10 @@ test('shipper search endpoint filters by name phone and email', function (): voi
         ->assertOk()
         ->assertJsonCount(1)
         ->assertJsonFragment(['phone' => '081777666555']);
+
+    $this->actingAs($user)
+        ->getJson(route('admin.shippers.search', ['q' => 'Aminah']))
+        ->assertOk()
+        ->assertJsonCount(1)
+        ->assertJsonFragment(['name' => 'CV Bintang Timur', 'contact_name' => 'Siti Aminah']);
 });

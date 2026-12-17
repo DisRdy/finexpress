@@ -28,7 +28,7 @@
                    class="fixed inset-y-0 left-0 z-50 w-64 bg-fin-charcoal text-white flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:inset-auto shrink-0">
                 <div>
                     <!-- Brand Logo + Home Link -->
-                    <div class="relative h-20 pl-3.5 pr-0 flex items-center justify-between border-b border-white/10">
+                    <div class="relative h-20 pl-3.5 pr-3.5 flex items-center justify-between border-b border-white/10">
                         <a href="{{ route('dashboard') }}" class="relative h-12 inline-flex items-center min-w-0 focus:outline-none">
                             <span class="absolute left-[5%] w-10 h-4 sm:w-11 sm:h-5 rounded-full bg-white pointer-events-none"></span>
                             <img src="{{ asset('LOGOFINEXPRESS_BGR.svg') }}" alt="FIN Express" class="relative z-10 h-36 sm:h-40 w-auto object-contain">
@@ -43,11 +43,8 @@
                             <a href="{{ route('home') }}"
                                title="Lihat Halaman Utama (Home)"
                                aria-label="Halaman Utama FIN Express"
-                               class="group relative flex items-center w-20 h-[70px] shrink-0 focus:outline-none">
-                                <svg class="w-full h-full text-white pointer-events-none" viewBox="0 0 64 56" fill="currentColor" aria-hidden="true">
-                                    <path d="M64 13.3 A16.48 16.48 0 0 1 40.13 13.43 A21 21 0 1 0 40.13 42.57 A16.48 16.48 0 0 1 64 42.7 Z"/>
-                                </svg>
-                                <svg class="w-7 h-7 text-fin-charcoal group-hover:text-fin-red group-hover:scale-110 transition-all duration-200 absolute left-[17px] top-1/2 -translate-y-1/2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                               class="group inline-flex items-center justify-center p-1.5 mr-1 lg:mr-5 rounded-xl text-white hover:bg-white/10 transition-colors focus:outline-none">
+                                <svg class="w-7 h-7 text-white group-hover:scale-110 transition-transform duration-200" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M15.0 2.3 C15.2 6.0 17.5 7.9 19.3 8.9 C19.8 9.7 19.1 10.6 18.0 10.3 C15.6 9.8 13.5 7.8 11.7 7.7 C9.9 7.8 7.4 10.9 5.4 12.4 C4.4 12.9 3.6 12.0 4.3 11.1 C6.5 8.1 10.2 1.8 15.0 2.3 Z"/>
                                     <path d="M3.0 9.6 C4.2 8.2 5.5 7.0 6.9 5.9 C6.1 7.3 5.0 8.8 3.8 10.2 C3.3 10.6 2.6 10.0 3.0 9.6 Z"/>
                                     <rect x="10.0" y="11.8" width="1.5" height="1.5" rx="0.2"/>
