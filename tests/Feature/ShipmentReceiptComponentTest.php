@@ -1040,3 +1040,24 @@ test('admin layout enables auto-capitalization attribute while public tracking d
         ->assertOk()
         ->assertDontSee('data-admin-auto-capitalize="true"', false);
 });
+
+test('public terms and conditions page renders all sections and appears right after services in navigation', function (): void {
+    $response = $this->get(route('terms'));
+
+    $response->assertOk();
+    $response->assertSee('FIN Express Terms and Conditions');
+    $response->assertSeeInOrder(['Services', 'Terms & Conditions', 'Coverage', 'Tracking', 'Contact']);
+    $response->assertSee('Customs, Export, and Import');
+    $response->assertSee('Unacceptable Shipments');
+    $response->assertSee('Shipping Charges & Billing');
+    $response->assertSee('Air: (Length × Width × Height in cm) ÷ 5,000');
+    $response->assertSee('Land: (Length × Width × Height in cm) ÷ 4,000');
+    $response->assertSee('IDR 1,000,000');
+    $response->assertSee('fourteen (14) days');
+    $response->assertSee('Warsaw Convention');
+    $response->assertSee('Severability');
+
+    $this->get('/sitemap.xml')
+        ->assertOk()
+        ->assertSee(route('terms'));
+});

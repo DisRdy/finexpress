@@ -59,12 +59,13 @@
                     </a>
 
                     <!-- Desktop Navigation -->
-                    <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-                        <a href="{{ route('home') }}" class="text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Home</a>
-                        <a href="{{ route('services') }}" class="text-sm font-semibold transition-colors {{ request()->routeIs('services') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Services</a>
-                        <a href="{{ route('coverage') }}" class="text-sm font-semibold transition-colors {{ request()->routeIs('coverage') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Coverage</a>
-                        <a href="{{ route('tracking') }}" class="text-sm font-semibold transition-colors {{ request()->routeIs('tracking') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Tracking</a>
-                        <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow group {{ request()->routeIs('contact') ? 'bg-fin-navy text-white' : 'bg-fin-red text-white hover:bg-fin-red-dark' }}">
+                    <nav class="hidden md:flex items-center gap-6 lg:gap-8" aria-label="Main Navigation">
+                        <a href="{{ route('home') }}" class="text-sm font-semibold whitespace-nowrap transition-colors {{ request()->routeIs('home') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Home</a>
+                        <a href="{{ route('services') }}" class="text-sm font-semibold whitespace-nowrap transition-colors {{ request()->routeIs('services') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Services</a>
+                        <a href="{{ route('terms') }}" class="text-sm font-semibold whitespace-nowrap transition-colors {{ request()->routeIs('terms') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Terms &amp; Conditions</a>
+                        <a href="{{ route('coverage') }}" class="text-sm font-semibold whitespace-nowrap transition-colors {{ request()->routeIs('coverage') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Coverage</a>
+                        <a href="{{ route('tracking') }}" class="text-sm font-semibold whitespace-nowrap transition-colors {{ request()->routeIs('tracking') ? 'text-fin-red' : 'text-fin-charcoal hover:text-fin-red' }}">Tracking</a>
+                        <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-200 shadow-sm hover:shadow group {{ request()->routeIs('contact') ? 'bg-fin-navy text-white' : 'bg-fin-red text-white hover:bg-fin-red-dark' }}">
                             <span>Contact</span>
                             <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -133,6 +134,7 @@
                     <nav class="mt-6 space-y-1.5">
                         <a href="{{ route('home') }}" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-base font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-fin-red/10 text-fin-red' : 'text-fin-charcoal hover:bg-slate-50 hover:text-fin-red' }}">Home</a>
                         <a href="{{ route('services') }}" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-base font-semibold transition-colors {{ request()->routeIs('services') ? 'bg-fin-red/10 text-fin-red' : 'text-fin-charcoal hover:bg-slate-50 hover:text-fin-red' }}">Services</a>
+                        <a href="{{ route('terms') }}" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-base font-semibold transition-colors {{ request()->routeIs('terms') ? 'bg-fin-red/10 text-fin-red' : 'text-fin-charcoal hover:bg-slate-50 hover:text-fin-red' }}">Terms &amp; Conditions</a>
                         <a href="{{ route('coverage') }}" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-base font-semibold transition-colors {{ request()->routeIs('coverage') ? 'bg-fin-red/10 text-fin-red' : 'text-fin-charcoal hover:bg-slate-50 hover:text-fin-red' }}">Coverage</a>
                         <a href="{{ route('tracking') }}" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-base font-semibold transition-colors {{ request()->routeIs('tracking') ? 'bg-fin-red/10 text-fin-red' : 'text-fin-charcoal hover:bg-slate-50 hover:text-fin-red' }}">Tracking</a>
                         <a href="{{ route('contact') }}" @click="mobileMenuOpen = false" class="block mt-4 px-4 py-3 rounded-xl text-center text-base font-semibold transition-colors {{ request()->routeIs('contact') ? 'bg-fin-navy text-white' : 'bg-fin-red text-white hover:bg-fin-red-dark' }}">Contact Us</a>
@@ -173,7 +175,7 @@
                         <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Information</h3>
                         <ul class="space-y-2.5 text-sm">
                             <li><a href="{{ route('contact') }}" class="hover:text-white transition-colors">FAQ</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition-colors">Terms &amp; Condition</a></li>
+                            <li><a href="{{ route('terms') }}" class="hover:text-white transition-colors">Terms &amp; Condition</a></li>
                             <li><a href="{{ route('services') }}" class="hover:text-white transition-colors">Privacy Policy</a></li>
                             <li><a href="{{ route('coverage') }}" class="hover:text-white transition-colors">Additional Information</a></li>
                             <li><a href="{{ route('contact') }}" class="hover:text-white transition-colors">Accessibility</a></li>

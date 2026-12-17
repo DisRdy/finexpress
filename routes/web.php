@@ -22,6 +22,10 @@ Route::get('/services', function () {
     return view('services');
 })->name('services');
 
+Route::get('/terms-and-conditions', function () {
+    return view('terms-conditions');
+})->name('terms');
+
 Route::get('/coverage', function () {
     return view('coverage');
 })->name('coverage');
@@ -38,6 +42,7 @@ Route::get('/sitemap.xml', function () {
     $urls = [
         route('home'),
         route('services'),
+        route('terms'),
         route('coverage'),
         route('tracking'),
         route('contact'),
